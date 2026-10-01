@@ -1,1 +1,4 @@
-Welcome to the shifter wiki!
+# Shifter Wiki
+
+## Meetings
+- [[Meeting 1 - 01-10-2026]
