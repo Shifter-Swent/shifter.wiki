@@ -1,4 +1,4 @@
 # Shifter Wiki
 
 ## Meetings
-- [[Meeting 1 - 01-10-2026]
+- [[Meeting 1 - 01-10-2026]]
