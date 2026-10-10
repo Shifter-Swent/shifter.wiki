@@ -27,6 +27,7 @@ Tab Participants :
 - 2 GT-Mission can never overlap in time in a team
 - A MembershipRequest can be withdrawed only before it is accepted
 - A MembershipRequest decision (accept/reject) can't be changed
+- A team has 1 manager max. 
 
 # To be done 100% on sunday evening : 
 Sprint 2 (2p) : 
