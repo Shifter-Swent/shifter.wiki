@@ -55,6 +55,8 @@ The collections and their fields are described in
 
 ## Updating the diagram
 
+Update it in the same PR that adds a feature or wires a screen in `ShifterNavHost.kt`.
+
 The PNG embeds its Excalidraw scene, so it is its own source: everything happens in the browser.
 
 1. Save the image of this page (right click, save image).
