@@ -23,8 +23,8 @@ Tab Participants :
 
 # M1 - Technical Restrictions  
 - Mission : only Manager assign to only its Team (all members)
-- Mission can either be GeoTimed, or non-GeoTimed (can't be only timed, nor only geolocalized)
-- 2 GT-Mission can never overlap in time in a team
+- Mission can have an optional location but always have start and end times
+- 2 Mission can never overlap in time in a team
 - A MembershipRequest can be withdrawed only before it is accepted
 - A MembershipRequest decision (accept/reject) can't be changed
 - A team has 1 manager max. 
