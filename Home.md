@@ -25,3 +25,22 @@
 - [Firestore schema](https://github.com/Shifter-Swent/shifter/blob/main/docs/firestore-schema.md): collections, fields and security rules.
 - [[Naming conventions]]: how we name branches, commits, classes, functions, tests and test tags.
 - [`AGENTS.md`](https://github.com/Shifter-Swent/shifter/blob/main/AGENTS.md): rules for every contributor, human or AI (MVVM, definition of done, PRs).
+
+## Scrum roles
+
+Each Sprint has one Product Owner (PO) and one Scrum Master (SM), in a fixed rotation.
+
+| Sprint | Product Owner | Scrum Master |
+|---|---|---|
+| S1 | Thibaud | Mehdi |
+| S2 | Mattia | Sefa |
+| **S3** | **Mehdi** (swapped with Liam) | **Luigi** (swapped with Yuael) |
+| S4 | **Liam** (swapped with Mehdi) | **Yuael** (swapped with Luigi) |
+| S5 | Sefa | Thibaud |
+| S6 | Yuael | Mattia |
+| S7 | Luigi | Liam |
+| S8 | Thibaud | Mehdi |
+| S9 | Mattia | Sefa |
+| S10 | Liam | Yuael |
+
+**Swap in S3 and S4:** Liam and Yuael cannot attend the M1 Sprint Review because of personal emergencies, which were discussed beforehand. Mehdi therefore swaps with Liam, and Luigi with Yuael. The rotation goes back to normal after S4.
