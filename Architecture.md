@@ -5,17 +5,17 @@ to repository interfaces in the data layer. Firebase is only used behind those i
 
 This diagram shows what is on `main` today, not what is planned.
 
-![Architecture diagram](images/architecture.png)
+<img width="1782" alt="Architecture diagram" src="https://github.com/user-attachments/assets/7f9b5ef8-f81e-4b8d-93d7-20b2a89b9363" />
 
-Each arrow means "the ViewModel of this feature depends on this repository".
+Each arrow means "the ViewModel of this feature depends on this repository". Its color is the
+repository's.
 
 - **Solid arrow**: the screen is built with its ViewModel in `ShifterNavHost`, so it uses the
   repository in the app.
-- **Dashed arrow**: the ViewModel and its tests exist, but the navigation still shows the
-  stateless screen with an empty state ("No repositories are wired yet").
-- **Dashed box**: a ViewModel without a screen yet.
+- **Dashed arrow and box**: the screen and its ViewModel exist, with their tests, but no route
+  leads to them in `ShifterNavHost` yet.
 
-When a screen gets wired in `ShifterNavHost`, turn its dashed arrows into solid ones.
+When a screen gets a route in `ShifterNavHost`, turn its dashed box and arrows into solid ones.
 
 ## UI layer
 
@@ -23,23 +23,38 @@ When a screen gets wired in `ShifterNavHost`, turn its dashed arrows into solid 
 |---|---|---|---|---|
 | Sign in | `SignInScreen` | `SignInViewModel` | Auth, User | yes |
 | Settings | `SettingsScreen` | `SettingsViewModel` | Auth | yes |
-| Create event | `CreateEventScreen`, `EventCreatedScreen` | `CreateEventViewModel`, `EventCreatedViewModel` | Event | no |
 | My events | `OrgaEventsScreen`, `StaffEventsScreen` | `MyEventsViewModel`, `StaffEventsViewModel` (fed by `OrganizerEventsLoader`, `StaffEventsLoader`, `MembershipEventWithdrawer`) | Event, MembershipRequest | yes |
-| Join event | `JoinEventScreen` | `JoinEventViewModel` | Event, MembershipRequest | yes |
-| Create team | none yet | `CreateTeamViewModel` | Event, Team | no screen |
-| Add mission | `AddMissionScreen` | `AddMissionViewModel` | Event, Team, Mission | no |
-| People | `PeopleScreen` | `MembershipRequestVM` | MembershipRequest, User | no |
+| Create event | `CreateEventScreen`, `EventCreatedScreen` | `CreateEventViewModel`, `EventCreatedViewModel` | Event | yes |
+| Join event | `JoinEventScreen`, with its team selector | `JoinEventViewModel` | Event, MembershipRequest, Team | yes |
+| Add mission | `AddMissionScreen` | `AddMissionViewModel` | Event, Team, Mission | yes |
+| Organizer overview | `OrganizerOverviewScreen` | `OrganizerOverviewViewModel` | Team, Mission | yes |
+| Map | `MapScreen` | `MapViewModel` | Event, Mission | yes |
+| People: requests | `PeopleScreen` → `MembershipRequestsScreen` | `MembershipRequestVM` | MembershipRequest, User | yes |
+| People: participants | `PeopleScreen` → `ParticipantsList` | `ParticipantsViewModel` | MembershipRequest, Team, User | yes |
+| Create team | `CreateTeamForm` | `CreateTeamViewModel` | Team | no route yet |
+
+`User` stands for public profiles: other users' names are read from `publicProfiles/{uid}`, never
+from `users/{uid}`, which only its owner reads.
+
+The volunteer's Overview and Discussions tabs, and the organizer's Discussions tab, are still
+placeholders.
 
 ## Domain layer
 
-Empty for now: no use case is shared between ViewModels yet.
+Empty for now: no business rule is shared between ViewModels yet, so each ViewModel calls its
+repositories directly.
+
+The first use cases will come with the volunteer and manager screens, e.g. "the missions of my
+team" (a team's mission concerns all its members), needed by the volunteer Overview, the Planning
+and the check-in, or "my role in this event" (organizer, manager or member), already computed in
+`AddMissionViewModel`.
 
 ## Data layer
 
 | Repository | Firebase implementation | Backend |
 |---|---|---|
 | `AuthRepository` | `AuthRepositoryFirebase` | Firebase Auth (Google Sign-In) |
-| `UserRepository` | `UserRepositoryFirestore` | Firestore `users` |
+| `UserRepository` | `UserRepositoryFirestore` | Firestore `users` (private profile), `publicProfiles` (name others see) |
 | `EventRepository` | `FirestoreEventRepository` | Firestore `events` |
 | `TeamRepository` | `FirestoreTeamRepository` | Firestore `events/{id}/teams` |
 | `MissionRepository` | `FirestoreMissionRepository` | Firestore `events/{id}/missions` |
@@ -50,7 +65,10 @@ puts them in a `RepositoryProvider`. `ShifterNavHost` takes each ViewModel's rep
 it and passes them to the ViewModel's factory, so a ViewModel never sees Firebase and tests can
 pass fakes instead.
 
-The collections and their fields are described in
+Accepting a request writes, in one batch, the request's status, the event's participants and the
+requested team's members, so the three always agree; the security rules check it.
+
+The collections, their fields and the security rules are described in
 [`docs/firestore-schema.md`](https://github.com/Shifter-Swent/shifter/blob/main/docs/firestore-schema.md).
 
 ## Updating the diagram
@@ -69,5 +87,5 @@ The PNG embeds its Excalidraw scene, so it is its own source: everything happens
 What to draw:
 
 - one box per feature merged on `main`, and only those: nothing planned;
-- an arrow from a feature to each repository its ViewModel takes;
-- solid once the screen is built with its ViewModel in `ShifterNavHost.kt`, dashed before.
+- an arrow from a feature to each repository its ViewModel takes, in the repository's color;
+- solid once the screen has a route in `ShifterNavHost.kt`, dashed before.
