@@ -1,10 +1,27 @@
 # Shifter Wiki
 
-## Meetings
-- [[Meeting 1 - 01-10-2026]]
+## M1 deliverables
 
-## Milestones
-- [[M1 ‐ Objectives]]
+| Deliverable | Where |
+|---|---|
+| Figma (wireframes, mockups, linked screens) | [Figma, version "M1"](FIGMA_M1_VERSION_LINK) |
+| Architecture diagram | [[Architecture]] |
+| Product Backlog and Sprint Backlog (S3) | [Scrum board](https://github.com/orgs/Shifter-Swent/projects/2) |
+| CI, Sonar and tests | [GitHub Actions](https://github.com/Shifter-Swent/shifter/actions) · [SonarCloud](https://sonarcloud.io/project/overview?id=Shifter-Swent_shifter) |
+| M1 APK | [Build APK run](https://github.com/Shifter-Swent/shifter/actions/runs/38812072155), in its **Artifacts** section |
+
+## Main user flow in M1
+
+1. **Sign in** with Google.
+2. **Organizer:** switch to the organizer view, **create an event**, and get its join code.
+3. **Volunteer:** **join the event** with the code, **pick one team**, and apply.
+4. **Organizer:** in **People → Requests**, accept or reject the request. An accepted volunteer then shows in **People → Participants**, under their team.
+5. **Organizer:** on the event's **Overview**, see its missions by team and **add a mission**, with an optional location shown on the **Map**.
+6. **Volunteer:** see the event in **My Events**, and withdraw the request while it is still pending.
 
 ## Technical
-- [[Architecture]]
+
+- [[Architecture]]: layers, screens, view models and repositories, kept in step with `main`.
+- [Firestore schema](https://github.com/Shifter-Swent/shifter/blob/main/docs/firestore-schema.md): collections, fields and security rules.
+- [[Naming conventions]]: how we name classes, functions, tests and test tags.
+- [`AGENTS.md`](https://github.com/Shifter-Swent/shifter/blob/main/AGENTS.md): rules for every contributor, human or AI (MVVM, definition of done, PRs).
