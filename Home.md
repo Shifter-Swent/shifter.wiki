@@ -23,5 +23,5 @@
 
 - [[Architecture]]: layers, screens, view models and repositories, kept in step with `main`.
 - [Firestore schema](https://github.com/Shifter-Swent/shifter/blob/main/docs/firestore-schema.md): collections, fields and security rules.
-- [[Naming conventions]]: how we name classes, functions, tests and test tags.
+- [[Naming conventions]]: how we name branches, commits, classes, functions, tests and test tags.
 - [`AGENTS.md`](https://github.com/Shifter-Swent/shifter/blob/main/AGENTS.md): rules for every contributor, human or AI (MVVM, definition of done, PRs).
