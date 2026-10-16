@@ -8,7 +8,7 @@
 | Architecture diagram | [[Architecture]] |
 | Product Backlog and Sprint Backlog (S3) | [Scrum board](https://github.com/orgs/Shifter-Swent/projects/2) |
 | CI, Sonar and tests | [GitHub Actions](https://github.com/Shifter-Swent/shifter/actions) · [SonarCloud](https://sonarcloud.io/project/overview?id=Shifter-Swent_shifter) |
-| M1 APK | [Build APK run](https://github.com/Shifter-Swent/shifter/actions/runs/38812072155), in its **Artifacts** section |
+| M1 APK | [Build APK run](https://github.com/Shifter-Swent/shifter/actions/runs/38846417983), [Download](https://github.com/Shifter-Swent/shifter/actions/runs/38846417983/artifacts/12023835309) |
 
 ## Main user flow in M1
 
