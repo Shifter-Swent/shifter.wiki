@@ -5,7 +5,7 @@ to repository interfaces in the data layer. Firebase is only used behind those i
 
 This diagram shows what is on `main` today, not what is planned.
 
-<img width="1782" alt="Architecture diagram" src="https://github.com/user-attachments/assets/7f9b5ef8-f81e-4b8d-93d7-20b2a89b9363" />
+<img width="1782" alt="image" src="https://github.com/user-attachments/assets/b88d331e-fa22-44af-8110-4f49d5b34239" />
 
 Each arrow means "the ViewModel of this feature depends on this repository". Its color is the
 repository's.
@@ -31,7 +31,7 @@ When a screen gets a route in `ShifterNavHost`, turn its dashed box and arrows i
 | Map | `MapScreen` | `MapViewModel` | Event, Mission | yes |
 | People: requests | `PeopleScreen` → `MembershipRequestsScreen` | `MembershipRequestVM` | MembershipRequest, User | yes |
 | People: participants | `PeopleScreen` → `ParticipantsList` | `ParticipantsViewModel` | MembershipRequest, Team, User | yes |
-| Create team | `CreateTeamForm` | `CreateTeamViewModel` | Team | no route yet |
+| Create team | `TeamSetupScreen`, with `CreateTeamForm` for each new team | `TeamSetupViewModel`, `CreateTeamViewModel` | Team | yes |
 
 `User` stands for public profiles: other users' names are read from `publicProfiles/{uid}`, never
 from `users/{uid}`, which only its owner reads.
