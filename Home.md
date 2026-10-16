@@ -44,3 +44,18 @@ Each Sprint has one Product Owner (PO) and one Scrum Master (SM), in a fixed rot
 | S10 | Liam | Yuael |
 
 **Swap in S3 and S4:** Liam and Yuael cannot attend the M1 Sprint Review because of personal emergencies, which were discussed beforehand. Mehdi therefore swaps with Liam, and Luigi with Yuael. The rotation goes back to normal after S4.
+
+## Risk planning
+
+Risks ahead for the features still to build, and how we plan to handle them. Reviewed at each
+Sprint Retrospective.
+
+| Risk | Likelihood | Impact | Plan |
+|---|---|---|---|
+| **GPS check-in is unreliable**: poor accuracy indoors, permission refused, battery drain | High | High | Location behind an interface, tested with fakes. Generous check-in zones. The manager can always check a volunteer in by hand (#165). Foreground location only (#167) |
+| **Offline check-ins get lost**: a queued write the rules deny is silently rolled back on sync | High | High | Store manager check-ins locally first (Room), then sync with retries. Test every check-in path offline, against the emulator rules |
+| **Firebase free plan**: no Cloud Functions, so no push notifications, cascading deletes or server-side sync | High | Medium | Design without server code: atomic batches checked by the rules, soft delete for events, in-app announcements instead of push. Decide as a team before adopting the Blaze plan |
+| **Manager permissions in the rules**: managers must write their team's missions and check-ins without seeing other teams' data | Medium | High | Extend the rules feature by feature, each with emulator tests for every role (#160, #170) |
+| **Camera and QR scanning** for staff arrival | Medium | Medium | CameraX and ML Kit scanning on device, free. Camera behind an interface so the flow is testable without a camera. Manual check-in as fallback |
+| **Location picker on the map** (#202) | Medium | Medium | Reusable map component, location stays optional on missions, coordinates typed by hand until the picker is ready |
+| **Volunteers' privacy**: live location and team membership visible to others | Medium | High | Location sharing stays opt-in and limited to the event. Members moved out of the team document so only the organizer and the team see them (#170) |
