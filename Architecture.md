@@ -5,7 +5,7 @@ to repository interfaces in the data layer. Firebase is only used behind those i
 
 This diagram shows what is on `main` today, not what is planned.
 
-<img width="1782" alt="image" src="https://github.com/user-attachments/assets/b88d331e-fa22-44af-8110-4f49d5b34239" />
+![Architecture diagram](images/architecture.png)
 
 Each arrow means "the ViewModel of this feature depends on this repository". Its color is the
 repository's.
@@ -23,11 +23,14 @@ When a screen gets a route in `ShifterNavHost`, turn its dashed box and arrows i
 |---|---|---|---|---|
 | Sign in | `SignInScreen` | `SignInViewModel` | Auth, User | yes |
 | Settings | `SettingsScreen` | `SettingsViewModel` | Auth | yes |
-| My events | `OrgaEventsScreen`, `StaffEventsScreen` | `MyEventsViewModel`, `StaffEventsViewModel` (fed by `OrganizerEventsLoader`, `StaffEventsLoader`, `MembershipEventWithdrawer`) | Event, MembershipRequest | yes |
+| My events | `OrgaEventsScreen`, `StaffEventsScreen` | `MyEventsViewModel`, `StaffEventsViewModel` (fed by `OrganizerEventsLoader`, `StaffEventsLoader`, `MembershipEventWithdrawer`) | Event, MembershipRequest, Team | yes |
 | Create event | `CreateEventScreen`, `EventCreatedScreen` | `CreateEventViewModel`, `EventCreatedViewModel` | Event | yes |
 | Join event | `JoinEventScreen`, with its team selector | `JoinEventViewModel` | Event, MembershipRequest, Team | yes |
-| Add mission | `AddMissionScreen` | `AddMissionViewModel` | Event, Team, Mission | yes |
-| Organizer overview | `OrganizerOverviewScreen` | `OrganizerOverviewViewModel` | Team, Mission | yes |
+| Add mission | `AddMissionScreen` | `AddMissionViewModel` (assignees from `RepositoryAssigneeCandidates`) | Event, Team, Mission, MembershipRequest, User | yes |
+| Organizer overview | `OrganizerOverviewScreen` | `OrganizerOverviewViewModel` (assignees from `RepositoryAssigneeCandidates`) | Team, Mission, MembershipRequest, User | yes |
+| Event overview / Attendance | `EventOverviewScreen`, with `ManagerOverviewContent` for a manager | `AttendanceViewModel` | Event, Mission, Team, User, CheckIn | yes |
+| Auto check-in | `AutoCheckInRoute`, on the volunteer's Overview | `AutoCheckInViewModel` | Mission, CheckIn, LocationProvider | yes |
+| Planning | `PlanningScreen`, on the volunteer's Overview | `PlanningViewModel` | Mission, CheckIn | yes |
 | Map | `MapScreen` | `MapViewModel` | Event, Mission | yes |
 | People: requests | `PeopleScreen` → `MembershipRequestsScreen` | `MembershipRequestVM` | MembershipRequest, User | yes |
 | People: participants | `PeopleScreen` → `ParticipantsList` | `ParticipantsViewModel` | MembershipRequest, Team, User | yes |
@@ -36,8 +39,7 @@ When a screen gets a route in `ShifterNavHost`, turn its dashed box and arrows i
 `User` stands for public profiles: other users' names are read from `publicProfiles/{uid}`, never
 from `users/{uid}`, which only its owner reads.
 
-The volunteer's Overview and Discussions tabs, and the organizer's Discussions tab, are still
-placeholders.
+The Discussions tabs, of the volunteer and of the organizer, are still placeholders.
 
 ## Domain layer
 
@@ -59,6 +61,12 @@ and the check-in, or "my role in this event" (organizer, manager or member), alr
 | `TeamRepository` | `FirestoreTeamRepository` | Firestore `events/{id}/teams` |
 | `MissionRepository` | `FirestoreMissionRepository` | Firestore `events/{id}/missions` |
 | `MembershipRequestRepository` | `MembershipRequestRepositoryFirestore` | Firestore `events/{id}/membershipRequests`, `eventParticipants` |
+| `CheckInRepository` | `FirestoreCheckInRepository` | Firestore `events/{id}/missions/{id}/checkIns` |
+| `LocationProvider` | `FusedLocationProvider` | Device GPS (Fused Location), not Firebase |
+
+`LocationProvider` is a sensor behind an interface, as `AGENTS.md` asks, so tests pass a fake
+position. It is not in `RepositoryProvider`: `ShifterNavHost` takes it as a parameter.
+`LiveLocationRepository` has no implementation yet, so it is not drawn.
 
 `RepositoryProviderFactory` builds the Firestore implementations once, in `MainActivity`, and
 puts them in a `RepositoryProvider`. `ShifterNavHost` takes each ViewModel's repositories out of
@@ -75,14 +83,15 @@ The collections, their fields and the security rules are described in
 
 Update it in the same PR that adds a feature or wires a screen in `ShifterNavHost.kt`.
 
-The PNG embeds its Excalidraw scene, so it is its own source: everything happens in the browser.
+The PNG embeds its Excalidraw scene, so it is its own source. It is committed in the wiki
+repository, in `images/architecture.png`: an image dragged into the web editor goes to
+`user-attachments`, which may drop the scene.
 
-1. Save the image of this page (right click, save image).
-2. Drag it into https://excalidraw.com: the diagram opens, editable.
+1. Clone the wiki: `git clone https://github.com/Shifter-Swent/shifter.wiki.git`.
+2. Drag `images/architecture.png` into https://excalidraw.com: the diagram opens, editable.
 3. Change the boxes and arrows, then export as PNG with **Embed scene** checked.
-4. Edit this page, delete the image line, and drag the new PNG into the editor: GitHub uploads it
-   and inserts the link.
-5. Update the tables above, then save the page.
+4. Check it: drag the exported PNG into a new Excalidraw tab, the boxes must stay editable.
+5. Replace `images/architecture.png` with it, update the tables above, then commit and push.
 
 What to draw:
 
