@@ -101,9 +101,9 @@ The collections, their fields and the security rules are described in
 
 - **At the start of each sprint, the Scrum Master** draws what the sprint's issues plan, in grey
   and updates the tables above with the issue numbers, so the sprint can rely on it.
-- **In the PR that merges a planned item**, its author turns its grey box and arrows dashed or
-  solid. The same PR updates the diagram when it adds a feature nobody planned, or wires a screen
-  in `ShifterNavHost.kt`.
+- **Once the PR that delivers a planned item is merged**, its author turns its grey box and
+  arrows dashed or solid, and links the wiki commit in a comment on the PR. They do the same when
+  a merged PR adds a feature nobody planned, or wires a screen in `ShifterNavHost.kt`.
 
 The PNG embeds its Excalidraw scene, so it is its own source. It is committed in the wiki
 repository, in `images/architecture.png`: an image dragged into the web editor goes to
