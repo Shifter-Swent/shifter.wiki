@@ -27,7 +27,7 @@ route in `ShifterNavHost`, its dashed box and arrows turn solid.
 | Feature | Screens | ViewModel | Repositories used | State |
 |---|---|---|---|---|
 | Sign in | `SignInScreen` | `SignInViewModel` | Auth, User | wired |
-| Settings | `SettingsScreen` | `SettingsViewModel` | Auth; User planned (mode #330, location sharing #404) | wired |
+| Settings | `SettingsScreen` | `SettingsViewModel` | Auth, User, MembershipRequest, Team; `LocalSharingConsent`, shared with the live location publisher (not a repository, see the data layer) | wired |
 | My events | `OrgaEventsScreen`, `StaffEventsScreen` | `MyEventsViewModel`, `StaffEventsViewModel` (fed by `OrganizerEventsLoader`, `StaffEventsLoader`, `MembershipEventWithdrawer`) | Event, MembershipRequest, Team | wired |
 | Create event | `CreateEventScreen`, `EventCreatedScreen` | `CreateEventViewModel`, `EventCreatedViewModel` | Event | wired |
 | Join event | `JoinEventScreen`, with its team selector | `JoinEventViewModel` | Event, MembershipRequest, Team | wired |
@@ -80,8 +80,20 @@ decides whether it becomes a use case or stays one batch in `FirestoreTeamReposi
 position. It is not in `RepositoryProvider`: `ShifterNavHost` takes it as a parameter.
 
 `LiveLocationPublisher` shares the volunteer's position while they consent: it reads
-`LocationProvider` and writes through `LiveLocationRepository`. It is on `main` but not started
-by the app yet, so it is not drawn; stopping it when the event ends is planned (#406).
+`LocationProvider` and writes through `LiveLocationRepository`. `ShifterNavHost` starts it in the
+foreground, through `LiveLocationPublishing` (#377); it is not a feature, so it is not drawn.
+Stopping it when the event ends is planned (#406).
+
+`LocalSharingConsent` is the volunteer's just-made "sharing off" decision, kept in memory: not a
+repository, and not a second backend, as Firestore stays the persisted consent. `RepositoryProvider`
+holds the one instance, as a default rather than built by `RepositoryProviderFactory`, and the same
+instance reaches `SettingsViewModel` through its factory and `LiveLocationPublishing` (#377). When
+sharing is turned off, Settings calls `turnOff()` first, before it looks the teams up or writes to
+Firestore; the publisher applies the override to `UserRepository.sharingConsent(userId)` before
+handing the consent to the coordinator, so GPS stops without waiting for the Firestore round-trip.
+Once the off write is submitted, or queued offline, `confirmOff()` lets the next consent the
+publisher observes end the override, and `release()` drops it at once when sharing is turned back
+on or the save fails.
 
 Encrypting the messages (#407) will add a component next to `ChatRepository`; it is drawn once
 the issue has decided who holds the keys.
