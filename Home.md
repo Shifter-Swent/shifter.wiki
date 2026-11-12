@@ -1,5 +1,9 @@
 # Shifter Wiki
 
+## Design
+
+- [Figma (M2, kept up to date)](https://www.figma.com/design/mO0rO29TWFRdEhGfm0NPDT/Shifter-Design): the wireframes, mockups and test tags of every screen on `main`. Each PR that changes a screen updates it.
+
 ## M1 deliverables
 
 | Deliverable | Where |
