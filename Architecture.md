@@ -83,7 +83,16 @@ position. It is not in `RepositoryProvider`: `ShifterNavHost` takes it as a para
 `LiveLocationPublisher` shares the volunteer's position while they consent: it reads
 `LocationProvider` and writes through `LiveLocationRepository`. `ShifterNavHost` starts it in the
 foreground, through `LiveLocationPublishing` (#377); it is not a feature, so it is not drawn.
-Stopping it when the event ends is planned (#406).
+`LiveLocationCoordinator` runs one session per eligible `(eventId, teamId)` target, refreshing
+eligibility every two minutes. `LiveLocationSessions.of` bounds each session to its event's
+`startAt` and `endAt` (#406): no GPS is collected or write started by that session before the event
+begins, and publishing stops at `endAt` without waiting for the next refresh. Concurrent events
+therefore stop independently, and each ended session's sharing state is cleared.
+
+Stopping does not delete stored positions: they remain readable until one hour after `endAt`, as
+allowed by the security rules, and a write already queued by Firestore may still reach the server
+after the event ends. Schedule changes during an active session are detected at the next successful
+eligibility refresh, normally within two minutes; immediate updates remain planned (#487).
 
 `LocalSharingConsent` is the volunteer's just-made "sharing off" decision, kept in memory: not a
 repository, and not a second backend, as Firestore stays the persisted consent. `RepositoryProvider`
