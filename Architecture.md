@@ -26,7 +26,8 @@ route in `ShifterNavHost`, its dashed box and arrows turn solid.
 
 | Feature | Screens | ViewModel | Repositories used | State |
 |---|---|---|---|---|
-| Sign in | `SignInScreen` | `SignInViewModel` | Auth, User | wired |
+| Sign in | `SignInScreen`, one per mode: the Volunteer sign-in, and the Organizer sign-in on top of it | `SignInViewModel`, given the screen's mode | Auth, User | wired |
+| Start | `StartScreen`, a spinner at launch with a session open | `StartViewModel`, which reads the mode saved on the profile and enters its app | Auth, User | wired |
 | Settings | `SettingsScreen` | `SettingsViewModel` | Auth, User, MembershipRequest, Team; `LocalSharingConsent`, shared with the live location publisher (not a repository, see the data layer) | wired |
 | My events | `OrgaEventsScreen`, `StaffEventsScreen` | `MyEventsViewModel`, `StaffEventsViewModel` (fed by `OrganizerEventsLoader`, `StaffEventsLoader`, `MembershipEventWithdrawer`) | Event, MembershipRequest, Team | wired |
 | Create event | `CreateEventScreen`, `EventCreatedScreen` | `CreateEventViewModel`, `EventCreatedViewModel` | Event | wired |
