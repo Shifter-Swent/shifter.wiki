@@ -1,7 +1,7 @@
 Who waits for whom in sprint 6, issue by issue. The issues and their fields are on the
 [Scrum board](https://github.com/orgs/Shifter-Swent/projects/2).
 
-![Sprint 6 dependencies](images/sprint-6-dependencies.png)
+![Sprint 6 dependencies](images/sprint-6-dependencies-p2.png)
 
 ## Sprint goal
 
@@ -38,6 +38,6 @@ and time bar), [#507](https://github.com/Shifter-Swent/shifter/issues/507) and [
 The PNG embeds its Excalidraw scene, as the [[Architecture]] diagram does.
 
 1. Clone the wiki: `git clone https://github.com/Shifter-Swent/shifter.wiki.git`.
-2. Drag `images/sprint-6-dependencies.png` into https://excalidraw.com: the diagram opens, editable.
+2. Drag `images/sprint-6-dependencies-p2.png` into https://excalidraw.com: the diagram opens, editable.
 3. Change the boxes and arrows, then export as PNG with **Embed scene** checked.
-4. Replace `images/sprint-6-dependencies.png` with it, then commit and push.
+4. Replace `images/sprint-6-dependencies-p2.png` with it, then commit and push.
