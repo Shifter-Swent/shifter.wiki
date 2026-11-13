@@ -3,7 +3,7 @@
 Shifter follows MVVM: Compose screens and their ViewModels form the UI layer, and they only talk
 to repository interfaces in the data layer. Firebase is only used behind those interfaces.
 
-This diagram shows the target of the current sprint (Sprint 5): what is on `main`, plus what the
+This diagram shows the target of the current sprint (Sprint 6): what is on `main`, plus what the
 sprint's issues will add. Use it as a guide when you plan an issue: if your plan needs a
 dependency the diagram does not show, say so in the issue, and the diagram is updated.
 
@@ -27,23 +27,27 @@ route in `ShifterNavHost`, its dashed box and arrows turn solid.
 | Feature | Screens | ViewModel | Repositories used | State |
 |---|---|---|---|---|
 | Sign in | `SignInScreen`, a single sign-in for both modes; `ChooseModeScreen`, which asks a new account "Volunteer or Organizer?" once | `SignInViewModel`, which enters the mode saved on the profile or sends a new account to the choice; `ChooseModeViewModel`, which creates the profile with the mode chosen | Auth, User | wired; single sign-in and mode choice in #503 |
-| Start | `StartScreen`, a spinner at launch with a session open | `StartViewModel`, which reads the mode saved on the profile and enters its app, or asks for it when there is no profile (#503) | Auth, User | wired |
+| Start | `StartScreen`, a spinner at launch with a session open | `StartViewModel`, which reads the mode saved on the profile and enters its app, or asks for it when there is no profile (#503) | Auth, User | wired (drawn with Sign in) |
 | Settings | `SettingsScreen` | `SettingsViewModel` | Auth, User, MembershipRequest, Team; `LocalSharingConsent`, shared with the live location publisher (not a repository, see the data layer) | wired |
-| My events | `OrgaEventsScreen`, `StaffEventsScreen` | `MyEventsViewModel`, `StaffEventsViewModel` (fed by `OrganizerEventsLoader`, `StaffEventsLoader`, `MembershipEventWithdrawer`) | Event, MembershipRequest, Team | wired |
+| My events | `OrgaEventsScreen`, `StaffEventsScreen` | `MyEventsViewModel`, `StaffEventsViewModel` (fed by `OrganizerEventsLoader`, `StaffEventsLoader`, `MembershipEventWithdrawer`) | Event, MembershipRequest, Team | wired; back to My Events after applying (#512), pull to refresh (#526) planned |
+| Today's missions | at the top of `StaffEventsScreen`, with the `NowCard` (#523) | `TodayMissionsViewModel` (#522) | Mission, Event, Clock | planned (#522, #523) |
 | Create event | `CreateEventScreen`, `EventCreatedScreen` | `CreateEventViewModel`, `EventCreatedViewModel` | Event | wired |
 | Join event | `JoinEventScreen`, with its team selector | `JoinEventViewModel` | Event, MembershipRequest, Team | wired |
-| Add / edit mission | `AddMissionScreen` | `AddMissionViewModel` (assignees from `RepositoryAssigneeCandidates`) | Event, Team, Mission, MembershipRequest, User | wired; editing planned (#395, #396), managers planned (#393) |
+| Scan a QR code | the scan screen, opened from Join Event (#510), its camera fallback (#511) and result sheet (#513); `ScanViewfinder` (#509) | the scanned code fills `JoinEventViewModel` | QrScanner (#508) | planned (#508 to #513) |
+| Add / edit mission | `AddMissionScreen` | `AddMissionViewModel` (assignees from `RepositoryAssigneeCandidates`) | Event, Team, Mission, MembershipRequest, User | wired; editing (#395, #396) and managers (#393) done |
 | Organizer overview | `OrganizerOverviewScreen` | `OrganizerOverviewViewModel` (assignees from `RepositoryAssigneeCandidates`; the invitation code from Event, #294) | Event, Team, Mission, MembershipRequest, User | wired |
-| Event overview / Attendance | `EventOverviewScreen`, with `ManagerOverviewContent` for a manager | `AttendanceViewModel` | Event, Mission, Team, User, CheckIn | wired |
-| Auto check-in | `AutoCheckInRoute`, on the volunteer's Overview | `AutoCheckInViewModel` | Mission, CheckIn, LocationProvider | wired |
-| Planning | `PlanningScreen`, on the volunteer's Overview | `PlanningViewModel` | Mission, CheckIn | wired |
-| Map | `MapScreen` | `MapViewModel` | Event, Mission, LiveLocation, User | wired |
-| People: requests | `PeopleScreen` → `MembershipRequestsScreen` | `MembershipRequestVM` | MembershipRequest, User; Event planned (ended events, #409) | wired |
-| People: participants | `PeopleScreen` → `ParticipantsList` | `ParticipantsViewModel` | MembershipRequest, Team, User | wired |
-| Team setup | `TeamSetupScreen`, with `CreateTeamForm` for each new team | `TeamSetupViewModel`, `CreateTeamViewModel` | Team | wired; editing (#226), deleting (#399) and moving a volunteer (#397) planned |
-| Discussions: channels | `ChatChannelsScreen` | `ChatChannelsViewModel` | Team; general and admin channels planned (#427) | on `main`, no route yet |
-| Discussions: chat | `TeamChatScreen` | `TeamChatViewModel` | Chat, User; announcements planned (#429, #430) | on `main`, no route yet |
-| Location sharing indicator | shown on every screen | to decide in #405 | User | planned (#405) |
+| Sharing | the organizer's Sharing tab: code, QR code (`QrCodeImage`, #507), copy and share | its ViewModel loads the event's join code (#504) | Event | planned (#504, #505, #506) |
+| Event overview / Attendance | `EventOverviewScreen`, with `ManagerOverviewContent` for a manager | `AttendanceViewModel` | Event, Mission, Team, User, CheckIn; Clock planned for the `TeamNowCard` (#531) | wired; `TeamNowCard` (#528 to #531), day sections (#532) and pull to refresh (#526) planned |
+| Volunteer now card | `NowCard` at the top of the volunteer Overview (#514 to #516, #520) | `VolunteerNowViewModel` (#519), from `nowState` (#517) | Mission, CheckIn, Clock | planned (#514 to #520) |
+| Auto check-in | `AutoCheckInRoute`, on the volunteer's Overview | `AutoCheckInViewModel` | Mission, CheckIn, LocationProvider | wired; GPS accuracy planned (#276) |
+| Planning | `PlanningScreen`, on the volunteer's Overview | `PlanningViewModel` | Mission, CheckIn | wired; day sections planned (#524, #525) |
+| Map | `MapScreen` | `MapViewModel` | Event, Mission, LiveLocation, User, LocationProvider | wired; recenter fix planned (#521) |
+| People: requests | `PeopleScreen` → `MembershipRequestsScreen` | `MembershipRequestVM` | MembershipRequest, User, Event | wired; pull to refresh planned (#527) |
+| People: participants | `PeopleScreen` → `ParticipantsList` | `ParticipantsViewModel` | MembershipRequest, Team, User | wired; moving a volunteer done (#397) |
+| Team setup | `TeamSetupScreen`, with `CreateTeamForm` for each new team | `TeamSetupViewModel`, `CreateTeamViewModel` | Team | wired; editing done (#226), deleting planned (#399, after #398) |
+| Discussions: channels | `ChatChannelsScreen`, with the general and admin channels (#427) | `ChatChannelsViewModel` | Team | wired |
+| Discussions: chat | `TeamChatScreen`, with announcements (#429) | `TeamChatViewModel` | Chat, User, Team | wired; announcement filter in the Product Backlog (#430) |
+| Location sharing indicator | `LocationSharingUi`, shown on every screen (#405) | `LocationSharingViewModel` | Event, Team, User | wired |
 
 `User` stands for public profiles: other users' names are read from `publicProfiles/{uid}`, never
 from `users/{uid}`, which only its owner reads. The user's own profile also holds their mode and
@@ -73,12 +77,17 @@ decides whether it becomes a use case or stays one batch in `FirestoreTeamReposi
 | `MissionRepository` | `FirestoreMissionRepository` | Firestore `events/{id}/missions` |
 | `MembershipRequestRepository` | `MembershipRequestRepositoryFirestore` | Firestore `events/{id}/membershipRequests`, `eventParticipants` |
 | `CheckInRepository` | `FirestoreCheckInRepository` | Firestore `events/{id}/missions/{id}/checkIns` |
-| `ChatRepository` | `FirestoreChatRepository` | Firestore `events/{id}/teams/{id}/messages`; general (#425) and admin (#426) channels and announcements (#428) planned |
+| `ChatRepository` | `FirestoreChatRepository` | Firestore `events/{id}/teams/{id}/messages`, with the general (#425) and admin (#426) channels and announcements (#428) |
 | `LiveLocationRepository` | `FirestoreLiveLocationRepository` | Firestore, under each team of the event |
 | `LocationProvider` | `FusedLocationProvider` | Device GPS (Fused Location), not Firebase |
+| `QrScanner` (planned, #508) | CameraX and ML Kit barcode scanning | Device camera, not Firebase |
+| `Clock` (planned, #518) | ticks every minute | Device time, not Firebase |
 
 `LocationProvider` is a sensor behind an interface, as `AGENTS.md` asks, so tests pass a fake
-position. It is not in `RepositoryProvider`: `ShifterNavHost` takes it as a parameter.
+position. `QrScanner` (#508) does the same for the camera, with a `FakeQrScanner`, and `Clock`
+(#518) for the time, so the now cards and today's missions are tested with a fake clock. Drawing
+a QR code (`QrCodeGenerator`, `QrCodeImage`, #507) is a UI component, not a dependency of a
+ViewModel, so it is not drawn. It is not in `RepositoryProvider`: `ShifterNavHost` takes it as a parameter.
 
 `LiveLocationPublisher` shares the volunteer's position while they consent: it reads
 `LocationProvider` and writes through `LiveLocationRepository`. `ShifterNavHost` starts it in the
