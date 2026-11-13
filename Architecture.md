@@ -33,7 +33,7 @@ route in `ShifterNavHost`, its dashed box and arrows turn solid.
 | Create event | `CreateEventScreen`, `EventCreatedScreen` | `CreateEventViewModel`, `EventCreatedViewModel` | Event | wired |
 | Join event | `JoinEventScreen`, with its team selector | `JoinEventViewModel` | Event, MembershipRequest, Team | wired |
 | Add / edit mission | `AddMissionScreen` | `AddMissionViewModel` (assignees from `RepositoryAssigneeCandidates`) | Event, Team, Mission, MembershipRequest, User | wired; editing planned (#395, #396), managers planned (#393) |
-| Organizer overview | `OrganizerOverviewScreen` | `OrganizerOverviewViewModel` (assignees from `RepositoryAssigneeCandidates`) | Team, Mission, MembershipRequest, User; Event planned (invitation code, #294) | wired |
+| Organizer overview | `OrganizerOverviewScreen` | `OrganizerOverviewViewModel` (assignees from `RepositoryAssigneeCandidates`; the invitation code from Event, #294) | Event, Team, Mission, MembershipRequest, User | wired |
 | Event overview / Attendance | `EventOverviewScreen`, with `ManagerOverviewContent` for a manager | `AttendanceViewModel` | Event, Mission, Team, User, CheckIn | wired |
 | Auto check-in | `AutoCheckInRoute`, on the volunteer's Overview | `AutoCheckInViewModel` | Mission, CheckIn, LocationProvider | wired |
 | Planning | `PlanningScreen`, on the volunteer's Overview | `PlanningViewModel` | Mission, CheckIn | wired |
