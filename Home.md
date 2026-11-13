@@ -4,6 +4,27 @@
 
 - [Figma (M2, kept up to date)](https://www.figma.com/design/mO0rO29TWFRdEhGfm0NPDT/Shifter-Design): the wireframes, mockups and test tags of every screen on `main`. Each PR that changes a screen updates it.
 
+## M2 deliverables
+
+| Deliverable | Where |
+|---|---|
+| Figma (wireframes, mockups, linked screens) | [Figma, version "M2"](FIGMA_M2_VERSION_LINK) |
+| Architecture diagram | [[Architecture]] |
+| Product Backlog and Sprint Backlog (S5) | [Scrum board](https://github.com/orgs/Shifter-Swent/projects/2) |
+| CI, Sonar and tests | [GitHub Actions](https://github.com/Shifter-Swent/shifter/actions) · [SonarCloud](https://sonarcloud.io/project/overview?id=Shifter-Swent_shifter) |
+| M2 APK | [Build APK run](https://github.com/Shifter-Swent/shifter/actions/runs/43343673899), [Download](https://github.com/Shifter-Swent/shifter/actions/runs/43343673899/artifacts/14000148361) |
+
+## Main user flow in M2
+
+1. **Sign in** with Google, on a single sign-in screen. A new account chooses **Volunteer or Organizer** once; the mode can be changed later in **Settings**.
+2. **Organizer:** **create an event** with its start and end dates, **set up its teams**, and share the join code, which can be copied from the event's **Overview**.
+3. **Volunteer:** **join the event** with the code, **pick one team**, and apply.
+4. **Organizer:** in **People → Requests**, accept or reject the request. In **People → Participants**, **make a volunteer the manager** of their team, or **move a volunteer** to another team.
+5. **Organizer or manager:** on the **Overview**, **add or edit a mission**, with its location **picked on the map**, and assign volunteers to it.
+6. **Volunteer:** on the event day, see their missions in the **Planning** and get **checked in automatically** by GPS at the mission's location. Location sharing is turned on or off in **Settings**, and an icon in the top bar shows its state.
+7. **Manager:** follow the attendance on the **Overview** and **check a missing volunteer in by hand**, even offline (synced once back online), and see the team's volunteers live on the **Map**.
+8. **Everyone:** chat in **Discussions**, in the team's channel and the event's general channel (plus the admin channel for the organizer and managers). The manager **announces** in the team's channel, the organizer in the general and admin channels.
+
 ## M1 deliverables
 
 | Deliverable | Where |
