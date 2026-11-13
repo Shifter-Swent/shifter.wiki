@@ -16,7 +16,7 @@ Who waits for whom in sprint 6, issue by issue. The issues and their fields are 
   order.
 - A **dashed blue arrow** crosses lanes: the issue at the tip needs the issue at the tail merged by a
   teammate. Until then, it is written against the contract given in its description.
-- Colors give the priority: red **P0**, yellow **P1**, dashed white for the **bonus** (P2), taken once the
+- Colors give the priority: red **P0**, yellow **P1**, dashed white for **P2**, taken once the
   rest is done.
 
 **Merge first:** [#517](https://github.com/Shifter-Swent/shifter/issues/517) (state and clock, used by three people), [#514](https://github.com/Shifter-Swent/shifter/issues/514) and [#515](https://github.com/Shifter-Swent/shifter/issues/515) (the card's shell
