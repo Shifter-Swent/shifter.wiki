@@ -7,8 +7,8 @@ Who waits for whom in sprint 6, issue by issue. The issues and their fields are 
 
 - **"I scan and I join"** ([#501](https://github.com/Shifter-Swent/shifter/issues/501)): the organizer shares the event as a QR code, and the volunteer
   scans it to apply.
-- **"I open the app and I know where to go"** ([#499](https://github.com/Shifter-Swent/shifter/issues/499), [#133](https://github.com/Shifter-Swent/shifter/issues/133), [#500](https://github.com/Shifter-Swent/shifter/issues/500)): the now card, today's
-  missions, and missions by day, for the volunteer and the manager.
+- **"I open the app and I know where to go"** ([#499](https://github.com/Shifter-Swent/shifter/issues/499), [#500](https://github.com/Shifter-Swent/shifter/issues/500)), in the event's Overview: the now card,
+  for the volunteer and the manager, and missions by day.
 
 ## How to read it
 
@@ -19,7 +19,7 @@ Who waits for whom in sprint 6, issue by issue. The issues and their fields are 
 - Colors give the priority: red **P0**, yellow **P1**, dashed white for the **bonus** (P2), taken once the
   rest is done.
 
-**Merge first:** [#517](https://github.com/Shifter-Swent/shifter/issues/517) (state and clock, used by four people), [#514](https://github.com/Shifter-Swent/shifter/issues/514) and [#515](https://github.com/Shifter-Swent/shifter/issues/515) (the card's shell
+**Merge first:** [#517](https://github.com/Shifter-Swent/shifter/issues/517) (state and clock, used by three people), [#514](https://github.com/Shifter-Swent/shifter/issues/514) and [#515](https://github.com/Shifter-Swent/shifter/issues/515) (the card's shell
 and time bar), [#507](https://github.com/Shifter-Swent/shifter/issues/507) and [#508](https://github.com/Shifter-Swent/shifter/issues/508) (the QR code image and the scanner). They unblock everyone else.
 
 ## Who does what
@@ -31,8 +31,8 @@ and time bar), [#507](https://github.com/Shifter-Swent/shifter/issues/507) and [
 | Liam | Join an event by scanning | [#510](https://github.com/Shifter-Swent/shifter/issues/510), [#511](https://github.com/Shifter-Swent/shifter/issues/511), [#512](https://github.com/Shifter-Swent/shifter/issues/512) | [#513](https://github.com/Shifter-Swent/shifter/issues/513) |
 | Yuael | Design the now card | [#514](https://github.com/Shifter-Swent/shifter/issues/514), [#515](https://github.com/Shifter-Swent/shifter/issues/515), [#516](https://github.com/Shifter-Swent/shifter/issues/516) | [#526](https://github.com/Shifter-Swent/shifter/issues/526) |
 | Mattia | Bring the now card to life | [#517](https://github.com/Shifter-Swent/shifter/issues/517), [#519](https://github.com/Shifter-Swent/shifter/issues/519), [#520](https://github.com/Shifter-Swent/shifter/issues/520) |  |
-| Luigi | Show the volunteer's day | [#522](https://github.com/Shifter-Swent/shifter/issues/522), [#523](https://github.com/Shifter-Swent/shifter/issues/523), [#525](https://github.com/Shifter-Swent/shifter/issues/525) | [#527](https://github.com/Shifter-Swent/shifter/issues/527), [#276](https://github.com/Shifter-Swent/shifter/issues/276) |
-| Sefa | Give managers their now card | [#528](https://github.com/Shifter-Swent/shifter/issues/528), [#529](https://github.com/Shifter-Swent/shifter/issues/529), [#530](https://github.com/Shifter-Swent/shifter/issues/530), [#531](https://github.com/Shifter-Swent/shifter/issues/531) | [#532](https://github.com/Shifter-Swent/shifter/issues/532) |
+| Luigi | A smaller check-in zone, missions by day | [#534](https://github.com/Shifter-Swent/shifter/issues/534), [#525](https://github.com/Shifter-Swent/shifter/issues/525) | [#276](https://github.com/Shifter-Swent/shifter/issues/276), [#532](https://github.com/Shifter-Swent/shifter/issues/532), [#527](https://github.com/Shifter-Swent/shifter/issues/527) |
+| Sefa | Give managers their now card | [#528](https://github.com/Shifter-Swent/shifter/issues/528), [#529](https://github.com/Shifter-Swent/shifter/issues/529), [#530](https://github.com/Shifter-Swent/shifter/issues/530), [#531](https://github.com/Shifter-Swent/shifter/issues/531) |  |
 
 ## Updating the diagram
 
