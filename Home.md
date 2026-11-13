@@ -10,7 +10,7 @@
 |---|---|
 | Figma (wireframes, mockups, linked screens) | [Figma, version "M2"](FIGMA_M2_VERSION_LINK) |
 | Architecture diagram | [[Architecture]] |
-| Product Backlog and Sprint Backlog (S5) | [Scrum board](https://github.com/orgs/Shifter-Swent/projects/2) |
+| Product Backlog and Sprint Backlog (S6) | [Scrum board](https://github.com/orgs/Shifter-Swent/projects/2) |
 | CI, Sonar and tests | [GitHub Actions](https://github.com/Shifter-Swent/shifter/actions) · [SonarCloud](https://sonarcloud.io/project/overview?id=Shifter-Swent_shifter) |
 | M2 APK | [Build APK run](https://github.com/Shifter-Swent/shifter/actions/runs/43343673899), [Download](https://github.com/Shifter-Swent/shifter/actions/runs/43343673899/artifacts/14000148361) |
 
