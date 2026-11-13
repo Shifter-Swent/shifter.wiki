@@ -16,23 +16,22 @@ Who waits for whom in sprint 6, issue by issue. The issues and their fields are 
   order.
 - A **dashed blue arrow** crosses lanes: the issue at the tip needs the issue at the tail merged by a
   teammate. Until then, it is written against the contract given in its description.
-- Colors give the priority: red **P0**, yellow **P1**, dashed white for **P2**, taken once the
-  rest is done.
+- Colors give the priority: red **P0**, yellow **P1**, dashed white for **P2**.
 
 **Merge first:** [#517](https://github.com/Shifter-Swent/shifter/issues/517) (state and clock, used by three people), [#514](https://github.com/Shifter-Swent/shifter/issues/514) and [#515](https://github.com/Shifter-Swent/shifter/issues/515) (the card's shell
 and time bar), [#507](https://github.com/Shifter-Swent/shifter/issues/507) and [#508](https://github.com/Shifter-Swent/shifter/issues/508) (the QR code image and the scanner). They unblock everyone else.
 
 ## Who does what
 
-| Person | Piece | Issues | Bonus |
-|---|---|---|---|
-| Thibaud | Share the event from a new tab | [#504](https://github.com/Shifter-Swent/shifter/issues/504), [#399](https://github.com/Shifter-Swent/shifter/issues/399) | [#506](https://github.com/Shifter-Swent/shifter/issues/506) |
-| Mehdi | Make and read QR codes | [#507](https://github.com/Shifter-Swent/shifter/issues/507), [#508](https://github.com/Shifter-Swent/shifter/issues/508), [#509](https://github.com/Shifter-Swent/shifter/issues/509) | [#521](https://github.com/Shifter-Swent/shifter/issues/521) |
-| Liam | Join an event by scanning | [#510](https://github.com/Shifter-Swent/shifter/issues/510), [#511](https://github.com/Shifter-Swent/shifter/issues/511), [#512](https://github.com/Shifter-Swent/shifter/issues/512) | [#513](https://github.com/Shifter-Swent/shifter/issues/513) |
-| Yuael | Design the now card | [#514](https://github.com/Shifter-Swent/shifter/issues/514), [#515](https://github.com/Shifter-Swent/shifter/issues/515), [#516](https://github.com/Shifter-Swent/shifter/issues/516) | [#526](https://github.com/Shifter-Swent/shifter/issues/526) |
-| Mattia | Bring the now card to life | [#517](https://github.com/Shifter-Swent/shifter/issues/517), [#519](https://github.com/Shifter-Swent/shifter/issues/519), [#520](https://github.com/Shifter-Swent/shifter/issues/520) |  |
-| Luigi | A smaller check-in zone, missions by day | [#534](https://github.com/Shifter-Swent/shifter/issues/534), [#525](https://github.com/Shifter-Swent/shifter/issues/525) | [#276](https://github.com/Shifter-Swent/shifter/issues/276), [#532](https://github.com/Shifter-Swent/shifter/issues/532), [#527](https://github.com/Shifter-Swent/shifter/issues/527) |
-| Sefa | Give managers their now card | [#528](https://github.com/Shifter-Swent/shifter/issues/528), [#529](https://github.com/Shifter-Swent/shifter/issues/529), [#530](https://github.com/Shifter-Swent/shifter/issues/530), [#531](https://github.com/Shifter-Swent/shifter/issues/531) |  |
+| Person | Piece | Issues |
+|---|---|---|
+| Thibaud | Share the event from a new tab | [#504](https://github.com/Shifter-Swent/shifter/issues/504), [#399](https://github.com/Shifter-Swent/shifter/issues/399), [#506](https://github.com/Shifter-Swent/shifter/issues/506) |
+| Mehdi | Make and read QR codes | [#507](https://github.com/Shifter-Swent/shifter/issues/507), [#508](https://github.com/Shifter-Swent/shifter/issues/508), [#509](https://github.com/Shifter-Swent/shifter/issues/509), [#521](https://github.com/Shifter-Swent/shifter/issues/521) |
+| Liam | Join an event by scanning | [#510](https://github.com/Shifter-Swent/shifter/issues/510), [#511](https://github.com/Shifter-Swent/shifter/issues/511), [#512](https://github.com/Shifter-Swent/shifter/issues/512), [#513](https://github.com/Shifter-Swent/shifter/issues/513) |
+| Yuael | Design the now card | [#514](https://github.com/Shifter-Swent/shifter/issues/514), [#515](https://github.com/Shifter-Swent/shifter/issues/515), [#516](https://github.com/Shifter-Swent/shifter/issues/516), [#526](https://github.com/Shifter-Swent/shifter/issues/526) |
+| Mattia | Bring the now card to life | [#517](https://github.com/Shifter-Swent/shifter/issues/517), [#519](https://github.com/Shifter-Swent/shifter/issues/519), [#520](https://github.com/Shifter-Swent/shifter/issues/520) |
+| Luigi | A smaller check-in zone, missions by day | [#534](https://github.com/Shifter-Swent/shifter/issues/534), [#525](https://github.com/Shifter-Swent/shifter/issues/525), [#276](https://github.com/Shifter-Swent/shifter/issues/276), [#532](https://github.com/Shifter-Swent/shifter/issues/532), [#527](https://github.com/Shifter-Swent/shifter/issues/527) |
+| Sefa | Give managers their now card | [#528](https://github.com/Shifter-Swent/shifter/issues/528), [#529](https://github.com/Shifter-Swent/shifter/issues/529), [#530](https://github.com/Shifter-Swent/shifter/issues/530), [#531](https://github.com/Shifter-Swent/shifter/issues/531) |
 
 ## Updating the diagram
 
