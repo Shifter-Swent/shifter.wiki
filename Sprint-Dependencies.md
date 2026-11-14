@@ -19,11 +19,12 @@ Who waits for whom in sprint 6, issue by issue. The issues and their fields are 
 - A **dashed blue arrow** crosses lanes: the issue at the tip needs the issue at the tail merged by a
   teammate. Until then, it is written against the contract given in its description.
 - Box colors show the issue's status on the Scrum board:
-  - **Green:** In Development.
-  - **Blue:** In Review.
+  - **Green:** In Review.
   - **Purple:** Done in 6 (completed, including work delivered by a merged PR).
-  - **Light grey with a dashed border:** Sprint Backlog.
-- **P0 / P1 / P2** written in the boxes give the priority, independently of the status color.
+  - **Grey:** all other statuses.
+- All issue boxes have **solid borders**.
+- Small colored pills show the priority independently of the box color: **P0 red**, **P1 orange**,
+  **P2 grey**.
 - Completed issues stay visible in purple, with **all incoming and outgoing dependency arrows
   removed**. The remaining arrows show outstanding dependencies only.
 
@@ -31,12 +32,11 @@ Status snapshot from the Scrum board on **14 November 2026**:
 
 | Status | Issues |
 |---|---|
-| In Development | #515, #518 |
 | In Review | #160, #398, #408, #514 |
 | Done in 6 | #534, #539 |
 
-The Scrum status is the reference for this snapshot: opening a PR alone does not recolor its
-issue if the board still says In Development or Sprint Backlog. The completed #534 no longer
+The Scrum status is the reference for this snapshot: opening a PR alone does not turn its issue
+green until the board says In Review. The completed #534 no longer
 has an arrow to #276; #539 has no dependencies to remove.
 
 **Merge first:** [#518](https://github.com/Shifter-Swent/shifter/issues/518) (shared clock), then [#517](https://github.com/Shifter-Swent/shifter/issues/517) (volunteer now state), [#514](https://github.com/Shifter-Swent/shifter/issues/514) and [#515](https://github.com/Shifter-Swent/shifter/issues/515) (the card's shell
