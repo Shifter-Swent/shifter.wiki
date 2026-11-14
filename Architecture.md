@@ -36,7 +36,7 @@ route in `ShifterNavHost`, its dashed box and arrows turn solid.
 | Scan a QR code | the scan screen, opened from Join Event (#510), its camera fallback (#511) and result sheet (#513); `ScanViewfinder` (#509) | the scanned code fills `JoinEventViewModel` | QrScanner (#508) | planned (#508 to #513) |
 | Add / edit mission | `AddMissionScreen` | `AddMissionViewModel` (assignees from `RepositoryAssigneeCandidates`) | Event, Team, Mission, MembershipRequest, User | wired; editing (#395, #396) and managers (#393) done |
 | Organizer overview | `OrganizerOverviewScreen` | `OrganizerOverviewViewModel` (assignees from `RepositoryAssigneeCandidates`; the invitation code from Event, #294) | Event, Team, Mission, MembershipRequest, User | wired |
-| Sharing | the organizer's Sharing tab: code, QR code (`QrCodeImage`, #507), copy and share | its ViewModel loads the event's join code (#504) | Event | planned (#504, #505, #506) |
+| Sharing | the organizer's Sharing tab: code, QR code (`QrCodeImage`, #507), copy and share | its ViewModel loads the event's join code (#504) | Event | planned (#504, #505, #506); `QrCodeImage` in PR #535 (#507) |
 | Event overview / Attendance | `EventOverviewScreen`, with `ManagerOverviewContent` for a manager | `AttendanceViewModel` | Event, Mission, Team, User, CheckIn; Clock planned for the `TeamNowCard` (#531) | wired; `TeamNowCard` (#528 to #531), day sections (#532) and pull to refresh (#526) planned |
 | Volunteer now card | `NowCard` at the top of the volunteer Overview (#514 to #516, #520) | `VolunteerNowViewModel` (#519), from `nowState` (#517) | Mission, CheckIn, Clock | planned (#514 to #520) |
 | Auto check-in | `AutoCheckInRoute`, on the volunteer's Overview | `AutoCheckInViewModel` | Mission, CheckIn, LocationProvider | wired; GPS accuracy planned (#276) |
@@ -82,12 +82,15 @@ decides whether it becomes a use case or stays one batch in `FirestoreTeamReposi
 | `LocationProvider` | `FusedLocationProvider` | Device GPS (Fused Location), not Firebase |
 | `QrScanner` (planned, #508) | CameraX and ML Kit barcode scanning | Device camera, not Firebase |
 | `Clock` (planned, #518) | ticks every minute | Device time, not Firebase |
+| `QrCodeGenerator` (#507, PR #535) | `ZxingQrCodeGenerator` (ZXing core) | On the device, not Firebase |
 
 `LocationProvider` is a sensor behind an interface, as `AGENTS.md` asks, so tests pass a fake
 position. `QrScanner` (#508) does the same for the camera, with a `FakeQrScanner`, and `Clock`
-(#518) for the time, so the now cards and today's missions are tested with a fake clock. Drawing
-a QR code (`QrCodeGenerator`, `QrCodeImage`, #507) is a UI component, not a dependency of a
-ViewModel, so it is not drawn. It is not in `RepositoryProvider`: `ShifterNavHost` takes it as a parameter.
+(#518) for the time, so the now cards and today's missions are tested with a fake clock.
+`QrCodeGenerator` (#507) turns a join code into the modules of a QR code, with ZXing kept inside
+`model/qr/`. Only the `QrCodeImage` component uses it, taking it as a parameter
+(`ZxingQrCodeGenerator` by default) so tests pass a fake: no ViewModel depends on it, so its box
+has no arrow, and it is not in `RepositoryProvider`.
 
 `LiveLocationPublisher` shares the volunteer's position while they consent: it reads
 `LocationProvider` and writes through `LiveLocationRepository`. `ShifterNavHost` starts it in the
