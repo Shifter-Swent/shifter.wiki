@@ -28,24 +28,42 @@ Who waits for whom in sprint 6, issue by issue. The issues and their fields are 
 - Completed issues stay visible in purple, with **all incoming and outgoing dependency arrows
   removed**. The remaining arrows show outstanding dependencies only.
 
-Status snapshot from the Scrum board on **14 November 2026**:
+Status snapshot from the Scrum board on **16 November 2026**:
 
 | Status | Issues |
 |---|---|
-| In Review | #160, #398, #408, #514 |
-| Done in 6 | #534, #539 |
+| In Review | #160, #398, #408, #442, #519, #526, #543 |
+| In Development | #508, #525 |
+| Done in 6 | #320, #507, #514, #515, #516, #517, #518, #528, #534, #539 |
 
 The Scrum status is the reference for this snapshot: opening a PR alone does not turn its issue
-green until the board says In Review. The completed #534 no longer
-has an arrow to #276; #539 has no dependencies to remove.
+green until the board says In Review. So #511 (PR #551), #512 (PR #557) and #525 (PR #558) stay
+grey until their issues are moved to In Review.
 
-**Merge first:** [#518](https://github.com/Shifter-Swent/shifter/issues/518) (shared clock), then [#517](https://github.com/Shifter-Swent/shifter/issues/517) (volunteer now state), [#514](https://github.com/Shifter-Swent/shifter/issues/514) and [#515](https://github.com/Shifter-Swent/shifter/issues/515) (the card's shell
-and time bar), [#507](https://github.com/Shifter-Swent/shifter/issues/507) and [#508](https://github.com/Shifter-Swent/shifter/issues/508) (the QR code image and the scanner). They unblock everyone else.
+Since the last snapshot, these arrows were removed with their completed issues: #507 → #504;
+#514 and #515 → #516, #529 and #530; #528 → #529 and #530; #518 → #517 and #531; #517 → #516
+and #519; #516 → #520.
 
-The clock and state are separate tasks and PRs: **#518 → #517 → #519 → #520**. The volunteer
-card (#516) needs #517's state type; the manager card integration (#531) needs #518's clock,
-alongside #529 and #530. Today's missions (#522), currently in the Product Backlog, also needs
-both #517 and #518 and stays outside this sprint diagram.
+**Merge first:** [#519](https://github.com/Shifter-Swent/shifter/issues/519) (state in the Planning, then #520), [#508](https://github.com/Shifter-Swent/shifter/issues/508) (the camera scanner) and
+[#510](https://github.com/Shifter-Swent/shifter/issues/510) (the scan screen, then #509 and #513), [#529](https://github.com/Shifter-Swent/shifter/issues/529) and [#530](https://github.com/Shifter-Swent/shifter/issues/530) (then #531), [#525](https://github.com/Shifter-Swent/shifter/issues/525)
+(then #532) and [#526](https://github.com/Shifter-Swent/shifter/issues/526) (then #527). The rest of the sprint waits on them.
+
+The clock and state chain is nearly done: #518 and #517 are merged, #519 is in review, and #520
+only waits for it (#516 and #320 are merged). The manager card (#531) now waits only on #529 and
+#530: #528, #514, #515 and #518 are merged.
+
+#508 is split in two PRs: the `QrScanner` interface and its fake are merged (PR #546), so #510
+can be built against the real interface; the camera implementation will complete #508.
+
+#526 (pull to refresh) was planned to land after #512, #531 and #532; it lands first instead,
+because #527 waits on its `RefreshableList`, and they will rebase on its one-line change.
+
+New in Sprint 6 since the last snapshot: #320 (keep why the volunteer is not checked in, merged;
+used by #516 and #520), #543 (shared date formats, follows #541 and #515, both merged) and #442
+(keep following the GPS after a map failure). None of them blocks or waits for another issue.
+
+Outside the sprint, in the Product Backlog: today's missions ([#522](https://github.com/Shifter-Swent/shifter/issues/522), [#523](https://github.com/Shifter-Swent/shifter/issues/523)) need #517 and
+#518, both merged now; [#556](https://github.com/Shifter-Swent/shifter/issues/556) (swipe between days in the Planning) needs #525.
 
 [#539](https://github.com/Shifter-Swent/shifter/issues/539) raises the SonarCloud line coverage
 gate from 90% to 95%. It is an independent Sprint 6 task in Mattia's lane, under Project foundations.
@@ -57,9 +75,9 @@ gate from 90% to 95%. It is an independent Sprint 6 task in Mattia's lane, under
 | Thibaud | Share the event from a new tab; delete teams | [#504](https://github.com/Shifter-Swent/shifter/issues/504), [#398](https://github.com/Shifter-Swent/shifter/issues/398), [#399](https://github.com/Shifter-Swent/shifter/issues/399), [#506](https://github.com/Shifter-Swent/shifter/issues/506) |
 | Mehdi | Make and read QR codes | [#507](https://github.com/Shifter-Swent/shifter/issues/507), [#508](https://github.com/Shifter-Swent/shifter/issues/508), [#509](https://github.com/Shifter-Swent/shifter/issues/509), [#521](https://github.com/Shifter-Swent/shifter/issues/521) |
 | Liam | Join an event by scanning; audit security rules | [#510](https://github.com/Shifter-Swent/shifter/issues/510), [#511](https://github.com/Shifter-Swent/shifter/issues/511), [#512](https://github.com/Shifter-Swent/shifter/issues/512), [#513](https://github.com/Shifter-Swent/shifter/issues/513), [#160](https://github.com/Shifter-Swent/shifter/issues/160) |
-| Yuael | Design the now card | [#514](https://github.com/Shifter-Swent/shifter/issues/514), [#515](https://github.com/Shifter-Swent/shifter/issues/515), [#516](https://github.com/Shifter-Swent/shifter/issues/516), [#526](https://github.com/Shifter-Swent/shifter/issues/526) |
+| Yuael | Design the now card; share date formats and refresh | [#514](https://github.com/Shifter-Swent/shifter/issues/514), [#515](https://github.com/Shifter-Swent/shifter/issues/515), [#516](https://github.com/Shifter-Swent/shifter/issues/516), [#320](https://github.com/Shifter-Swent/shifter/issues/320), [#526](https://github.com/Shifter-Swent/shifter/issues/526), [#543](https://github.com/Shifter-Swent/shifter/issues/543) |
 | Mattia | Bring the now card to life; raise the coverage gate | [#518](https://github.com/Shifter-Swent/shifter/issues/518), [#517](https://github.com/Shifter-Swent/shifter/issues/517), [#519](https://github.com/Shifter-Swent/shifter/issues/519), [#520](https://github.com/Shifter-Swent/shifter/issues/520), [#539](https://github.com/Shifter-Swent/shifter/issues/539) |
-| Luigi | A smaller check-in zone, missions by day | [#534](https://github.com/Shifter-Swent/shifter/issues/534), [#525](https://github.com/Shifter-Swent/shifter/issues/525), [#276](https://github.com/Shifter-Swent/shifter/issues/276), [#532](https://github.com/Shifter-Swent/shifter/issues/532), [#527](https://github.com/Shifter-Swent/shifter/issues/527) |
+| Luigi | A smaller check-in zone, missions by day; fix the map's GPS | [#534](https://github.com/Shifter-Swent/shifter/issues/534), [#525](https://github.com/Shifter-Swent/shifter/issues/525), [#276](https://github.com/Shifter-Swent/shifter/issues/276), [#532](https://github.com/Shifter-Swent/shifter/issues/532), [#527](https://github.com/Shifter-Swent/shifter/issues/527), [#442](https://github.com/Shifter-Swent/shifter/issues/442) |
 | Sefa | Give managers their now card; pick the event location | [#528](https://github.com/Shifter-Swent/shifter/issues/528), [#529](https://github.com/Shifter-Swent/shifter/issues/529), [#530](https://github.com/Shifter-Swent/shifter/issues/530), [#531](https://github.com/Shifter-Swent/shifter/issues/531), [#408](https://github.com/Shifter-Swent/shifter/issues/408) |
 
 ## Updating the diagram
