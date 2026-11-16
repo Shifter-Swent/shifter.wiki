@@ -33,7 +33,7 @@ route in `ShifterNavHost`, its dashed box and arrows turn solid.
 | Today's missions | at the top of `StaffEventsScreen`, with the `NowCard` (#523) | `TodayMissionsViewModel` (#522) | Mission, Event, Clock | planned (#522, #523) |
 | Create event | `CreateEventScreen`, `EventCreatedScreen` | `CreateEventViewModel`, `EventCreatedViewModel` | Event | wired |
 | Join event | `JoinEventScreen`, with its team selector | `JoinEventViewModel` | Event, MembershipRequest, Team | wired |
-| Scan a QR code | the scan screen, opened from Join Event (#510), its camera fallback (#511) and result sheet (#513); `ScanViewfinder` (#509) | the scanned code fills `JoinEventViewModel` | QrScanner (#508) | planned (#508 to #513) |
+| Scan a QR code | the scan screen, opened from Join Event (#510), its camera fallback (#511) and result sheet (#513); `ScanViewfinder` (#509) | the scanned code fills `JoinEventViewModel` | QrScanner (#508) | `QrScanner` done (#508: interface in #546, `CameraQrScanner`); screen planned (#509 to #513) |
 | Add / edit mission | `AddMissionScreen` | `AddMissionViewModel` (assignees from `RepositoryAssigneeCandidates`) | Event, Team, Mission, MembershipRequest, User | wired; editing (#395, #396) and managers (#393) done |
 | Organizer overview | `OrganizerOverviewScreen` | `OrganizerOverviewViewModel` (assignees from `RepositoryAssigneeCandidates`; the invitation code from Event, #294) | Event, Team, Mission, MembershipRequest, User | wired |
 | Sharing | the organizer's Sharing tab: code, QR code (`QrCodeImage`, #507), copy and share | its ViewModel loads the event's join code (#504) | Event | planned (#504, #505, #506); `QrCodeImage` in PR #535 (#507) |
@@ -80,7 +80,7 @@ decides whether it becomes a use case or stays one batch in `FirestoreTeamReposi
 | `ChatRepository` | `FirestoreChatRepository` | Firestore `events/{id}/teams/{id}/messages`, with the general (#425) and admin (#426) channels and announcements (#428) |
 | `LiveLocationRepository` | `FirestoreLiveLocationRepository` | Firestore, under each team of the event |
 | `LocationProvider` | `FusedLocationProvider` | Device GPS (Fused Location), not Firebase |
-| `QrScanner` (planned, #508) | CameraX and ML Kit barcode scanning | Device camera, not Firebase |
+| `QrScanner` (#508) | `CameraQrScanner`: CameraX, with ML Kit barcode scanning (model bundled) | Device camera, not Firebase |
 | `Clock` (planned, #518) | ticks every minute | Device time, not Firebase |
 | `QrCodeGenerator` (#507, PR #535) | `ZxingQrCodeGenerator` (ZXing core) | On the device, not Firebase |
 
