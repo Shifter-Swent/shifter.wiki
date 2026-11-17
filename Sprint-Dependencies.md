@@ -28,17 +28,18 @@ Who waits for whom in sprint 6, issue by issue. The issues and their fields are 
 - Completed issues stay visible in purple, with **all incoming and outgoing dependency arrows
   removed**. The remaining arrows show outstanding dependencies only.
 
-Status snapshot from the Scrum board on **16 November 2026**:
+Status snapshot from the Scrum board on **16 November 2026**, with #525 (PR #563) and #276
+(PR #562) moved to In Review on 17 November:
 
 | Status | Issues |
 |---|---|
-| In Review | #160, #398, #408, #442, #519, #526, #543 |
-| In Development | #508, #525 |
+| In Review | #160, #276, #398, #408, #442, #519, #525, #526, #543 |
+| In Development | #508 |
 | Done in 6 | #320, #507, #514, #515, #516, #517, #518, #528, #534, #539 |
 
 The Scrum status is the reference for this snapshot: opening a PR alone does not turn its issue
-green until the board says In Review. So #511 (PR #551), #512 (PR #557) and #525 (PR #558) stay
-grey until their issues are moved to In Review.
+green until the board says In Review. So #511 (PR #551) and #512 (PR #557) stay grey until their
+issues are moved to In Review.
 
 Since the last snapshot, these arrows were removed with their completed issues: #507 → #504;
 #514 and #515 → #516, #529 and #530; #528 → #529 and #530; #518 → #517 and #531; #517 → #516
