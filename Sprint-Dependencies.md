@@ -19,55 +19,27 @@ Who waits for whom in sprint 6, issue by issue. The issues and their fields are 
 - A **dashed blue arrow** crosses lanes: the issue at the tip needs the issue at the tail merged by a
   teammate. Until then, it is written against the contract given in its description.
 - Box colors show the issue's status on the Scrum board:
-  - **Green:** In Review.
-  - **Purple:** Done in 6 (completed, including work delivered by a merged PR).
-  - **Grey:** all other statuses.
-- All issue boxes have **solid borders**.
+  - **Grey:** Sprint Backlog.
+  - **Green:** In Development, In Review.
+  - **Purple:** Done in 6.
 - Small colored pills show the priority independently of the box color: **P0 red**, **P1 orange**,
   **P2 grey**.
 - Completed issues stay visible in purple, with **all incoming and outgoing dependency arrows
   removed**. The remaining arrows show outstanding dependencies only.
 
-Status snapshot from the Scrum board on **16 November 2026**, with #525 (PR #563), #276
-(PR #562) and #527 (PR #575) moved to In Review on 17 November:
+Status snapshot from the Scrum board on **18 November 2026**:
 
 | Status | Issues |
 |---|---|
-| In Review | #160, #276, #398, #408, #442, #519, #525, #526, #527, #543 |
-| In Development | #508 |
-| Done in 6 | #320, #507, #514, #515, #516, #517, #518, #528, #534, #539 |
+| Sprint Backlog | #399, #504, #506, #513, #520, #530, #531, #532 |
+| In Development | #529 |
+| In Review | #276, #398, #408, #509, #510, #521, #525, #527 |
+| Done in 6 | #160, #320, #442, #507, #508, #511, #512, #514, #515, #516, #517, #518, #519, #526, #528, #534, #539, #543 |
 
-The Scrum status is the reference for this snapshot: opening a PR alone does not turn its issue
-green until the board says In Review. So #511 (PR #551) and #512 (PR #557) stay grey until their
-issues are moved to In Review.
+**Merge first:** [#510](https://github.com/Shifter-Swent/shifter/issues/510) (then #509 and #513), [#529](https://github.com/Shifter-Swent/shifter/issues/529) and [#530](https://github.com/Shifter-Swent/shifter/issues/530) (then #531) and [#525](https://github.com/Shifter-Swent/shifter/issues/525)
+(then #532). The rest of the sprint waits on them.
 
-Since the last snapshot, these arrows were removed with their completed issues: #507 → #504;
-#514 and #515 → #516, #529 and #530; #528 → #529 and #530; #518 → #517 and #531; #517 → #516
-and #519; #516 → #520.
-
-**Merge first:** [#519](https://github.com/Shifter-Swent/shifter/issues/519) (state in the Planning, then #520), [#508](https://github.com/Shifter-Swent/shifter/issues/508) (the camera scanner) and
-[#510](https://github.com/Shifter-Swent/shifter/issues/510) (the scan screen, then #509 and #513), [#529](https://github.com/Shifter-Swent/shifter/issues/529) and [#530](https://github.com/Shifter-Swent/shifter/issues/530) (then #531), [#525](https://github.com/Shifter-Swent/shifter/issues/525)
-(then #532) and [#526](https://github.com/Shifter-Swent/shifter/issues/526) (then #527). The rest of the sprint waits on them.
-
-The clock and state chain is nearly done: #518 and #517 are merged, #519 is in review, and #520
-only waits for it (#516 and #320 are merged). The manager card (#531) now waits only on #529 and
-#530: #528, #514, #515 and #518 are merged.
-
-#508 is split in two PRs: the `QrScanner` interface and its fake are merged (PR #546), so #510
-can be built against the real interface; the camera implementation will complete #508.
-
-#526 (pull to refresh) was planned to land after #512, #531 and #532; it lands first instead,
-because #527 waits on its `RefreshableList`, and they will rebase on its one-line change.
-
-New in Sprint 6 since the last snapshot: #320 (keep why the volunteer is not checked in, merged;
-used by #516 and #520), #543 (shared date formats, follows #541 and #515, both merged) and #442
-(keep following the GPS after a map failure). None of them blocks or waits for another issue.
-
-Outside the sprint, in the Product Backlog: today's missions ([#522](https://github.com/Shifter-Swent/shifter/issues/522), [#523](https://github.com/Shifter-Swent/shifter/issues/523)) need #517 and
-#518, both merged now; [#556](https://github.com/Shifter-Swent/shifter/issues/556) (swipe between days in the Planning) needs #525.
-
-[#539](https://github.com/Shifter-Swent/shifter/issues/539) raises the SonarCloud line coverage
-gate from 90% to 95%. It is an independent Sprint 6 task in Mattia's lane, under Project foundations.
+Outside the sprint, in the Product Backlog: [#556](https://github.com/Shifter-Swent/shifter/issues/556) (swipe between days in the Planning) needs #525.
 
 ## Who does what
 
