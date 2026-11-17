@@ -28,12 +28,12 @@ Who waits for whom in sprint 6, issue by issue. The issues and their fields are 
 - Completed issues stay visible in purple, with **all incoming and outgoing dependency arrows
   removed**. The remaining arrows show outstanding dependencies only.
 
-Status snapshot from the Scrum board on **16 November 2026**, with #525 (PR #563) and #276
-(PR #562) moved to In Review on 17 November:
+Status snapshot from the Scrum board on **16 November 2026**, with #525 (PR #563), #276
+(PR #562) and #527 (PR #575) moved to In Review on 17 November:
 
 | Status | Issues |
 |---|---|
-| In Review | #160, #276, #398, #408, #442, #519, #525, #526, #543 |
+| In Review | #160, #276, #398, #408, #442, #519, #525, #526, #527, #543 |
 | In Development | #508 |
 | Done in 6 | #320, #507, #514, #515, #516, #517, #518, #528, #534, #539 |
 
