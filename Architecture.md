@@ -41,7 +41,7 @@ route in `ShifterNavHost`, its dashed box and arrows turn solid.
 | Volunteer now card | `NowCard` at the top of the volunteer Overview (#514 to #516, #520) | `VolunteerNowViewModel` (#519), from `nowState` (#517) | Mission, CheckIn, Clock | planned (#514 to #520) |
 | Auto check-in | `AutoCheckInRoute`, on the volunteer's Overview | `AutoCheckInViewModel` | Mission, CheckIn, LocationProvider | wired; GPS accuracy planned (#276) |
 | Planning | `PlanningScreen`, on the volunteer's Overview | `PlanningViewModel` | Mission, CheckIn | wired; day sections planned (#524, #525) |
-| Map | `MapScreen` | `MapViewModel` | Event, Mission, LiveLocation, User, LocationProvider | wired; recenter fix planned (#521) |
+| Map | `MapScreen` | `MapViewModel` | Event, Mission, LiveLocation, User, LocationProvider | wired; recenters on the user, or the venue without their position (#521) |
 | People: requests | `PeopleScreen` → `MembershipRequestsScreen` | `MembershipRequestVM` | MembershipRequest, User, Event | wired; pull to refresh planned (#527) |
 | People: participants | `PeopleScreen` → `ParticipantsList` | `ParticipantsViewModel` | MembershipRequest, Team, User | wired; moving a volunteer done (#397) |
 | Team setup | `TeamSetupScreen`, with `CreateTeamForm` for each new team | `TeamSetupViewModel`, `CreateTeamViewModel` | Team | wired; editing done (#226), deleting planned (#399, after #398) |
