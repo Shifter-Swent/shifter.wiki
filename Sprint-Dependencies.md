@@ -37,7 +37,6 @@ Status snapshot from the Scrum board on **19 November 2026**, before the sprint 
 | Status | Issues |
 |---|---|
 | Sprint Backlog | [#592](https://github.com/Shifter-Swent/shifter/issues/592) to [#620](https://github.com/Shifter-Swent/shifter/issues/620) (29 tasks) |
-| Product Backlog, planned for sprint 8 | [#621](https://github.com/Shifter-Swent/shifter/issues/621), [#622](https://github.com/Shifter-Swent/shifter/issues/622), [#623](https://github.com/Shifter-Swent/shifter/issues/623), [#624](https://github.com/Shifter-Swent/shifter/issues/624) |
 
 ## Merge first
 
@@ -48,7 +47,7 @@ Status snapshot from the Scrum board on **19 November 2026**, before the sprint 
 - **[#616](https://github.com/Shifter-Swent/shifter/issues/616) and [#614](https://github.com/Shifter-Swent/shifter/issues/614):** notifications reach the phone once the inbox and the engine are both merged; [#612](https://github.com/Shifter-Swent/shifter/issues/612) then opens the right screen on tap.
 - **`OrganizerOverviewScreen.kt`** is changed by [#597](https://github.com/Shifter-Swent/shifter/issues/597) (Shifts button), [#610](https://github.com/Shifter-Swent/shifter/issues/610) (Generate schedule button, and moving `AssignDialog` out of it) and [#615](https://github.com/Shifter-Swent/shifter/issues/615) (missions by day, team menu): Mehdi and Luigi agree on who moves `AssignDialog` first.
 
-Outside the sprint, in the Product Backlog: [#621](https://github.com/Shifter-Swent/shifter/issues/621) (signed build), [#622](https://github.com/Shifter-Swent/shifter/issues/622) (release workflow), [#623](https://github.com/Shifter-Swent/shifter/issues/623) (Play sign-in and map) and [#624](https://github.com/Shifter-Swent/shifter/issues/624) (store page) need [#609](https://github.com/Shifter-Swent/shifter/issues/609).
+Outside the sprint: the rest of Google Play (signed build, release workflow, Google sign-in and the map in the Play build, store page) is planned for sprint 8 and needs [#609](https://github.com/Shifter-Swent/shifter/issues/609); its issues will be created at the sprint 8 planning.
 
 The plan assumes sprint 6 is finished. If it is not, take out story 9 first ([#619](https://github.com/Shifter-Swent/shifter/issues/619), [#620](https://github.com/Shifter-Swent/shifter/issues/620)), then story 8 ([#595](https://github.com/Shifter-Swent/shifter/issues/595), [#608](https://github.com/Shifter-Swent/shifter/issues/608)), then story 7 ([#599](https://github.com/Shifter-Swent/shifter/issues/599), [#611](https://github.com/Shifter-Swent/shifter/issues/611)).
 
