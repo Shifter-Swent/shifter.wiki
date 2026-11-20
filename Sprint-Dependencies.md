@@ -9,6 +9,11 @@ Who waits for whom, sprint by sprint, issue by issue. The issues and their field
 
 # Sprint 7
 
+> **Live view:** [Shifter · Sprint 7](https://lvuilleum.github.io/shifter-sprint7/) shows these dependencies, each person's queue (what to do first, what waits for a merge) and the Figma screens of every task. It reads the [Scrum board](https://github.com/orgs/Shifter-Swent/projects/2) each time it opens: when an issue moves to *Done in 7*, the tasks waiting for it become *Prête* (ready).
+>
+> The first time, click **Connecter le board** and paste a [GitHub token (classic)](https://github.com/settings/tokens/new?scopes=read:project&description=Shifter%20Sprint%207) with only the `read:project` scope. It stays in your browser.
+
+
 Who waits for whom in sprint 7, issue by issue.
 
 ![Sprint 7 dependencies](images/sprint-7-dependencies.png)
