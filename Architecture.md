@@ -79,6 +79,7 @@ decides whether it becomes a use case or stays one batch in `FirestoreTeamReposi
 | `CheckInRepository` | `FirestoreCheckInRepository` | Firestore `events/{id}/missions/{id}/checkIns` |
 | `ChatRepository` | `FirestoreChatRepository` | Firestore `events/{id}/teams/{id}/messages`, with the general (#425) and admin (#426) channels and announcements (#428) |
 | `LiveLocationRepository` | `FirestoreLiveLocationRepository` | Firestore, under each team of the event |
+| `ShiftRepository` (#592, PR #711) | `FirestoreShiftRepository`, planned (#593) | Firestore `events/{id}/shifts`: the 2 h slots an organizer opens, read once (`getShifts`) or followed (`observeShifts`) |
 | `LocationProvider` | `FusedLocationProvider` | Device GPS (Fused Location), not Firebase |
 | `QrScanner` (#508) | `CameraQrScanner`: CameraX, with ML Kit barcode scanning (model bundled) | Device camera, not Firebase |
 | `Clock` (#518) | ticks every minute | Device time, not Firebase |
@@ -91,6 +92,12 @@ position. `QrScanner` (#508) does the same for the camera, with a `FakeQrScanner
 `model/qr/`. Only the `QrCodeImage` component uses it, taking it as a parameter
 (`ZxingQrCodeGenerator` by default) so tests pass a fake: no ViewModel depends on it, so its box
 has no arrow, and it is not in `RepositoryProvider`.
+
+The slot rules of the shifts (`model/shift/ShiftSlots.kt`, #592) are plain functions, not a
+repository: the 12 slots of a day, each from an even hour to the next one on the clock, and the id
+of a shift, taken from its start. They take the zone as a parameter, the phone's, like `eventDays`.
+`ShiftRepository` has no ViewModel yet, so its box has no arrow until the shift screens of Sprint 7
+(#596, #600, #607) use it.
 
 `LiveLocationPublisher` shares the volunteer's position while they consent: it reads
 `LocationProvider` and writes through `LiveLocationRepository`. `ShifterNavHost` starts it in the
