@@ -3,7 +3,7 @@
 Shifter follows MVVM: Compose screens and their ViewModels form the UI layer, and they only talk
 to repository interfaces in the data layer. Firebase is only used behind those interfaces.
 
-This diagram shows the target of the current sprint (Sprint 6): what is on `main`, plus what the
+This diagram shows the target of the current sprint (Sprint 7): what is on `main`, plus what the
 sprint's issues will add. Use it as a guide when you plan an issue: if your plan needs a
 dependency the diagram does not show, say so in the issue, and the diagram is updated.
 
@@ -28,26 +28,27 @@ route in `ShifterNavHost`, its dashed box and arrows turn solid.
 |---|---|---|---|---|
 | Sign in | `SignInScreen`, a single sign-in for both modes; `ChooseModeScreen`, which asks a new account "Volunteer or Organizer?" once | `SignInViewModel`, which enters the mode saved on the profile or sends a new account to the choice; `ChooseModeViewModel`, which creates the profile with the mode chosen | Auth, User | wired; single sign-in and mode choice in #503 |
 | Start | `StartScreen`, a spinner at launch with a session open | `StartViewModel`, which reads the mode saved on the profile and enters its app, or asks for it when there is no profile (#503) | Auth, User | wired (drawn with Sign in) |
-| Settings | `SettingsScreen` | `SettingsViewModel` | Auth, User, MembershipRequest, Team; `LocalSharingConsent`, shared with the live location publisher (not a repository, see the data layer) | wired |
-| My events | `OrgaEventsScreen`, `StaffEventsScreen` | `MyEventsViewModel`, `StaffEventsViewModel` (fed by `OrganizerEventsLoader`, `StaffEventsLoader`, `MembershipEventWithdrawer`) | Event, MembershipRequest, Team | wired; back to My Events after applying (#512), pull to refresh (#526) planned |
-| Today's missions | at the top of `StaffEventsScreen`, with the `NowCard` (#523) | `TodayMissionsViewModel` (#522) | Mission, Event, Clock | planned (#522, #523) |
-| Create event | `CreateEventScreen`, `EventCreatedScreen` | `CreateEventViewModel`, `EventCreatedViewModel` | Event | wired |
-| Join event | `JoinEventScreen`, with its team selector | `JoinEventViewModel` | Event, MembershipRequest, Team | wired |
-| Scan a QR code | the scan screen, opened from Join Event (#510), its camera fallback (#511) and result sheet (#513); `ScanViewfinder` (#509) | the scanned code fills `JoinEventViewModel` | QrScanner (#508) | `QrScanner` done (#508: interface in #546, `CameraQrScanner`); screen planned (#509 to #513) |
-| Add / edit mission | `AddMissionScreen` | `AddMissionViewModel` (assignees from `RepositoryAssigneeCandidates`) | Event, Team, Mission, MembershipRequest, User | wired; editing (#395, #396) and managers (#393) done |
-| Organizer overview | `OrganizerOverviewScreen` | `OrganizerOverviewViewModel` (assignees from `RepositoryAssigneeCandidates`; the invitation code moved to the Sharing tab, #504) | Team, Mission, MembershipRequest, User | wired |
+| Settings | `SettingsScreen`, with a Notifications section: one switch per kind, as a volunteer, a manager and an organizer (#620) | `SettingsViewModel` | Auth, User (the notification choices are saved on the profile, #619), MembershipRequest, Team; `LocalSharingConsent`, shared with the live location publisher (not a repository, see the data layer) | wired; notification choices planned (#619, PR #695; #620) |
+| My events | `OrgaEventsScreen`, `StaffEventsScreen`; on a pending card, "Change my shifts" opens the week grid in a sheet (#601), and a rejected request shows its badge (#603) | `MyEventsViewModel`, `StaffEventsViewModel` (fed by `OrganizerEventsLoader`, `StaffEventsLoader`, `MembershipEventWithdrawer`) | Event, MembershipRequest, Team; Shift, for the grid of a pending card (#601) | wired; back to My Events after applying (#512) and pull to refresh (#526) done; changing one's shifts (#601) and the rejected badge (#603) planned |
+| Create event | `CreateEventScreen`, `EventCreatedScreen` | `CreateEventViewModel`, `EventCreatedViewModel` | Event | wired; picking the location on a map, like a mission's, planned (#408) |
+| Join event | `JoinEventScreen`, with its team selector, then the week grid (`ShiftGrid` in Pick mode) when the event has shifts (#600) | `JoinEventViewModel` | Event, MembershipRequest, Team; Shift (#600) | wired; picking shifts planned (#600), recorded on the shifts by `apply` (#594) |
+| Scan a QR code | `ScanScreen`, opened from Join Event (#510), with `ScanViewfinder` (#509), its fallback to the typed code (#511) and its result sheet (#513) | the scanned code fills `JoinEventViewModel` | QrScanner (#508) | wired (#508 to #513) |
+| Add / edit mission | `AddMissionScreen` | `AddMissionViewModel` (assignees from `RepositoryAssigneeCandidates`, moving to `model/mission/` in #670) | Event, Team, Mission, MembershipRequest, User | wired; editing (#395, #396) and managers (#393) done |
+| Organizer overview | `OrganizerOverviewScreen`: the missions one day at a time, with the team menu (#584, #633); the people of each mission as `PersonChip`s and the "No schedule yet" banner (#615); "Shifts" and "Generate schedule" buttons under "Manage teams" (#597, #610) | `OrganizerOverviewViewModel` (assignees from `RepositoryAssigneeCandidates`; the names of each mission's people from `UserRepository.displayNames`, #615; the invitation code moved to the Sharing tab, #504) | Event (the days, #584), Team, Mission, MembershipRequest, User | wired; days and team menu done (#584, #633); people on each mission planned (#615) |
+| Shifts | `ShiftsScreen` (#597): the organizer's week grid of 2 h slots, in View or Edit, built on the shared `ShiftGrid` (#598); opened by the "Shifts" button next to "Manage teams" (route `OrganizerEventScreen.ManageShifts`) | `ShiftsViewModel` (#596) | Event, Shift | planned (#596 to #598) |
+| Generate schedule | `AutoScheduleScreen` (#610): the proposal one day at a time, accepted in one tap; a short mission opens the assign dialog, moved out of `OrganizerOverviewScreen` (route `OrganizerEventScreen.AutoSchedule`) | `AutoScheduleViewModel` (#607), which runs `proposeSchedule` (#604, #605) and saves with `MissionRepository.addAssignees` (#606) | Event (the days), Team, Mission, MembershipRequest, User, Shift | planned (#605 to #607, #610); the contract done (#604, PR #641) |
 | Sharing | `SharingScreen`, the organizer's Share tab: QR code (`QrCodeImage`, #507), code, copy, and share through `EventSharer` (the system share sheet) | `EventCreatedViewModel`, the one of the event creation, which loads the event's title and join code | Event | wired (#504, PRs #565 and #576); exporting the QR code as an image planned (#506) |
-| Event overview / Attendance | `EventOverviewScreen`, with `ManagerOverviewContent` for a manager; `TeamNowCard` (#529, #530), built on the shared now-card components (#514, #515), at the top of the manager's Overview (#531) | `AttendanceViewModel`; `teamNowState` and the shared `AttendanceStatus` (#528) give the card its state, read from the missions the screen already holds, and its rows check a volunteer in through the screen's own `checkIn` with its Undo: the card has no ViewModel or repository of its own | Event, Mission, Team, User, CheckIn, Clock | wired; `teamNowState` and the shared status done (#528, PR #545); all five `TeamNowCard` states done (#529, PRs #564 and #578; #530, PR #582), Compose-tested, the green check-in moment preserved across Missing → Running and Missing → Arriving; shown at the top of the manager Overview with its check-in, its Undo and "View team on map" switching to the Map tab (#531, PR #629), reading the current event day alone, 04:00 to 04:00, through the `runsOnEventDay` it shares with the Planning; day sections (#532) and pull to refresh (#526) planned |
-| Volunteer now card | `NowCard` at the top of the volunteer Overview (#514 to #516, #520) | `VolunteerNowViewModel` (#519), from `nowState` (#517) | Mission, CheckIn, Clock | planned (#514 to #520) |
-| Auto check-in | `AutoCheckInRoute`, on the volunteer's Overview | `AutoCheckInViewModel` | Mission, CheckIn, LocationProvider | wired; GPS accuracy planned (#276) |
-| Planning | `PlanningScreen`, on the volunteer's Overview | `PlanningViewModel` | Mission, CheckIn | wired; day sections planned (#524, #525) |
-| Map | `MapScreen` | `MapViewModel` | Event, Mission, LiveLocation, User, LocationProvider | wired; one button centers on the user when their position is known, another on the venue (#521); the organizer's map is located too, given the `LocationProvider` like the volunteer's (#655, PR #658), and reads it only, sharing nothing |
-| People: requests | `PeopleScreen` → `MembershipRequestsScreen` | `MembershipRequestVM` | MembershipRequest, User, Event | wired; pull to refresh planned (#527) |
+| Event overview / Attendance | `EventOverviewScreen`, with `ManagerOverviewContent` for a manager; `TeamNowCard` (#529, #530), built on the shared now-card components (#514, #515), at the top of the manager's Overview (#531) | `AttendanceViewModel`; `teamNowState` and the shared `AttendanceStatus` (#528) give the card its state, read from the missions the screen already holds, and its rows check a volunteer in through the screen's own `checkIn` with its Undo: the card has no ViewModel or repository of its own | Event, Mission, Team, User, CheckIn, Clock | wired; `teamNowState` and the shared status done (#528, PR #545); all five `TeamNowCard` states done (#529, PRs #564 and #578; #530, PR #582), Compose-tested, the green check-in moment preserved across Missing → Running and Missing → Arriving; shown at the top of the manager Overview with its check-in, its Undo and "View team on map" switching to the Map tab (#531, PR #629), reading the current event day alone, 04:00 to 04:00, through the `runsOnEventDay` it shares with the Planning; missions one day at a time (#532, PR #584) and pull to refresh (#526) done |
+| Auto check-in | `AutoCheckInRoute`, on the volunteer's Overview | `AutoCheckInViewModel` | Mission, CheckIn, LocationProvider | wired; GPS accuracy done (#276) |
+| Planning and now card | `PlanningScreen`, on the volunteer's Overview, one day at a time (#524, #525), with the `NowCard` on top in place of the check-in card (#514 to #516, #520) | `PlanningViewModel`, which also holds the now state (#517, #519) | Mission, CheckIn, Event, Clock | wired; opening on a given day, for a tapped notification, planned (#612) |
+| Map | `MapScreen` | `MapViewModel` | Event, Mission, LiveLocation, User, LocationProvider | wired; one button centers on the user when their position is known, another on the venue (#521); the organizer's map is located too, given the `LocationProvider` like the volunteer's (#655, PR #658), and reads it only, sharing nothing; asking for the location on the Map tab planned (#653) |
+| People: requests | `PeopleScreen` → `MembershipRequestsScreen`, each request with its chosen shifts as chips (#602) | `MembershipRequestVM` | MembershipRequest, User, Event; Shift (#602) | wired; pull to refresh done (#527); chosen shifts planned (#602) |
 | People: participants | `PeopleScreen` → `ParticipantsList` | `ParticipantsViewModel` | MembershipRequest, Team, User | wired; moving a volunteer done (#397) |
-| Team setup | `TeamSetupScreen`, with `CreateTeamForm` for each new team | `TeamSetupViewModel`, `CreateTeamViewModel` | Team | wired; editing done (#226), deleting planned (#399, after #398) |
-| Discussions: channels | `ChatChannelsScreen`, with the general and admin channels (#427) | `ChatChannelsViewModel` | Team | wired |
-| Discussions: chat | `TeamChatScreen`, with announcements (#429) | `TeamChatViewModel` | Chat, User, Team | wired; announcement filter in the Product Backlog (#430) |
+| Team setup | `TeamSetupScreen`, with `CreateTeamForm` for each new team | `TeamSetupViewModel`, `CreateTeamViewModel` | Team | wired; editing done (#226), deleting done (#399, PR #626, on the batch of #398) |
+| Discussions: channels | `ChatChannelsScreen`, with the general and admin channels (#427), restyled (#577, #697), each row with its last message and unread count (#706) | `ChatChannelsViewModel` | Team; Chat, User and ReadMarker for the last message and the unread count (#703, #704, #707) | wired; restyle and unread counts planned (#577, #697, #703 to #707) |
+| Discussions: chat | `TeamChatScreen`, with announcements (#429); restyled (#698 to #702), with the unread divider and the "↓" button (#715, #716) | `TeamChatViewModel`, which marks the channel read once it is seen (#705) | Chat, User, Team; ReadMarker (#705) | wired; restyle and unread messages planned (#698 to #702, #705, #715, #716); announcement filter in the Product Backlog (#430) |
 | Location sharing indicator | `LocationSharingUi`, shown on every screen (#405) | `LocationSharingViewModel` | Event, Team, User | wired |
+| Notifications | no screen: Android notifications, one channel per kind (#614); a tap opens its screen through `MainActivity` and `ShifterNavHost` (#612) | no ViewModel: `NotificationEngine` (#614) formats the inbox (one `NotificationFormat` per kind) and runs the `TimedCheck`s (`OpenSpots` #608, `MissedCheckIn` #611), skipping the kinds turned off in Settings | NotificationInbox, User (the choices, #619), Event and Mission (`OpenSpots`), Team, Mission and CheckIn (`MissedCheckIn`), Clock | planned (#612, #614, #616); the contract (#613, PR #634) and `OpenSpots` (#608, PR #660) done |
 
 `User` stands for public profiles: other users' names are read from `publicProfiles/{uid}`, never
 from `users/{uid}`, which only its owner reads. The user's own profile also holds their mode and
@@ -55,23 +56,29 @@ their consent to share their position.
 
 ## Domain layer
 
-Empty for now: no business rule is shared between ViewModels yet, so each ViewModel calls its
-repositories directly.
+Empty for now: no use case sits between the ViewModels and the repositories, so each ViewModel
+calls its repositories directly.
+
+Sprint 7 adds pure rules in `model/`, plain Kotlin functions with no repository: the slots of the
+shifts and the joining of back-to-back ones (#592, #600), used by Join event, My events and the
+Requests; the schedule proposal, `proposeSchedule` (#604, #605), called by `AutoScheduleViewModel`;
+and the formats of the notifications (#613). They are not drawn: they come into this layer if a use
+case needs them.
 
 The first use cases will come with the volunteer and manager screens, e.g. "the missions of my
 team" (a team's mission concerns all its members), needed by the volunteer Overview, the Planning
 and the check-in, or "my role in this event" (organizer, manager or member), already computed in
 `AddMissionViewModel`.
 
-Deleting a team (#398) is another candidate: it removes data from several collections, and #398
-decides whether it becomes a use case or stays one batch in `FirestoreTeamRepository`.
+Deleting a team (#398) was another candidate: it removes data from several collections, and it
+stayed one batch in `FirestoreTeamRepository.deleteTeam` (PR #485).
 
 ## Data layer
 
 | Repository | Firebase implementation | Backend |
 |---|---|---|
 | `AuthRepository` | `AuthRepositoryFirebase` | Firebase Auth (Google Sign-In) |
-| `UserRepository` | `UserRepositoryFirestore` | Firestore `users` (private profile), `publicProfiles` (name others see) |
+| `UserRepository` | `UserRepositoryFirestore` | Firestore `users` (private profile, with the notification choices, #619), `publicProfiles` (name others see) |
 | `EventRepository` | `FirestoreEventRepository` | Firestore `events` |
 | `TeamRepository` | `FirestoreTeamRepository` | Firestore `events/{id}/teams` |
 | `MissionRepository` | `FirestoreMissionRepository` | Firestore `events/{id}/missions` |
@@ -79,10 +86,12 @@ decides whether it becomes a use case or stays one batch in `FirestoreTeamReposi
 | `CheckInRepository` | `FirestoreCheckInRepository` | Firestore `events/{id}/missions/{id}/checkIns` |
 | `ChatRepository` | `FirestoreChatRepository` | Firestore `events/{id}/teams/{id}/messages`, with the general (#425) and admin (#426) channels and announcements (#428) |
 | `LiveLocationRepository` | `FirestoreLiveLocationRepository` | Firestore, under each team of the event |
-| `ShiftRepository` (#592, PR #711) | `FirestoreShiftRepository`, planned (#593) | Firestore `events/{id}/shifts`: the 2 h slots an organizer opens, read once (`getShifts`) or followed (`observeShifts`) |
+| `ShiftRepository` (#592, PR #711) | `FirestoreShiftRepository`, planned (#593) | Firestore `events/{id}/shifts`: the 2 h slots an organizer opens, read once (`getShifts`) or followed (`observeShifts`); applying adds the volunteer to the slots they chose (#594) |
+| `NotificationInbox` (#613, PR #634) | `FirestoreNotificationInbox`, planned (#616) | Firestore `users/{uid}/notifications`: the notifications waiting for their recipient's phone |
+| `ReadMarkerRepository`, planned (#704) | DataStore, planned (#704) | On the phone, not Firebase: how far the user read each channel |
 | `LocationProvider` | `FusedLocationProvider` | Device GPS (Fused Location), not Firebase |
 | `QrScanner` (#508) | `CameraQrScanner`: CameraX, with ML Kit barcode scanning (model bundled) | Device camera, not Firebase |
-| `Clock` (#518) | ticks every minute | Device time, not Firebase |
+| `MinuteClock` (#518), drawn as Clock | `DeviceMinuteClock`, ticks every minute | Device time, not Firebase |
 | `QrCodeGenerator` (#507, PR #535) | `ZxingQrCodeGenerator` (ZXing core) | On the device, not Firebase |
 
 `LocationProvider` is a sensor behind an interface, as `AGENTS.md` asks, so tests pass a fake
@@ -96,8 +105,9 @@ has no arrow, and it is not in `RepositoryProvider`.
 The slot rules of the shifts (`model/shift/ShiftSlots.kt`, #592) are plain functions, not a
 repository: the 12 slots of a day, each from an even hour to the next one on the clock, and the id
 of a shift, taken from its start. They take the zone as a parameter, the phone's, like `eventDays`.
-`ShiftRepository` has no ViewModel yet, so its box has no arrow until the shift screens of Sprint 7
-(#596, #600, #607) use it.
+`ShiftRepository` is read by the organizer's Shifts (#596), Join event (#600), My events (#601), the
+Requests (#602) and the schedule proposal (#607). The volunteers' choices are written by
+`MembershipRequestRepository`, in the transaction of the request (#594).
 
 `LiveLocationPublisher` shares the volunteer's position while they consent: it reads
 `LocationProvider` and writes through `LiveLocationRepository`. `ShifterNavHost` starts it in the
@@ -123,6 +133,23 @@ handing the consent to the coordinator, so GPS stops without waiting for the Fir
 Once the off write is submitted, or queued offline, `confirmOff()` lets the next consent the
 publisher observes end the override, and `release()` drops it at once when sharing is turned back
 on or the save fails.
+
+Notifications go through an inbox in Firestore, with no server (#613). Whoever acts writes the
+notification in the recipient's `users/{uid}/notifications`, in the transaction or batch of the
+action itself: `apply` (#595); `accept`, `reject`, `withdraw` and `moveToTeam` (#599, #603);
+`addMember` and `removeMember` (#599); `updateAssignees`, `updateMission` and `addAssignees` (#606,
+#617); and the `send` of an announcement (#618). Nobody writes in their own inbox. The inbox holds
+data, not text: the recipient's phone writes the text. `NotificationEngine` (#614) reads the
+pending notifications through `FirestoreNotificationInbox` (#616), formats them, runs the
+`TimedCheck`s, which the phone computes from the time, shows them with `AndroidNotifier`, then
+deletes them. It follows the inbox while the app is open, and WorkManager runs it every 15 minutes
+when the app is closed; `SeenStore`, in SharedPreferences, keeps a timed check from showing twice.
+The engine is not a ViewModel, but it is drawn as the Notifications box, since notifications are a
+feature of their own.
+
+`ReadMarkerRepository` (#704) is the app's first local store: how far the user read each channel,
+in DataStore on the phone, since nobody else needs it. The channel list counts the unread messages
+from it (#707), and the chat marks a channel read once it is seen (#705).
 
 Encrypting the messages (#407) will add a component next to `ChatRepository`; it is drawn once
 the issue has decided who holds the keys.
