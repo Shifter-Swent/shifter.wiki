@@ -48,8 +48,25 @@
 
 - [[Architecture]]: layers, screens, view models and repositories, kept in step with `main`.
 - [Firestore schema](https://github.com/Shifter-Swent/shifter/blob/main/docs/firestore-schema.md): collections, fields and security rules.
+- [The board](#the-board): how the closed issues move on the Scrum board.
 - [[Naming conventions]]: how we name branches, commits, classes, functions, tests and test tags.
 - [`AGENTS.md`](https://github.com/Shifter-Swent/shifter/blob/main/AGENTS.md): rules for every contributor, human or AI (MVVM, definition of done, PRs).
+
+## The board
+
+How the [Scrum board](https://github.com/orgs/Shifter-Swent/projects/2) moves the closed issues by itself (#714):
+
+| When | What happens | Done by |
+|---|---|---|
+| A user story is moved to **Implemented User stories**, once its acceptance criteria are checked | It is closed and stays in that column | The board's workflow **"Auto-close issue"**, set on that column |
+| A user story is closed by hand | It goes to **Implemented User stories** | [`board.yml`](https://github.com/Shifter-Swent/shifter/blob/main/.github/workflows/board.yml) |
+| Any other issue is closed, e.g. a task by its PR's `Closes #N` | It goes to the current sprint's **Done in N**, the one with the highest N | `board.yml` |
+
+- **"Item closed" is off.** That built-in workflow sent every closed issue to the sprint's Done column: with "Auto-close issue", a story moved to Implemented User stories was closed, then moved away. `board.yml` treats a story and a task differently, so nothing loops.
+- **A user story is an issue of type `Feature`**, which the user story template sets. A story without it goes to Done like a task.
+- **A new sprint** only needs its column, "Done in N": `board.yml` takes it as soon as it is on the board. Renaming "Implemented User stories" or the `Status` field makes the runs fail until `board.yml` is updated.
+- **The token**: `GITHUB_TOKEN` cannot reach the board, so `board.yml` uses the secret `PROJECT_TOKEN`, a classic token of **Mehdi (Dimspronos)** with only the `project` scope, which **expires on 22 February 2027**. Until it is renewed, closed issues stay where they are and the runs fail in Actions. To renew it: create a new classic token with only the `project` scope, then replace the value of `PROJECT_TOKEN` in the repo's Settings → Secrets and variables → Actions, and update the owner and date here.
+- **Trying it**: Actions → "Board - Move closed issues" → Run workflow, with an issue number and "dry run" on, says where the issue would go without moving it.
 
 ## Scrum roles
 
