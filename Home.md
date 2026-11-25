@@ -64,9 +64,9 @@ How the [Scrum board](https://github.com/orgs/Shifter-Swent/projects/2) moves th
 
 - **"Item closed" is off.** That built-in workflow sent every closed issue to the sprint's Done column: with "Auto-close issue", a story moved to Implemented User stories was closed, then moved away. `board.yml` treats a story and a task differently, so nothing loops.
 - **A user story is an issue of type `Feature`**, which the user story template sets. A story without it goes to Done like a task.
-- **A new sprint** only needs its column, "Done in N": `board.yml` takes it as soon as it is on the board. Renaming "Implemented User stories" or the `Status` field makes the runs fail until `board.yml` is updated.
+- **A new sprint** only needs its column, "Done in N": `board.yml` takes it as soon as it is on the board. So add it when that sprint starts, not before: the tasks still closed in the current sprint would go to the next one. Renaming "Implemented User stories" or the `Status` field makes the runs fail until `board.yml` is updated.
 - **The token**: `GITHUB_TOKEN` cannot reach the board, so `board.yml` uses the secret `PROJECT_TOKEN`, a classic token of **Mehdi (Dimspronos)** with only the `project` scope, which **expires on 22 February 2027**. Until it is renewed, closed issues stay where they are and the runs fail in Actions. To renew it: create a new classic token with only the `project` scope, then replace the value of `PROJECT_TOKEN` in the repo's Settings → Secrets and variables → Actions, and update the owner and date here.
-- **Trying it**: Actions → "Board - Move closed issues" → Run workflow, with an issue number and "dry run" on, says where the issue would go without moving it.
+- **Trying it**: Actions → "Board - Move closed issues" → Run workflow, with an issue number and "dry run" on, says where the issue would go without moving it. An issue that is open, or was reopened since, is never moved.
 
 ## Scrum roles
 
