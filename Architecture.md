@@ -86,7 +86,7 @@ stayed one batch in `FirestoreTeamRepository.deleteTeam` (PR #485).
 | `CheckInRepository` | `FirestoreCheckInRepository` | Firestore `events/{id}/missions/{id}/checkIns` |
 | `ChatRepository` | `FirestoreChatRepository` | Firestore `events/{id}/teams/{id}/messages`, with the general (#425) and admin (#426) channels and announcements (#428) |
 | `LiveLocationRepository` | `FirestoreLiveLocationRepository` | Firestore, under each team of the event |
-| `ShiftRepository` (#592, PR #711) | `FirestoreShiftRepository`, planned (#593) | Firestore `events/{id}/shifts`: the 2 h slots an organizer opens, read once (`getShifts`) or followed (`observeShifts`); applying adds the volunteer to the slots they chose (#594) |
+| `ShiftRepository` (#592, PR #711) | `FirestoreShiftRepository` (#593, PRs #725 and #762) | Firestore `events/{id}/shifts`: the 2 h slots an organizer opens, read once (`getShifts`) or followed (`observeShifts`); applying adds the volunteer to the slots they chose (#594) |
 | `NotificationInbox` (#613, PR #634) | `FirestoreNotificationInbox`, planned (#616) | Firestore `users/{uid}/notifications`: the notifications waiting for their recipient's phone |
 | `ReadMarkerRepository`, planned (#704) | DataStore, planned (#704) | On the phone, not Firebase: how far the user read each channel |
 | `LocationProvider` | `FusedLocationProvider` | Device GPS (Fused Location), not Firebase |
