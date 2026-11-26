@@ -4,8 +4,73 @@
 Who waits for whom, sprint by sprint, issue by issue. The issues and their fields are on the
 [Scrum board](https://github.com/orgs/Shifter-Swent/projects/2).
 
+- [Sprint 8](#sprint-8)
 - [Sprint 7](#sprint-7)
 - [Sprint 6](#sprint-6)
+
+# Sprint 8
+
+Who waits for whom in sprint 8, issue by issue.
+
+![Sprint 8 dependencies](images/sprint-8-dependencies.png)
+
+## Sprint goal
+
+**"Shifter is ready for Google Play's closed testing, and the M2 feedback is applied."**
+
+- **Finish sprint 7**: the shifts left ([#601](https://github.com/Shifter-Swent/shifter/issues/601), [#602](https://github.com/Shifter-Swent/shifter/issues/602), [#603](https://github.com/Shifter-Swent/shifter/issues/603)), the Overview by day ([#615](https://github.com/Shifter-Swent/shifter/issues/615)), the notifications of [#595](https://github.com/Shifter-Swent/shifter/issues/595) and [#599](https://github.com/Shifter-Swent/shifter/issues/599), the last tap of [#612](https://github.com/Shifter-Swent/shifter/issues/612), and the unread counts of the channel list ([#703](https://github.com/Shifter-Swent/shifter/issues/703), [#704](https://github.com/Shifter-Swent/shifter/issues/704), [#707](https://github.com/Shifter-Swent/shifter/issues/707), [#706](https://github.com/Shifter-Swent/shifter/issues/706), [#733](https://github.com/Shifter-Swent/shifter/issues/733)).
+- **Google Play** ([#590](https://github.com/Shifter-Swent/shifter/issues/590), [#685](https://github.com/Shifter-Swent/shifter/issues/685), [#686](https://github.com/Shifter-Swent/shifter/issues/686)): a signed build installed from internal testing ([#683](https://github.com/Shifter-Swent/shifter/issues/683), [#687](https://github.com/Shifter-Swent/shifter/issues/687)), with what Google requires of an app with accounts (deleting an account: [#688](https://github.com/Shifter-Swent/shifter/issues/688) to [#691](https://github.com/Shifter-Swent/shifter/issues/691)) and of an app where users talk to each other (report and block: [#692](https://github.com/Shifter-Swent/shifter/issues/692) to [#694](https://github.com/Shifter-Swent/shifter/issues/694); the terms accepted: [#682](https://github.com/Shifter-Swent/shifter/issues/682), [#684](https://github.com/Shifter-Swent/shifter/issues/684)). Publishing on the closed track and the store page wait for the association's D-U-N-S number ([#777](https://github.com/Shifter-Swent/shifter/issues/777)).
+- **M2 feedback**: the points the coaches named, fixed at once: Sonar's complexity limit ([#741](https://github.com/Shifter-Swent/shifter/issues/741), [#742](https://github.com/Shifter-Swent/shifter/issues/742), [#743](https://github.com/Shifter-Swent/shifter/issues/743)) and the quality gate ([#744](https://github.com/Shifter-Swent/shifter/issues/744)), live requests and statuses ([#738](https://github.com/Shifter-Swent/shifter/issues/738), [#739](https://github.com/Shifter-Swent/shifter/issues/739)), forms ([#746](https://github.com/Shifter-Swent/shifter/issues/746), [#747](https://github.com/Shifter-Swent/shifter/issues/747)), the first screens ([#748](https://github.com/Shifter-Swent/shifter/issues/748), [#749](https://github.com/Shifter-Swent/shifter/issues/749)), the location ([#740](https://github.com/Shifter-Swent/shifter/issues/740), [#750](https://github.com/Shifter-Swent/shifter/issues/750)), the chat ([#736](https://github.com/Shifter-Swent/shifter/issues/736), [#737](https://github.com/Shifter-Swent/shifter/issues/737)), the Overview ([#745](https://github.com/Shifter-Swent/shifter/issues/745)), the automatic check-in ([#482](https://github.com/Shifter-Swent/shifter/issues/482)) and the user tests ([#752](https://github.com/Shifter-Swent/shifter/issues/752)).
+
+## How to read it
+
+- One lane per person, grouped by team: each team works mostly on one subject, so everyone knows whom to ask for a review.
+- Columns go from what to start first (left) to what comes last (right).
+- A **solid arrow** links two issues of the same person, done in order.
+- A **dashed blue arrow** crosses lanes: the issue at the tip needs the issue at the tail merged by a teammate. It runs in the gaps between the boxes: [#682](https://github.com/Shifter-Swent/shifter/issues/682) to [#684](https://github.com/Shifter-Swent/shifter/issues/684) and [#691](https://github.com/Shifter-Swent/shifter/issues/691), [#688](https://github.com/Shifter-Swent/shifter/issues/688) to [#691](https://github.com/Shifter-Swent/shifter/issues/691), [#683](https://github.com/Shifter-Swent/shifter/issues/683) to [#687](https://github.com/Shifter-Swent/shifter/issues/687).
+- A **blue pill** ([#594](https://github.com/Shifter-Swent/shifter/issues/594), [PR #774](https://github.com/Shifter-Swent/shifter/pull/774)) means the task needs that pull request, already in review, merged first.
+- An **amber "Day 1" pill** marks what to start on the first day: the targetSdk ([#683](https://github.com/Shifter-Swent/shifter/issues/683)), the legal texts ([#682](https://github.com/Shifter-Swent/shifter/issues/682)) and the association ([#777](https://github.com/Shifter-Swent/shifter/issues/777)), which the release and the terms wait for.
+- A **dashed border** marks an issue carried from sprint 7.
+- Box colors and priority pills are the ones of sprint 7: **grey** Sprint Backlog, **green** In Development or In Review, **purple** Done in 8; **P0 red**, **P1 orange**, **P2 grey**. Completed issues stay in purple, with their incoming and outgoing arrows removed.
+
+Status snapshot from the Scrum board on **26 November 2026**, before the sprint starts:
+
+| Status | Issues |
+|---|---|
+| Sprint Backlog | the 42 tasks of the diagram |
+
+## Merge first
+
+- **Day one:** [#682](https://github.com/Shifter-Swent/shifter/issues/682) (the privacy policy and the terms, Mehdi) gives the URLs that [#684](https://github.com/Shifter-Swent/shifter/issues/684) and [#691](https://github.com/Shifter-Swent/shifter/issues/691) need; [#683](https://github.com/Shifter-Swent/shifter/issues/683) (targetSdk 35, Yuael) touches many screens, so it goes first, in one short PR, before the release [#687](https://github.com/Shifter-Swent/shifter/issues/687); the association ([#777](https://github.com/Shifter-Swent/shifter/issues/777), Mehdi) starts at once, because the D-U-N-S number takes days.
+- **[#692](https://github.com/Shifter-Swent/shifter/issues/692)** before [#693](https://github.com/Shifter-Swent/shifter/issues/693) and [#694](https://github.com/Shifter-Swent/shifter/issues/694) (Liam): the repositories of the reports and the blocks.
+- **[#688](https://github.com/Shifter-Swent/shifter/issues/688)** before [#689](https://github.com/Shifter-Swent/shifter/issues/689) and [#690](https://github.com/Shifter-Swent/shifter/issues/690) (Sefa), and before the deletion request page [#691](https://github.com/Shifter-Swent/shifter/issues/691) (Thibaud), which says what is deleted.
+- **[#594](https://github.com/Shifter-Swent/shifter/issues/594)** (in review) before [#595](https://github.com/Shifter-Swent/shifter/issues/595) (Thibaud), [#599](https://github.com/Shifter-Swent/shifter/issues/599) (Sefa) and [#603](https://github.com/Shifter-Swent/shifter/issues/603) (Mattia), which add a few lines to the same transaction; **[PR #774](https://github.com/Shifter-Swent/shifter/pull/774)** before the last PR of [#612](https://github.com/Shifter-Swent/shifter/issues/612).
+- **[#742](https://github.com/Shifter-Swent/shifter/issues/742)** before [#746](https://github.com/Shifter-Swent/shifter/issues/746) and [#747](https://github.com/Shifter-Swent/shifter/issues/747) (Thibaud): splitting `validate` first makes the two form changes simpler. **[#738](https://github.com/Shifter-Swent/shifter/issues/738)** before [#743](https://github.com/Shifter-Swent/shifter/issues/743), in the same file.
+- **[#687](https://github.com/Shifter-Swent/shifter/issues/687)** uploads to internal testing once [#777](https://github.com/Shifter-Swent/shifter/issues/777) gives the Play Console account; until then, the workflow builds the signed bundle.
+- **Files several people touch:** `SettingsScreen` ([#684](https://github.com/Shifter-Swent/shifter/issues/684), [#690](https://github.com/Shifter-Swent/shifter/issues/690), [#693](https://github.com/Shifter-Swent/shifter/issues/693)), `TeamChatViewModel` ([#693](https://github.com/Shifter-Swent/shifter/issues/693), [#736](https://github.com/Shifter-Swent/shifter/issues/736), [#733](https://github.com/Shifter-Swent/shifter/issues/733)), `MembershipRequestRepository` ([#738](https://github.com/Shifter-Swent/shifter/issues/738), [#739](https://github.com/Shifter-Swent/shifter/issues/739), [#689](https://github.com/Shifter-Swent/shifter/issues/689)) and `OrganizerOverviewScreen` ([#615](https://github.com/Shifter-Swent/shifter/issues/615), [#745](https://github.com/Shifter-Swent/shifter/issues/745), [#612](https://github.com/Shifter-Swent/shifter/issues/612)). Whoever merges last rebases.
+
+## Who does what
+
+| Person | Team | Issues | Hours |
+|---|---|---|---|
+| Liam | Chat and moderation | [#692](https://github.com/Shifter-Swent/shifter/issues/692), [#693](https://github.com/Shifter-Swent/shifter/issues/693), [#694](https://github.com/Shifter-Swent/shifter/issues/694), [#736](https://github.com/Shifter-Swent/shifter/issues/736), [#745](https://github.com/Shifter-Swent/shifter/issues/745), part of [#752](https://github.com/Shifter-Swent/shifter/issues/752) | 12 |
+| Mattia | Chat and moderation; shifts | [#601](https://github.com/Shifter-Swent/shifter/issues/601), [#602](https://github.com/Shifter-Swent/shifter/issues/602), [#603](https://github.com/Shifter-Swent/shifter/issues/603), [#703](https://github.com/Shifter-Swent/shifter/issues/703), [#704](https://github.com/Shifter-Swent/shifter/issues/704), [#707](https://github.com/Shifter-Swent/shifter/issues/707), [#706](https://github.com/Shifter-Swent/shifter/issues/706), [#733](https://github.com/Shifter-Swent/shifter/issues/733) | 12.25 |
+| Luigi (PO) | Account | [#615](https://github.com/Shifter-Swent/shifter/issues/615), [#684](https://github.com/Shifter-Swent/shifter/issues/684), [#749](https://github.com/Shifter-Swent/shifter/issues/749), [#748](https://github.com/Shifter-Swent/shifter/issues/748) | 12 |
+| Sefa | Account | [#688](https://github.com/Shifter-Swent/shifter/issues/688), [#689](https://github.com/Shifter-Swent/shifter/issues/689), [#690](https://github.com/Shifter-Swent/shifter/issues/690), [#599](https://github.com/Shifter-Swent/shifter/issues/599) | 12 |
+| Thibaud | Membership and forms | [#595](https://github.com/Shifter-Swent/shifter/issues/595), [#738](https://github.com/Shifter-Swent/shifter/issues/738), [#743](https://github.com/Shifter-Swent/shifter/issues/743), [#739](https://github.com/Shifter-Swent/shifter/issues/739), [#742](https://github.com/Shifter-Swent/shifter/issues/742), [#746](https://github.com/Shifter-Swent/shifter/issues/746), [#747](https://github.com/Shifter-Swent/shifter/issues/747), [#691](https://github.com/Shifter-Swent/shifter/issues/691) | 12 |
+| Yuael | Release, platform and quality | [#683](https://github.com/Shifter-Swent/shifter/issues/683), [#761](https://github.com/Shifter-Swent/shifter/issues/761), [#744](https://github.com/Shifter-Swent/shifter/issues/744), [#741](https://github.com/Shifter-Swent/shifter/issues/741), [#737](https://github.com/Shifter-Swent/shifter/issues/737), [#740](https://github.com/Shifter-Swent/shifter/issues/740), [#750](https://github.com/Shifter-Swent/shifter/issues/750), part of [#752](https://github.com/Shifter-Swent/shifter/issues/752) | 11.5 |
+| Mehdi (SM) | Release, platform and quality | [#682](https://github.com/Shifter-Swent/shifter/issues/682), [#612](https://github.com/Shifter-Swent/shifter/issues/612), [#687](https://github.com/Shifter-Swent/shifter/issues/687), [#482](https://github.com/Shifter-Swent/shifter/issues/482), [#777](https://github.com/Shifter-Swent/shifter/issues/777), [#752](https://github.com/Shifter-Swent/shifter/issues/752) | 12 |
+
+83.75 h in all, for 7 people × 12 h. The hours count the work on each issue, code or not; reviews come on top.
+
+## Updating the diagram
+
+The PNG embeds its Excalidraw scene, like the sprint 7 one.
+
+1. Clone the wiki: `git clone https://github.com/Shifter-Swent/shifter.wiki.git`.
+2. Drag `images/sprint-8-dependencies.png` into https://excalidraw.com: the diagram opens, editable.
+3. Apply the Scrum statuses and the legend above. Keep completed boxes in purple and remove their incoming and outgoing dependency arrows, then export as PNG with **Embed scene** checked.
+4. Replace `images/sprint-8-dependencies.png` with it, then commit and push.
 
 # Sprint 7
 
