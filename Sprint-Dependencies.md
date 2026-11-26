@@ -10,6 +10,10 @@ Who waits for whom, sprint by sprint, issue by issue. The issues and their field
 
 # Sprint 8
 
+> **Live view:** [Shifter · Sprint 8](https://dimspronos.github.io/shifter-sprint8/) shows these dependencies and each person's queue (what to do first, what waits for a merge). It reads the [Scrum board](https://github.com/orgs/Shifter-Swent/projects/2) each time it opens: when an issue moves to *Done in 8*, the tasks waiting for it become *Prête* (ready).
+>
+> The first time, click **Connecter le board** and paste a [GitHub token (classic)](https://github.com/settings/tokens/new?scopes=read:project&description=Shifter%20Sprint%208) with only the `read:project` scope. It stays in your browser.
+
 Who waits for whom in sprint 8, issue by issue.
 
 ![Sprint 8 dependencies](images/sprint-8-dependencies.png)
