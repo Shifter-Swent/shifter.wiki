@@ -23,7 +23,7 @@
 5. **Organizer or manager:** on the **Overview**, **add or edit a mission**, with its location **picked on the map**, and assign volunteers to it.
 6. **Volunteer:** on the event day, see their missions in the **Planning** and get **checked in automatically** by GPS at the mission's location. Location sharing is turned on or off in **Settings**, and an icon in the top bar shows its state.
 7. **Manager:** follow the attendance on the **Overview** and **check a missing volunteer in by hand**, even offline (synced once back online), and see the team's volunteers live on the **Map**.
-8. **Everyone:** chat in **Discussions**, in the team's channel and the event's general channel (plus the admin channel for the organizer and managers). The manager **announces** in the team's channel, the organizer in the general and admin channels.
+8. **Everyone:** chat in the **Chat** tab, in the team's channel and the event's general channel (plus the admin channel for the organizer and managers). The manager **announces** in the team's channel, the organizer in the general and admin channels.
 
 ## M1 deliverables
 
