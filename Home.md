@@ -4,6 +4,10 @@
 
 - [Figma (M2, kept up to date)](https://www.figma.com/design/mO0rO29TWFRdEhGfm0NPDT/Shifter-Design): the wireframes, mockups and test tags of every screen on `main`. Each PR that changes a screen updates it.
 
+## Users
+
+- [[User tests]]: who tested Shifter, what they found, and the stories and tasks it led to. Each Sprint Retrospective links it.
+
 ## M2 deliverables
 
 | Deliverable | Where |
