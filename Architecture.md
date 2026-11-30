@@ -86,7 +86,7 @@ flowchart TB
 | Sign in | `SignInScreen`, a single sign-in for both modes; `ChooseModeScreen`, which asks a new account "Volunteer or Organizer?" once | `SignInViewModel`, which enters the mode saved on the profile or sends a new account to the choice; `ChooseModeViewModel`, which creates the profile with the mode chosen | Auth, User | wired; single sign-in and mode choice in #503 |
 | Start | `StartScreen`, a spinner at launch with a session open | `StartViewModel`, which reads the mode saved on the profile and enters its app, or asks for it when there is no profile (#503) | Auth, User | wired (drawn with Sign in) |
 | Terms | `TermsScreen`, after the first sign-in and whenever a new version is published, before the choice of a mode: the links to the privacy policy and the terms of use, and "I accept" (#684) | `TermsViewModel` (#684), which stores the version accepted and its date on the profile | Auth (signing out instead), User | planned (#684); the texts are public pages (#682) |
-| Settings | `SettingsScreen`, with a Notifications section: one switch per kind, as a volunteer, a manager and an organizer (#620); "Blocked people" (#693); "About", with the privacy policy and the terms of use (#684); and "Delete my account" (#690) | `SettingsViewModel` | Auth (deleting the Firebase account too, #690), User (the notification choices are saved on the profile, #619), MembershipRequest, Team; Mission, Chat, LiveLocation and NotificationInbox, to delete the user's data (#689); `LocalSharingConsent`, shared with the live location publisher (not a repository, see the data layer) | wired; notification choices done (#619, PR #695; #620, PR #734); deleting the account planned (#688 to #690) |
+| Settings | `SettingsScreen`, with a Notifications section: one switch per kind, as a volunteer, a manager and an organizer (#620); "Blocked people" (#693); "About", with the privacy policy and the terms of use (#684); and "Delete my account" (#690) | `SettingsViewModel` | Auth (deleting the Firebase account too, #690), User (the notification choices are saved on the profile, #619), MembershipRequest, Team; Mission, Chat, LiveLocation and NotificationInbox, to delete the user's data (#689); `LocalSharingConsent`, shared with the live location publisher (not a repository, see the data layer) | wired; notification choices done (#619, PR #695; #620, PR #734); deleting the account: the policy decided (#688, #795), the rest planned (#689, #690, #817) |
 
 ### Organization & event setup
 
@@ -498,7 +498,7 @@ flowchart TB
 | Repository | Firebase implementation | Backend |
 |---|---|---|
 | `AuthRepository` | `AuthRepositoryFirebase` | Firebase Auth (Google Sign-In) |
-| `UserRepository` | `UserRepositoryFirestore` | Firestore `users` (private profile, with the notification choices, #619), `publicProfiles` (name others see) |
+| `UserRepository` | `UserRepositoryFirestore` | Firestore `users` (private profile, with the notification choices, #619), `publicProfiles` (name others see); the deletion tombstone and the `deletionRequests` queue, planned (#688, #689) |
 | `EventRepository` | `FirestoreEventRepository` | Firestore `events`; deleting an event with everything under it, planned (#170: rules #799, repository #800); the deleted-event notices of its members, `users/{uid}/deletedEvents`, planned (#802) |
 | `TeamRepository` | `FirestoreTeamRepository` | Firestore `events/{id}/teams` |
 | `MissionRepository` | `FirestoreMissionRepository` | Firestore `events/{id}/missions` |
@@ -574,10 +574,65 @@ report goes to the organizer of its event, who handles it from People (#694); a 
 author's messages in every channel of the person who blocked them, who alone can read whom they
 blocked. The names `ReportRepository` and `BlockRepository` are to be confirmed in #692.
 
-Deleting an account (#685) touches data owned by several repositories: #688 decides, for each kind
-of data, whether it is deleted or anonymized (messages are kept, signed "Deleted user"), and #689
-adds the deletion to each repository that holds it. Settings calls them, then deletes the Firebase
-account through `AuthRepository` (#690).
+Deleting an account (#685) touches data owned by several repositories. The policy is decided in
+#688 and approved in #795; everything below is **planned**, none of it is implemented yet. #689
+adds the deletion to the repositories and the rules, #690 the Settings flow, #817 the
+administrative cleanup.
+
+| Data | What deleting the account does |
+|---|---|
+| private profile, Firebase Auth account, inbox, block list, deleted-event notices, live positions, local data | deleted |
+| applications, team memberships, manager responsibilities, event participation, shift choices, assignments to open missions with no check-in | the uid removed |
+| public profile | kept as a tombstone, named "Deleted user" |
+| chat messages, completed missions, missions with a check-in and their attendance | kept, pseudonymous: they still carry the former uid |
+| reports made by them | kept until the event is deleted |
+| reports about them | kept while open, removed once handled and no longer needed; evidence of a serious incident kept apart, with restricted access |
+| the events they organize | nothing: the deletion is refused while they own one |
+
+**An organizer deletes their events first** (#801, or the request page of #691). The check reads
+the server, never the cache, and it is a precondition, not a lock: the rules cannot run a query, so
+nothing promises that no event is created in the same instant. A rule refuses a new event from a
+user being deleted once the deletion is irreversible (below). An event that slipped through before
+that is **flagged for a maintainer to resolve**, never deleted automatically: it may already have
+volunteers, and deleting an event is the organizer's decision, not the cleanup's.
+
+**The deletion state is a tombstone**, not the absence of the private profile:
+`publicProfiles/{uid}` gains `deleted: true` and the name "Deleted user". The owner may recreate
+`users/{uid}`, so a permission keyed on its absence could be given up and taken back, while a
+tombstone cannot be undone. It is written in **one atomic batch of three writes** — delete
+`users/{uid}`, write the tombstone, create `deletionRequests/{uid}` — which the rules make
+mutually dependent, so none of the three can happen without the other two. That batch is the point
+of no return: before it the user may cancel and nothing is deleted; after it, only resume.
+
+The **rule changes** #689 plans: those three writes, each conditioned on the others; the deletion
+state never cleared and the private profile never recreated; no new event and no new application
+from a user being deleted; and, for that user alone, the right to delete their own rejected
+application, their manager index entry, and their assignment to a mission that is still open and
+records no check-in by them.
+
+**An interrupted deletion is resumed, never undone.** It spans several events and cannot be one
+transaction, so every step after the batch is either discoverable from the server or atomic, and
+trying again finishes it. The Firebase Auth account is deleted **last**: once it is gone, signing
+in again gives a new uid and the deletion can no longer be resumed. A user who signs in meanwhile,
+on this device or another, is recognised by the tombstone and asked to finish (#690).
+
+**The administrative cleanup (#817) is required for a complete deletion**; only automating it
+(#819) is left open. What the rules guarantee is narrow: a user being deleted cannot undo the
+deletion state, recreate their private profile, create an event or apply to one. They do **not**
+stop every write that user can still make — until their Firebase account is gone they remain a
+participant of each event not yet processed, and can still write there from another device — and
+they do not stop what other people write about them: an assignment to a mission, a notification
+dropped in their inbox, a deleted-event notice, a block, a report. Some data is reachable by
+nobody at all, such as a position left under a deleted team.
+
+So a maintainer runs an Admin SDK script, within 30 days, over the `deletionRequests` queue: it
+reads the queue as a list of leads rather than as permission, re-checks the tombstone and every
+ownership relation before writing, finishes a deletion the app abandoned, and removes the
+references the client could not — filtering them exactly as the rules do, so the attendance and
+the reports the policy keeps are not swept away with the rest. **A late write must be either
+prevented or caught by a later pass**: one pass does not prove that nothing comes back, since a
+write landing after it leaves residue again. The script is therefore repeatable and the queue
+entry is kept until a pass finds nothing left to do.
 
 Deleting an event (#170): the organizer deletes it from its overview (#801), and `EventRepository`
 removes everything under it (#800). The members of an upcoming or ongoing event keep a
