@@ -406,7 +406,7 @@ flowchart TB
 | People: reports | `PeopleScreen` → a Reports tab (#694): each open report with its message, its reason and who sent it, and Dismiss, Delete message or Remove from the event | `ReportsViewModel` (#694) | Report, Chat (deleting a message), MembershipRequest (removing someone from the event), User | planned (#692, #694) |
 | Chat: channels | `ChatChannelsScreen`, with the general and admin channels (#427), restyled (#577, #697), each row with its last message and unread count (#706) | `ChatChannelsViewModel` | Team; Chat, User and ReadMarker for the last message and the unread count (#703, #704, #707) | wired; restyled list done (#697, PR #710); unread counts planned (#577, #703 to #707) |
 | Chat: messages | `TeamChatScreen`, with announcements (#429); restyled (#698 to #702), with the unread divider and the "↓" button (#715, #716); a long press on a message reports it or blocks its author, whose messages are then hidden (#693) | `TeamChatViewModel`, which marks the channel read once it is seen (#705) | Chat, User, Team; ReadMarker (#705); Report and Block (#693) | wired; grouping by sender done (#698, PR #709); the rest of the restyle and unread messages planned (#699 to #702, #705, #715, #716); report and block planned (#693); announcement filter in the Product Backlog (#430) |
-| Notifications | no screen: Android notifications, one channel per kind (#614); a tap opens its screen through `MainActivity` and `ShifterNavHost` (#612) | no ViewModel: `NotificationEngine` (#614) formats the inbox (one `NotificationFormat` per kind) and runs the `TimedCheck`s (`OpenSpots` #608, `MissedCheckIn` #611), skipping the kinds turned off in Settings | NotificationInbox, User (the choices, #619), Event and Mission (`OpenSpots`), MembershipRequest, Event, Team, Mission, CheckIn and User (`MissedCheckIn`: the events the manager was accepted to, their teams' missions, the check-ins, the volunteers' names), Clock | running from `MainActivity` (#614); the contract (#613, PR #634), the inbox read from Firestore (#616, PR #723), `OpenSpots` (#608, PR #660), the tap that opens its screen (#612, PRs #724 and #732), the permission (#614, PR #763), the engine (#614, PR #760), opening a day and a team (#612, PR #774) and `TeamChangedFormat`, registered in the engine (#599, PR #757), done; `MissedCheckIn` (#611, PR #754) in review; the writers that fill a manager's inbox on a team change (#599 PR 2) planned |
+| Notifications | no screen: Android notifications, one channel per kind (#614); a tap opens its screen through `MainActivity` and `ShifterNavHost` (#612) | no ViewModel: `NotificationEngine` (#614) formats the inbox (one `NotificationFormat` per kind) and runs the `TimedCheck`s (`OpenSpots` #608, `MissedCheckIn` #611), skipping the kinds turned off in Settings | NotificationInbox, User (the choices, #619), Event and Mission (`OpenSpots`), MembershipRequest, Event, Team, Mission, CheckIn and User (`MissedCheckIn`: the events the manager was accepted to, their teams' missions, the check-ins, the volunteers' names), Clock | running from `MainActivity` (#614); the contract (#613, PR #634), the inbox read from Firestore (#616, PR #723), `OpenSpots` (#608, PR #660), the tap that opens its screen (#612, PRs #724 and #732), the permission (#614, PR #763), the engine (#614, PR #760), opening a day and a team (#612, PR #774) and `TeamChangedFormat`, registered in the engine (#599, PR #757), and the writers that fill a manager's inbox on a team change (#599, PR #832), done; `MissedCheckIn` (#611, PR #754) in review |
 
 `User` stands for public profiles: other users' names are read from `publicProfiles/{uid}`, never
 from `users/{uid}`, which only its owner reads. The user's own profile also holds their mode and
@@ -500,9 +500,9 @@ flowchart TB
 | `AuthRepository` | `AuthRepositoryFirebase` | Firebase Auth (Google Sign-In) |
 | `UserRepository` | `UserRepositoryFirestore` | Firestore `users` (private profile, with the notification choices, #619), `publicProfiles` (name others see), with the deletion tombstone it carries (#688, #689); writing that tombstone and the `deletionRequests` queue, planned (#689) |
 | `EventRepository` | `FirestoreEventRepository` | Firestore `events`; deleting an event with everything under it, planned (#170: rules #799, repository #800); the deleted-event notices of its members, `users/{uid}/deletedEvents`, planned (#802) |
-| `TeamRepository` | `FirestoreTeamRepository` | Firestore `events/{id}/teams` |
+| `TeamRepository` | `FirestoreTeamRepository` | Firestore `events/{id}/teams`; `addMember` and `removeMember` are transactions that also write the manager's notification (#599, PR #832) |
 | `MissionRepository` | `FirestoreMissionRepository` | Firestore `events/{id}/missions` |
-| `MembershipRequestRepository` | `MembershipRequestRepositoryFirestore` | Firestore `events/{id}/membershipRequests`, `eventParticipants` |
+| `MembershipRequestRepository` | `MembershipRequestRepositoryFirestore` | Firestore `events/{id}/membershipRequests`, `eventParticipants`; `accept`, `reject`, `withdraw` and `moveToTeam` are transactions that also write the manager's notification (#599, PR #832), which `withdraw(notifyManager = false)` skips for an account deletion (#689) |
 | `CheckInRepository` | `FirestoreCheckInRepository` | Firestore `events/{id}/missions/{id}/checkIns` |
 | `ChatRepository` | `FirestoreChatRepository` | Firestore `events/{id}/teams/{id}/messages`, with the general (#425) and admin (#426) channels and announcements (#428) |
 | `LiveLocationRepository` | `FirestoreLiveLocationRepository` | Firestore, under each team of the event |
@@ -560,8 +560,12 @@ Notifications go through an inbox in Firestore, with no server (#613). Whoever a
 notification in the recipient's `users/{uid}/notifications`, in the transaction or batch of the
 action itself: `apply` (#595); `accept`, `reject`, `withdraw` and `moveToTeam` (#599, #603);
 `addMember` and `removeMember` (#599); `updateAssignees`, `updateMission` and `addAssignees` (#606,
-#617); and the `send` of an announcement (#618). Nobody writes in their own inbox. The inbox holds
-data, not text: the recipient's phone writes the text. `NotificationEngine` (#614) reads the
+#617); and the `send` of an announcement (#618). Nobody writes in their own inbox. The six writers
+of a team change do it in a transaction (#599, PR #832), reading the event's title and the
+volunteer's name before opening it, and tell nothing when the team has no manager or no name to
+show by; a withdrawal can skip its notification (`notifyManager = false`), which the account
+deletion (#689) uses so that it does not name what it is removing in a manager's inbox. The inbox
+holds data, not text: the recipient's phone writes the text. `NotificationEngine` (#614) reads the
 pending notifications through `FirestoreNotificationInbox` (#616), formats them, runs the
 `TimedCheck`s, which the phone computes from the time, shows them with `AndroidNotifier`, then
 deletes them. It follows the inbox while the app is open, and WorkManager runs it every 15 minutes
@@ -658,8 +662,9 @@ puts them in a `RepositoryProvider`. `ShifterNavHost` takes each ViewModel's rep
 it and passes them to the ViewModel's factory, so a ViewModel never sees Firebase and tests can
 pass fakes instead.
 
-Accepting a request writes, in one batch, the request's status, the event's participants and the
-requested team's members, so the three always agree; the security rules check it.
+Accepting a request writes, in one transaction (#599, PR #832), the request's status, the event's
+participants and the requested team's members, so the three always agree; the security rules check
+it. It reads the request first, so an acceptance no longer lands offline.
 
 The collections, their fields and the security rules are described in
 [`docs/firestore-schema.md`](https://github.com/Shifter-Swent/shifter/blob/main/docs/firestore-schema.md).
