@@ -498,7 +498,7 @@ flowchart TB
 | Repository | Firebase implementation | Backend |
 |---|---|---|
 | `AuthRepository` | `AuthRepositoryFirebase` | Firebase Auth (Google Sign-In) |
-| `UserRepository` | `UserRepositoryFirestore` | Firestore `users` (private profile, with the notification choices, #619), `publicProfiles` (name others see); the deletion tombstone and the `deletionRequests` queue, planned (#688, #689) |
+| `UserRepository` | `UserRepositoryFirestore` | Firestore `users` (private profile, with the notification choices, #619), `publicProfiles` (name others see), with the deletion tombstone it carries (#688, #689); writing that tombstone and the `deletionRequests` queue, planned (#689) |
 | `EventRepository` | `FirestoreEventRepository` | Firestore `events`; deleting an event with everything under it, planned (#170: rules #799, repository #800); the deleted-event notices of its members, `users/{uid}/deletedEvents`, planned (#802) |
 | `TeamRepository` | `FirestoreTeamRepository` | Firestore `events/{id}/teams` |
 | `MissionRepository` | `FirestoreMissionRepository` | Firestore `events/{id}/missions` |
@@ -575,9 +575,9 @@ author's messages in every channel of the person who blocked them, who alone can
 blocked. The names `ReportRepository` and `BlockRepository` are to be confirmed in #692.
 
 Deleting an account (#685) touches data owned by several repositories. The policy is decided in
-#688 and approved in #795; everything below is **planned**, none of it is implemented yet. #689
-adds the deletion to the repositories and the rules, #690 the Settings flow, #817 the
-administrative cleanup.
+#688 and approved in #795. The **rules** are all in (#827, #851); **no repository deletes anything
+yet**, and no screen offers it. #689 adds the deletion to the repositories, #690 the Settings flow,
+#817 the administrative cleanup.
 
 | Data | What deleting the account does |
 |---|---|
@@ -604,11 +604,15 @@ tombstone cannot be undone. It is written in **one atomic batch of three writes*
 mutually dependent, so none of the three can happen without the other two. That batch is the point
 of no return: before it the user may cancel and nothing is deleted; after it, only resume.
 
-The **rule changes** #689 plans: those three writes, each conditioned on the others; the deletion
-state never cleared and the private profile never recreated; no new event and no new application
-from a user being deleted; and, for that user alone, the right to delete their own rejected
-application, their manager index entry, and their assignment to a mission that is still open and
-records no check-in by them.
+The **rule changes** of #689 are in. The deletion state itself (#827): those three writes, each
+conditioned on the others; the state never cleared and the private profile never recreated; no new
+event and no new application from a user being deleted. And the event side (#851): for that user
+alone, the right to delete their own rejected application, their manager index entry, and their
+assignment to a mission that is still open, not yet over and recording no check-in by them — what a
+user being deleted needs to clean up after themselves. A modified client gains each of them as soon
+as the rules are deployed, before any repository uses them. Deleting a manager index entry leaves
+the team it named still pointing at the deleted uid, and an organizer reorganising teams later
+recreates the entry empty, which grants nothing: both are residue for the cleanup (#817).
 
 **An interrupted deletion is resumed, never undone.** It spans several events and cannot be one
 transaction, so every step after the batch is either discoverable from the server or atomic, and
