@@ -390,8 +390,8 @@ flowchart TB
   classDef chat fill:#eedfd2,stroke:#8a5a3c,stroke-width:1.5px,color:#1f2328
   classDef user fill:#c9f0ea,stroke:#1f9e8f,stroke-width:1.5px,color:#1f2328
   classDef readmarker fill:#efdcf7,stroke:#a35cc4,stroke-width:1.5px,color:#1f2328,stroke-dasharray:3 3
-  classDef report fill:#fde3e3,stroke:#c97a7a,stroke-width:1.5px,color:#1f2328,stroke-dasharray:3 3
-  classDef block fill:#dcf5f8,stroke:#4aa8b8,stroke-width:1.5px,color:#1f2328,stroke-dasharray:3 3
+  classDef report fill:#fde3e3,stroke:#c97a7a,stroke-width:1.5px,color:#1f2328
+  classDef block fill:#dcf5f8,stroke:#4aa8b8,stroke-width:1.5px,color:#1f2328
   classDef membership fill:#f9d2d2,stroke:#d0473f,stroke-width:1.5px,color:#1f2328
   classDef inbox fill:#d9e2fc,stroke:#4060c8,stroke-width:1.5px,color:#1f2328
   classDef event fill:#fbe0b8,stroke:#d98a1c,stroke-width:1.5px,color:#1f2328
@@ -467,8 +467,8 @@ flowchart TB
   camera["CameraX + ML Kit<br>(camera)"]:::device
   zxing["ZXing core<br>(on the device)"]:::device
   auth --> fbauth
-  event & team & mission & checkin & membership & user & chat & livelocation & shift & inbox --> firestore
-  report & block -.-> firestore
+  event & team & mission & checkin & membership & user & chat & livelocation & shift & inbox & block --> firestore
+  report -.-> firestore
   readmarker -.-> datastore
   location --> gps
   qrscanner --> camera
@@ -487,8 +487,8 @@ flowchart TB
   classDef livelocation fill:#eef1c8,stroke:#8a9a1c,stroke-width:1.5px,color:#1f2328
   classDef shift fill:#fde4c8,stroke:#e0781f,stroke-width:1.5px,color:#1f2328
   classDef inbox fill:#d9e2fc,stroke:#4060c8,stroke-width:1.5px,color:#1f2328
-  classDef report fill:#fde3e3,stroke:#c97a7a,stroke-width:1.5px,color:#1f2328,stroke-dasharray:3 3
-  classDef block fill:#dcf5f8,stroke:#4aa8b8,stroke-width:1.5px,color:#1f2328,stroke-dasharray:3 3
+  classDef report fill:#fde3e3,stroke:#c97a7a,stroke-width:1.5px,color:#1f2328
+  classDef block fill:#dcf5f8,stroke:#4aa8b8,stroke-width:1.5px,color:#1f2328
   classDef readmarker fill:#efdcf7,stroke:#a35cc4,stroke-width:1.5px,color:#1f2328,stroke-dasharray:3 3
   classDef location fill:#e8eaed,stroke:#6b7280,stroke-width:1.5px,color:#1f2328
   classDef qrscanner fill:#e8eaed,stroke:#6b7280,stroke-width:1.5px,color:#1f2328
@@ -508,8 +508,8 @@ flowchart TB
 | `LiveLocationRepository` | `FirestoreLiveLocationRepository` | Firestore, under each team of the event |
 | `ShiftRepository` (#592, PR #711) | `FirestoreShiftRepository` (#593, PRs #725 and #762) | Firestore `events/{id}/shifts`: the 2 h slots an organizer opens, read once (`getShifts`) or followed (`observeShifts`); applying adds the volunteer to the slots they chose (#594) |
 | `NotificationInbox` (#613, PR #634) | `FirestoreNotificationInbox` (#616, PR #723) | Firestore `users/{uid}/notifications`: the notifications waiting for their recipient's phone |
-| `ReportRepository`, planned (#692) | Firestore, planned (#692) | Firestore `events/{id}/reports`: a message or a person reported, its reason and its state; only the event's organizer reads them |
-| `BlockRepository`, planned (#692) | Firestore, planned (#692) | Firestore, under `users/{uid}`: the people a user blocked, read by that user only |
+| `ReportRepository` (#692, PR #810) | `FirestoreReportRepository`, planned (#692, PR #857) | Firestore `events/{id}/reports`: a chat message reported, copied as it was sent, with its reason; only the event's organizer reads them, and handling a report deletes it |
+| `BlockRepository` (#692, PR #803) | `FirestoreBlockRepository` (#692, PR #803) | Firestore `users/{uid}/blockedUsers`: the people a user blocked, read by that user only |
 | `ReadMarkerRepository`, planned (#704) | DataStore, planned (#704) | On the phone, not Firebase: how far the user read each channel |
 | `LocationProvider` | `FusedLocationProvider` | Device GPS (Fused Location), not Firebase |
 | `QrScanner` (#508) | `CameraQrScanner`: CameraX, with ML Kit barcode scanning (model bundled) | Device camera, not Firebase |
@@ -572,7 +572,10 @@ feature of their own.
 Reports and blocks (#692) answer Google Play's rules for apps where users talk to each other. A
 report goes to the organizer of its event, who handles it from People (#694); a block hides the
 author's messages in every channel of the person who blocked them, who alone can read whom they
-blocked. The names `ReportRepository` and `BlockRepository` are to be confirmed in #692.
+blocked. `BlockRepository` is delivered by #803; `ReportRepository` and its rules by #810, and its
+implementation `FirestoreReportRepository` comes with #857. A handled report is deleted, as the
+privacy policy keeps a report about someone only until it is handled. Only a message can be
+reported for now.
 
 Deleting an account (#685) touches data owned by several repositories. The policy is decided in
 #688 and approved in #795. The **rules** are all in (#827, #851); **no repository deletes anything
