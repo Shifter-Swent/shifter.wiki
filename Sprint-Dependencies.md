@@ -17,85 +17,7 @@ Who waits for whom, sprint by sprint, issue by issue. The issues and their field
 
 Who waits for whom in sprint 9, issue by issue.
 
-```mermaid
-flowchart LR
-  subgraph liam["Liam · Moderation and event covers"]
-    direction LR
-    n693["#693 Report and block from the chat"]:::P0
-    n694["#694 The organizer's reports"]:::P0
-    n918["#918 Default cover on My Events"]:::P2
-    n919["#919 The cover in the form"]:::P2
-  end
-  subgraph mattia["Mattia · Chat, unread counts, requests"]
-    direction LR
-    n577["#577 The Discussions screens restyled"]:::P2
-    n702["#702 Pin the latest announcement"]:::P2
-    n705["#705 Mark read only once seen"]:::P2
-    n706["#706 A channel's last message and unread"]:::P2
-    n707["#707 Load every channel's unread count"]:::P2
-    n715["#715 Where the unread messages start"]:::P2
-    n716["#716 Back down to the new messages"]:::P2
-    n733["#733 Break a group after a gap"]:::P2
-    n822["#822 The requests list redesigned"]:::P1
-    n825["#825 Shared shift picking rules"]:::P1
-    n901["#901 Who reads a manager's position"]:::P2
-  end
-  subgraph luigi["Luigi · First screens, documentation, teams"]
-    direction LR
-    n748["#748 Introduce the app at first launch"]:::P1
-    n749["#749 Confirm the mode chosen"]:::P1
-    n924["#924 README: architecture and setup"]:::P0
-    n927["#927 E2E test, offline check-in"]:::P1
-    n929["#929 Team creation and management redesigned"]:::P1
-  end
-  subgraph sefa["Sefa · Account deletion and privacy"]
-    direction LR
-    n690["#690 Delete an account from Settings"]:::P0
-    n817["#817 Administrative cleanup"]:::P1
-    n902["#902 Hide a position from a blocked teammate"]:::P1
-  end
-  subgraph thibaud["Thibaud · PO · Event deletion and forms"]
-    direction LR
-    n801["#801 Delete an event from the app"]:::P0
-    n802["#802 Tell the members their event is gone"]:::P2
-    n904["#904 Event dates by picker only"]:::P1
-  end
-  subgraph yuael["Yuael · Event day, the map, offline"]
-    direction LR
-    n341["#341 The check-in's own time"]:::P1
-    n490["#490 Say when positions cannot be read"]:::P2
-    n740["#740 The pin disappears, the map sticks"]:::P1
-    n860["#860 A queued message refused"]:::P1
-  end
-  subgraph mehdi["Mehdi · SM · Offline mode and end-to-end tests"]
-    direction LR
-    n181["#181 Offline writes no longer hang"]:::P0
-    n506["#506 Share the QR code as an image"]:::P2
-    n926["#926 E2E test, scheduling and assignment"]:::P1
-  end
-  subgraph flight["In review, outside the sprint"]
-    direction LR
-    n689(["#689 · PR #932"]):::flight
-    n800(["#800 · PR #912"]):::flight
-    n703(["#703 · in review"]):::flight
-  end
-  n740 -.-> n490
-  n689 --> n690
-  n706 --> n707
-  n703 --> n707
-  n705 --> n715
-  n705 --> n716
-  n749 --> n748
-  n800 --> n801
-  n801 --> n802
-  n689 --> n817
-  n918 --> n919
-  n926 -.-> n927
-  classDef P0 stroke:#f2555a,stroke-width:2px;
-  classDef P1 stroke:#f2994a,stroke-width:2px;
-  classDef P2 stroke:#7c8699,stroke-width:1px;
-  classDef flight stroke:#6ea8fe,stroke-width:2px,stroke-dasharray:4 3;
-```
+![Sprint 9 dependencies](images/sprint-9-dependencies.png)
 
 ## Sprint goal
 
@@ -108,13 +30,14 @@ flowchart LR
 
 ## How to read it
 
-- One lane per person, grouped as the live view groups them: each person works mostly on one subject, so everyone knows whom to ask for a review.
-- A **solid arrow** links two issues done in order: the one at the tip needs the one at the tail merged.
-- A **dotted arrow** is a merge order, not a need: the same file, so whoever merges second rebases.
-- The **dashed blue boxes** are the three issues in review outside the sprint that tasks here wait for: [#689](https://github.com/Shifter-Swent/shifter/issues/689) ([PR #932](https://github.com/Shifter-Swent/shifter/pull/932)), [#800](https://github.com/Shifter-Swent/shifter/issues/800) ([PR #912](https://github.com/Shifter-Swent/shifter/pull/912)) and [#703](https://github.com/Shifter-Swent/shifter/issues/703).
-- Box outlines carry the priority: **P0 red**, **P1 orange**, **P2 grey**. In the live view, box colours are the Scrum statuses — **grey** Sprint Backlog, **green** In Development or In Review, **purple** Done in 9 — and a completed issue keeps its place, dimmed, with its arrows removed.
-- An **amber "jour 1" pill** in the live view marks what to start on the first day: [#181](https://github.com/Shifter-Swent/shifter/issues/181), [#705](https://github.com/Shifter-Swent/shifter/issues/705), [#706](https://github.com/Shifter-Swent/shifter/issues/706), [#740](https://github.com/Shifter-Swent/shifter/issues/740), [#749](https://github.com/Shifter-Swent/shifter/issues/749), [#825](https://github.com/Shifter-Swent/shifter/issues/825), [#918](https://github.com/Shifter-Swent/shifter/issues/918), [#924](https://github.com/Shifter-Swent/shifter/issues/924), [#926](https://github.com/Shifter-Swent/shifter/issues/926).
-- Hours are the board's estimates, which are in minutes.
+- One lane per person, grouped by team: each team works mostly on one subject, so everyone knows whom to ask for a review.
+- Columns go from what to start first (left) to what comes last (right).
+- A **solid arrow** links two issues of the same person, done in order.
+- A **dashed blue arrow** crosses lanes: the issue at the tip needs the issue at the tail merged by a teammate. It runs in the gap between the boxes: [#926](https://github.com/Shifter-Swent/shifter/issues/926) to [#927](https://github.com/Shifter-Swent/shifter/issues/927).
+- A **blue pill** ([#690](https://github.com/Shifter-Swent/shifter/issues/690), [PR #932](https://github.com/Shifter-Swent/shifter/pull/932)) means the task needs that pull request, already in review, merged first: [#690](https://github.com/Shifter-Swent/shifter/issues/690) and [#817](https://github.com/Shifter-Swent/shifter/issues/817) wait for [PR #932](https://github.com/Shifter-Swent/shifter/pull/932), [#801](https://github.com/Shifter-Swent/shifter/issues/801) for [PR #912](https://github.com/Shifter-Swent/shifter/pull/912), and [#707](https://github.com/Shifter-Swent/shifter/issues/707) for [#703](https://github.com/Shifter-Swent/shifter/issues/703).
+- An **amber "Day 1" pill** marks what to start on the first day: the shared shift rules ([#825](https://github.com/Shifter-Swent/shifter/issues/825)), the end-to-end driver ([#926](https://github.com/Shifter-Swent/shifter/issues/926)), the cover composable ([#918](https://github.com/Shifter-Swent/shifter/issues/918)), the mode confirmation ([#749](https://github.com/Shifter-Swent/shifter/issues/749)) and the channel preview ([#706](https://github.com/Shifter-Swent/shifter/issues/706)), which the others wait for.
+- A **dashed border** marks an issue carried from sprint 8.
+- Box colours and priority pills are the ones of sprint 8: **grey** Sprint Backlog, **green** In Development or In Review, **purple** Done in 9; **P0 red**, **P1 orange**, **P2 grey**. Completed issues stay in purple, with their incoming and outgoing arrows removed.
 
 Status snapshot from the Scrum board on **4 December 2026**:
 
@@ -223,21 +146,12 @@ The first seven, and why:
 
 ## Updating the diagram
 
-The diagram above is a Mermaid block, so it is edited as text in this page: one `subgraph` per person,
-a solid arrow for a need, a dotted one for a merge order, and the `classDef` lines at the end carry
-the priority colours. The live view draws the same graph from the same data.
-
-To replace it with an Excalidraw PNG, as sprints 6 to 8 have:
+The PNG embeds its Excalidraw scene, like the sprint 8 one.
 
 1. Clone the wiki: `git clone https://github.com/Shifter-Swent/shifter.wiki.git`.
-2. Drag `images/sprint-8-dependencies.png` into https://excalidraw.com: that diagram opens, editable,
-   and the lanes can be renamed and refilled from the table above.
-3. Keep the sprint 8 legend: **grey** Sprint Backlog, **green** In Development or In Review,
-   **purple** Done in 9; **P0 red**, **P1 orange**, **P2 grey**; a dashed border for an issue carried
-   from sprint 8. Completed boxes stay purple, with their arrows removed.
-4. Export as PNG with **Embed scene** checked, save it as `images/sprint-9-dependencies.png`, replace
-   the Mermaid block with `![Sprint 9 dependencies](images/sprint-9-dependencies.png)`, then commit
-   and push.
+2. Drag `images/sprint-9-dependencies.png` into https://excalidraw.com: the diagram opens, editable.
+3. Apply the Scrum statuses and the legend above. Keep completed boxes in purple and remove their incoming and outgoing dependency arrows, then export as PNG with **Embed scene** checked.
+4. Replace `images/sprint-9-dependencies.png` with it, then commit and push.
 
 # Sprint 8
 
