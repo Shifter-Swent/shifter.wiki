@@ -9,7 +9,7 @@ The [Build release bundle](https://github.com/Shifter-Swent/shifter/actions/work
 1. Go to **Actions → Build release bundle**, then click **Run workflow**.
 2. Keep **Branch: `main`**: the `release` environment refuses any other branch.
 3. Type the **versionCode**, the next one in the table below, then click **Run workflow**.
-4. Open the run. It waits on **"Waiting for review"** until the reviewer of the `release` environment Yuael ([@yuaelTek](https://github.com/yuaelTek)) approves it: **Review deployments → `release` → Approve and deploy**.
+4. Open the run. It waits on **"Waiting for review"** until the reviewer of the `release` environment, Yuael ([@yuaelTek](https://github.com/yuaelTek)), approves it: **Review deployments → `release` → Approve and deploy**.
 5. About 10 minutes later, the run is green and its **Artifacts** hold `shifter-release-<versionCode>`. It contains:
    - `app-release.aab`, to upload to the Play Console;
    - `mapping.txt`, to upload with it, so Play turns the crash traces of this bundle back into readable code.
