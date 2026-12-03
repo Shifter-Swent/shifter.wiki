@@ -10,7 +10,11 @@ How the association handles a request to delete an account sent by email, withou
 
 ## The delay
 
-The public page promises the **answer and the deletion within 30 days of the request**, or, for an organizer with events, within 30 days of their answer about them. The privacy policy adds the cleanup of what the app cannot delete itself **within 30 days of the deletion** (section 10). Count from the day the email arrives.
+The public page promises:
+
+- an **answer within 30 days** of the request, counted from the day the email arrives (also section 9 of the privacy policy);
+- the **deletion within 30 days of the user's confirmation** (step 1), or, for an organizer, within 30 days of the deletion of their events;
+- the cleanup of what the app cannot delete itself **within 30 days of the deletion** (section 10 of the privacy policy).
 
 ## Handling a request
 
@@ -21,7 +25,7 @@ The public page promises the **answer and the deletion within 30 days of the req
    - delete the events themselves in the app;
    - or confirm in writing that the association deletes them.
 
-   In both cases, tell them first what deleting an event removes: its teams, shifts, missions, applications, messages and reports, and that the volunteers of an event not over yet are told it was deleted.
+   In both cases, tell them first what deleting an event removes: its teams, shifts, missions, assignments, check-ins, messages, applications and reports, and that the volunteers of an event not over yet are told it was deleted.
 3. **Delete the organizer's events, if asked.** Only the events they confirmed in writing, and with the **same effects as in the app** (#800), including the deleted-event notices of its members (#802). **Never by hand in the Firebase console**: it would leave data under the event and the volunteers without a notice.
 4. **Delete the account** with the same effects as in the app (#688): deleted, removed, kept under a pseudonym, as section 10 says. This goes through the administrative script of #817.
 5. **Confirm** to the user by email that the account is deleted.
