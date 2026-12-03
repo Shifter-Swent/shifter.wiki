@@ -9,7 +9,7 @@ The [Build release bundle](https://github.com/Shifter-Swent/shifter/actions/work
 1. Go to **Actions → Build release bundle**, then click **Run workflow**.
 2. Keep **Branch: `main`**: the `release` environment refuses any other branch.
 3. Type the **versionCode**, the next one in the table below, then click **Run workflow**.
-4. Open the run. It waits on **"Waiting for review"** until the reviewer of the `release` environment (Yuael) approves it: **Review deployments → `release` → Approve and deploy**.
+4. Open the run. It waits on **"Waiting for review"** until the reviewer of the `release` environment Yuael ([@yuaelTek](https://github.com/yuaelTek)) approves it: **Review deployments → `release` → Approve and deploy**.
 5. About 10 minutes later, the run is green and its **Artifacts** hold `shifter-release-<versionCode>`. It contains:
    - `app-release.aab`, to upload to the Play Console;
    - `mapping.txt`, to upload with it, so Play turns the crash traces of this bundle back into readable code.
@@ -35,7 +35,7 @@ Play refuses a bundle whose versionCode is not **higher than every bundle upload
 
 ## Secrets
 
-In **Settings → Environments → `release`**, which only accepts `main` and needs Yuael's approval:
+In **Settings → Environments → `release`**, which only accepts `main` and needs the approval of Yuael ([@yuaelTek](https://github.com/yuaelTek)):
 
 | Name | Kind | What it holds |
 |---|---|---|
@@ -48,8 +48,8 @@ In **Settings → Environments → `release`**, which only accepts `main` and ne
 
 ## The upload key
 
-- **Who holds it**: Yuael. The keystore and its password are **never** in the repository, an issue, a PR or a chat.
-- **Backup**: Luigi keeps a second copy, with the file and the password sent through **two different channels** (or a password manager).
+- **Who holds it**: Yuael ([@yuaelTek](https://github.com/yuaelTek)). The keystore and its password are **never** in the repository, an issue, a PR or a chat.
+- **Backup**: Luigi ([@luigiIeracitano](https://github.com/luigiIeracitano)) keeps a second copy, with the file and the password sent through **two different channels** (or a password manager).
 - **Its certificate's SHA-256**:
   `96:CF:A0:42:36:FC:6C:48:4A:B9:C4:50:4B:CB:56:31:CE:15:66:22:BA:C5:1D:4E:59:AB:04:CC:D9:22:06:D0`
 - **If it is lost or leaked**: with Play App Signing, Google keeps the real app signing key, so the upload key can be replaced (Play Console → **Setup → App signing → Request upload key reset**). Then generate a new key, and update the three secrets and `UPLOAD_CERT_SHA256`.
