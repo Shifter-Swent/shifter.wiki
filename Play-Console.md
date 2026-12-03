@@ -2,6 +2,10 @@
 
 How Shifter is built for the Play Store and who holds what (#687). The Play Console itself waits for the developer account (#777).
 
+## Data safety
+
+The **account deletion URL** the Data safety form asks for is https://shifter-swent.github.io/shifter/delete-account.html. The requests it leads to are handled as [[Account deletion requests]] says.
+
 ## Release a new version
 
 The [Build release bundle](https://github.com/Shifter-Swent/shifter/actions/workflows/release.yml) workflow (`release.yml`) builds the app bundle (AAB), signed with our **upload key**.

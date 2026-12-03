@@ -599,7 +599,7 @@ still to come.
 | reports about them | kept while open, removed once handled and no longer needed; evidence of a serious incident kept apart, with restricted access |
 | the events they organize | nothing: the deletion is refused while they own one |
 
-**An organizer deletes their events first** (#801, or the request page of #691). The check reads
+**An organizer deletes their events first** (#801), or the association does at their written request ([[Account deletion requests]], #691). The check reads
 the server, never the cache, and it is a precondition, not a lock: the rules cannot run a query, so
 nothing promises that no event is created in the same instant. A rule refuses a new event from a
 user being deleted once the deletion is irreversible (below). An event that slipped through before

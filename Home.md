@@ -4,6 +4,10 @@
 
 - [Figma (M2, kept up to date)](https://www.figma.com/design/mO0rO29TWFRdEhGfm0NPDT/Shifter-Design): the wireframes, mockups and test tags of every screen on `main`. Each PR that changes a screen updates it.
 
+## Association
+
+- [[Account deletion requests]]: who handles a request to delete an account sent by email, and how.
+
 ## Users
 
 - [[User tests]]: who tested Shifter, what they found, and the stories and tasks it led to. Each Sprint Retrospective links it.
