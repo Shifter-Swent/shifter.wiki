@@ -53,6 +53,7 @@
 - [[Architecture]]: layers, screens, view models and repositories, kept in step with `main`.
 - [Firestore schema](https://github.com/Shifter-Swent/shifter/blob/main/docs/firestore-schema.md): collections, fields and security rules.
 - [The board](#the-board): how the closed issues move on the Scrum board.
+- [[Play Console]]: how to build a signed release bundle, the secrets and who holds the upload key (#687).
 - [[Naming conventions]]: how we name branches, commits, classes, functions, tests and test tags.
 - [`AGENTS.md`](https://github.com/Shifter-Swent/shifter/blob/main/AGENTS.md): rules for every contributor, human or AI (MVVM, definition of done, PRs).
 
