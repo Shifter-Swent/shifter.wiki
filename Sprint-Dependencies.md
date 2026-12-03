@@ -4,9 +4,148 @@
 Who waits for whom, sprint by sprint, issue by issue. The issues and their fields are on the
 [Scrum board](https://github.com/orgs/Shifter-Swent/projects/2).
 
+- [Sprint 9](#sprint-9)
 - [Sprint 8](#sprint-8)
 - [Sprint 7](#sprint-7)
 - [Sprint 6](#sprint-6)
+
+# Sprint 9
+
+> **Live view:** [Shifter · Sprint 9](https://sefaav.github.io/shifter-sprint9/) shows these dependencies, each person's queue and the ranked list below. It reads the public GitHub API each time it opens, so no token is needed and nothing is stored in the browser: a task turns *Available* as soon as the issues it waits for are closed, and *Done* once its own is.
+
+Who waits for whom in sprint 9, issue by issue. The last major sprint before M3.
+
+## Sprint goal
+
+**"The app is reliable, consistent and documented enough for M3, and what Google Play requires is finished."**
+
+- **Mandatory for M3**: offline writes that no longer hang, with a visible state ([#181](https://github.com/Shifter-Swent/shifter/issues/181)), the two end-to-end tests M3 asks for ([#926](https://github.com/Shifter-Swent/shifter/issues/926), [#927](https://github.com/Shifter-Swent/shifter/issues/927), which bring the suite to four and cover both epics), and the README with the architecture, the setup and the contribution guidelines ([#924](https://github.com/Shifter-Swent/shifter/issues/924)). The Sonar gate was cleared on 2 December ([#833](https://github.com/Shifter-Swent/shifter/issues/833), closed).
+- **Finish what Google Play requires**: deleting an account from Settings ([#690](https://github.com/Shifter-Swent/shifter/issues/690)) and the administrative cleanup behind it ([#817](https://github.com/Shifter-Swent/shifter/issues/817)), both waiting on [#689](https://github.com/Shifter-Swent/shifter/issues/689) ([PR #932](https://github.com/Shifter-Swent/shifter/pull/932)); reporting and blocking from the chat ([#693](https://github.com/Shifter-Swent/shifter/issues/693), [#694](https://github.com/Shifter-Swent/shifter/issues/694)).
+- **The coaches' feedback of [#839](https://github.com/Shifter-Swent/shifter/issues/839)**: the team screens repeated since M2 ([#929](https://github.com/Shifter-Swent/shifter/issues/929), rows 10, 11 and 34), the event date pickers ([#904](https://github.com/Shifter-Swent/shifter/issues/904), row 1), the map that gets stuck ([#740](https://github.com/Shifter-Swent/shifter/issues/740), row 15), the members told their event was deleted ([#801](https://github.com/Shifter-Swent/shifter/issues/801), [#802](https://github.com/Shifter-Swent/shifter/issues/802)), the requests list ([#822](https://github.com/Shifter-Swent/shifter/issues/822)) and the export button that does nothing ([#506](https://github.com/Shifter-Swent/shifter/issues/506), row 14, named at both M1 and M2).
+- **Carried from sprint 7 and 8**: the chat's unread counts and its restyle ([#705](https://github.com/Shifter-Swent/shifter/issues/705), [#706](https://github.com/Shifter-Swent/shifter/issues/706), [#707](https://github.com/Shifter-Swent/shifter/issues/707), [#715](https://github.com/Shifter-Swent/shifter/issues/715), [#716](https://github.com/Shifter-Swent/shifter/issues/716), [#733](https://github.com/Shifter-Swent/shifter/issues/733), [#702](https://github.com/Shifter-Swent/shifter/issues/702), [#577](https://github.com/Shifter-Swent/shifter/issues/577)), the first screens ([#749](https://github.com/Shifter-Swent/shifter/issues/749), [#748](https://github.com/Shifter-Swent/shifter/issues/748)), the check-in timestamp ([#341](https://github.com/Shifter-Swent/shifter/issues/341)) and the event-day map ([#490](https://github.com/Shifter-Swent/shifter/issues/490)).
+
+## How to read it
+
+- One lane per person in the live view, ordered by what to do first: *Available* tasks, then *Blocked* ones, then what is already done.
+- **Available** means every issue it waits for is closed. **Blocked** names the ones still open. **Done** means its own issue is closed; those keep their place in the lane, dimmed.
+- A task's **waits for** is GitHub's own dependency (*blocked by*), not a guess: the audit of 3 December recorded all of them on the issues themselves, so the live view and this page read the same source.
+- Priority pills are the board's: **P0 red**, **P1 orange**, **P2 grey**. Hours are the board's estimates, which are in minutes.
+- The diagram is not drawn yet, so the tables below carry the dependencies in the meantime. See *Updating the diagram*.
+
+Status snapshot from the Scrum board on **4 December 2026**:
+
+| Status | Issues |
+|---|---|
+| Sprint Backlog, Sprint 9 | 73 tasks: 33 assigned, 40 not |
+| Estimated | 82.0 h assigned, 91.0 h unassigned |
+| In flight behind them | [#689](https://github.com/Shifter-Swent/shifter/issues/689) ([PR #932](https://github.com/Shifter-Swent/shifter/pull/932)), [#800](https://github.com/Shifter-Swent/shifter/issues/800) ([PR #912](https://github.com/Shifter-Swent/shifter/pull/912)), [#703](https://github.com/Shifter-Swent/shifter/issues/703) |
+
+[#833](https://github.com/Shifter-Swent/shifter/issues/833) (Sonar) closed and [#881](https://github.com/Shifter-Swent/shifter/issues/881) (the map audience) moved out of the backlog after the audit, which is why the sprint holds 73 tasks rather than the 75 the audit counted.
+
+## Merge first
+
+- **Day one:** [#825](https://github.com/Shifter-Swent/shifter/issues/825) (nestama4real, 1 h) shares the shift picking rules that [#925](https://github.com/Shifter-Swent/shifter/issues/925) needs — the only cross-person gate inside the sprint, and the task that gates the coaches' row 4.
+- **[#689](https://github.com/Shifter-Swent/shifter/issues/689)** ([PR #932](https://github.com/Shifter-Swent/shifter/pull/932), in review) before [#690](https://github.com/Shifter-Swent/shifter/issues/690) and [#817](https://github.com/Shifter-Swent/shifter/issues/817) (Sefa): the repositories must delete the account's data before Settings offers it and before the cleanup script has anything to verify.
+- **[#800](https://github.com/Shifter-Swent/shifter/issues/800)** ([PR #912](https://github.com/Shifter-Swent/shifter/pull/912), in review) before [#801](https://github.com/Shifter-Swent/shifter/issues/801), and [#801](https://github.com/Shifter-Swent/shifter/issues/801) before [#802](https://github.com/Shifter-Swent/shifter/issues/802) (Thibaud): the repository, then the organizer's screen, then what its members see.
+- **[#703](https://github.com/Shifter-Swent/shifter/issues/703)** (in review) before [#707](https://github.com/Shifter-Swent/shifter/issues/707) (nestama4real), which reads the last message it observes.
+- **[#749](https://github.com/Shifter-Swent/shifter/issues/749)** before [#748](https://github.com/Shifter-Swent/shifter/issues/748) (Luigi), and **[#918](https://github.com/Shifter-Swent/shifter/issues/918)** before [#919](https://github.com/Shifter-Swent/shifter/issues/919) (Liam): same screens, same person, in that order.
+- **[#894](https://github.com/Shifter-Swent/shifter/issues/894)** before [#893](https://github.com/Shifter-Swent/shifter/issues/893), [#895](https://github.com/Shifter-Swent/shifter/issues/895) and [#914](https://github.com/Shifter-Swent/shifter/issues/914), and **[#901](https://github.com/Shifter-Swent/shifter/issues/901)** and [#902](https://github.com/Shifter-Swent/shifter/issues/902) before [#882](https://github.com/Shifter-Swent/shifter/issues/882) and [#883](https://github.com/Shifter-Swent/shifter/issues/883): all four tails are unassigned, so they only matter if the sprint reaches them. [#901](https://github.com/Shifter-Swent/shifter/issues/901) and [#902](https://github.com/Shifter-Swent/shifter/issues/902) are assigned, so that pair is worth merging anyway — the consent text must ship before the readers.
+- **Files several people touch:** `EndToEndDriver.kt` ([#926](https://github.com/Shifter-Swent/shifter/issues/926) Dimspronos, then [#927](https://github.com/Shifter-Swent/shifter/issues/927) Luigi, which builds its offline step on it), the form ViewModels ([#181](https://github.com/Shifter-Swent/shifter/issues/181) Dimspronos against [#904](https://github.com/Shifter-Swent/shifter/issues/904) Thibaud), `firestore.rules` ([#902](https://github.com/Shifter-Swent/shifter/issues/902) Sefa and [#753](https://github.com/Shifter-Swent/shifter/issues/753)), and `MapViewModel` ([#740](https://github.com/Shifter-Swent/shifter/issues/740) and [#490](https://github.com/Shifter-Swent/shifter/issues/490), both Yuael on purpose). Whoever merges last rebases.
+
+## Who does what
+
+| Person | Subject | Issues | Hours |
+|---|---|---|---|
+| nestama4real | Chat and membership | [#577](https://github.com/Shifter-Swent/shifter/issues/577), [#702](https://github.com/Shifter-Swent/shifter/issues/702), [#705](https://github.com/Shifter-Swent/shifter/issues/705), [#706](https://github.com/Shifter-Swent/shifter/issues/706), [#707](https://github.com/Shifter-Swent/shifter/issues/707), [#715](https://github.com/Shifter-Swent/shifter/issues/715), [#716](https://github.com/Shifter-Swent/shifter/issues/716), [#733](https://github.com/Shifter-Swent/shifter/issues/733), [#822](https://github.com/Shifter-Swent/shifter/issues/822), [#825](https://github.com/Shifter-Swent/shifter/issues/825), [#901](https://github.com/Shifter-Swent/shifter/issues/901) | 19.1 |
+| luigiIeracitano | First screens, documentation and team screens | [#748](https://github.com/Shifter-Swent/shifter/issues/748), [#749](https://github.com/Shifter-Swent/shifter/issues/749), [#924](https://github.com/Shifter-Swent/shifter/issues/924), [#927](https://github.com/Shifter-Swent/shifter/issues/927), [#929](https://github.com/Shifter-Swent/shifter/issues/929) | 13 |
+| thibaudPn | Event deletion and forms | [#801](https://github.com/Shifter-Swent/shifter/issues/801), [#802](https://github.com/Shifter-Swent/shifter/issues/802), [#904](https://github.com/Shifter-Swent/shifter/issues/904) | 10.1 |
+| Dimspronos | Offline mode and end-to-end tests | [#181](https://github.com/Shifter-Swent/shifter/issues/181), [#506](https://github.com/Shifter-Swent/shifter/issues/506), [#926](https://github.com/Shifter-Swent/shifter/issues/926) | 10 |
+| Lvuilleum | Moderation and event covers | [#693](https://github.com/Shifter-Swent/shifter/issues/693), [#694](https://github.com/Shifter-Swent/shifter/issues/694), [#918](https://github.com/Shifter-Swent/shifter/issues/918), [#919](https://github.com/Shifter-Swent/shifter/issues/919) | 10 |
+| sefaav | Account deletion and privacy | [#690](https://github.com/Shifter-Swent/shifter/issues/690), [#817](https://github.com/Shifter-Swent/shifter/issues/817), [#902](https://github.com/Shifter-Swent/shifter/issues/902) | 10 |
+| yuaelTek | Event day, the map and the Sonar gate | [#341](https://github.com/Shifter-Swent/shifter/issues/341), [#490](https://github.com/Shifter-Swent/shifter/issues/490), [#740](https://github.com/Shifter-Swent/shifter/issues/740), [#860](https://github.com/Shifter-Swent/shifter/issues/860) | 10 |
+
+82.2 h assigned, for 7 people × 10 h. nestama4real carries 19.1 h, of which the Discussions restyle and its family ([#577](https://github.com/Shifter-Swent/shifter/issues/577), [#702](https://github.com/Shifter-Swent/shifter/issues/702), [#715](https://github.com/Shifter-Swent/shifter/issues/715), [#716](https://github.com/Shifter-Swent/shifter/issues/716), [#733](https://github.com/Shifter-Swent/shifter/issues/733)) answer no M3 criterion and no coaches' row: they are what slips if something must. The hours count the work on each issue, code or not; reviews come on top.
+
+## Additional tasks — if time permits
+
+40 tasks of the Sprint 9 backlog have nobody, 91.0 h in all — more than the whole sprint again. Nobody has capacity for them: the seven lanes above already hold 82.2 h against 70 h. They are ranked by what M3 is graded on, then the coaches' feedback of [#839](https://github.com/Shifter-Swent/shifter/issues/839), then how much each one unblocks. Take them from the top when something frees up.
+
+The first seven, and why:
+
+- **1. [#925](https://github.com/Shifter-Swent/shifter/issues/925)** — Coaches' row 4, and M3 Functionality: an organizer can assign a volunteer outside every shift they chose. Waits only on #825, 1 h on day one.
+- **2. [#296](https://github.com/Shifter-Swent/shifter/issues/296)** — Coaches' row 18: a rejected application just disappears. P0, and the volunteer side of #200.
+- **3. [#739](https://github.com/Shifter-Swent/shifter/issues/739)** — Coaches' row 5: My events loads once, so an accepted volunteer still reads "pending".
+- **4. [#928](https://github.com/Shifter-Swent/shifter/issues/928)** — Coaches' row 7: People loads once. The last one-shot screen of a family already done elsewhere, so the shape is settled.
+- **5. [#747](https://github.com/Shifter-Swent/shifter/issues/747)** — Coaches' row 2: the forms still show raw coordinates. #746 is merged, so it is unblocked.
+- **6. [#200](https://github.com/Shifter-Swent/shifter/issues/200)** — Coaches' row 17: a rejection is final. P0, and what #296 reports to the volunteer.
+- **7. [#823](https://github.com/Shifter-Swent/shifter/issues/823)** — M3 offline: an announcement sent offline is never posted. Needs the stand-up decision in the issue.
+
+### Pull in first — mandatory M3 work and the coaches' feedback
+
+| # | Issue | Title | Priority | Estimate | Waits for |
+|---|---|---|---|---|---|
+| 1 | [#925](https://github.com/Shifter-Swent/shifter/issues/925) | Refuse assignments outside a volunteer's shifts | P1 | 180 min | [#825](https://github.com/Shifter-Swent/shifter/issues/825) |
+| 2 | [#296](https://github.com/Shifter-Swent/shifter/issues/296) | Show the volunteer the status of their application | P0 | 150 min | — |
+| 3 | [#739](https://github.com/Shifter-Swent/shifter/issues/739) | Follow the volunteer's application status live | P1 | 150 min | — |
+| 4 | [#928](https://github.com/Shifter-Swent/shifter/issues/928) | Follow People live | P1 | 150 min | — |
+| 5 | [#747](https://github.com/Shifter-Swent/shifter/issues/747) | Remove the coordinate fields from the forms | P1 | 90 min | — |
+| 6 | [#200](https://github.com/Shifter-Swent/shifter/issues/200) | Make membership decisions reversible and allow reapplying. | P0 | 240 min | — |
+| 7 | [#823](https://github.com/Shifter-Swent/shifter/issues/823) | Handle an announcement sent offline | P1 | 120 min | — |
+### Correctness, security and reliability
+
+| # | Issue | Title | Priority | Estimate | Waits for |
+|---|---|---|---|---|---|
+| 8 | [#337](https://github.com/Shifter-Swent/shifter/issues/337) | Stop volunteers who left an event from reading its missions and check-ins | P1 | 150 min | — |
+| 9 | [#753](https://github.com/Shifter-Swent/shifter/issues/753) | Check the organizer's assignments in the rules | P1 | 150 min | — |
+| 10 | [#784](https://github.com/Shifter-Swent/shifter/issues/784) | Refuse overlapping missions when saving a schedule | P1 | 150 min | — |
+| 11 | [#850](https://github.com/Shifter-Swent/shifter/issues/850) | Say when location sharing only has the approximate location | P2 | 90 min | — |
+| 12 | [#474](https://github.com/Shifter-Swent/shifter/issues/474) | Hide the teams' members from candidates | P2 | 60 min | — |
+### User experience and consistency
+
+| # | Issue | Title | Priority | Estimate | Waits for |
+|---|---|---|---|---|---|
+| 13 | [#930](https://github.com/Shifter-Swent/shifter/issues/930) | Guide the organizer through the event setup with a checklist | P2 | 240 min | — |
+| 14 | [#907](https://github.com/Shifter-Swent/shifter/issues/907) | Harmonize the mission cards of the three roles | P2 | 240 min | — |
+| 15 | [#765](https://github.com/Shifter-Swent/shifter/issues/765) | Call the join code by one name | P2 | 30 min | — |
+| 16 | [#595](https://github.com/Shifter-Swent/shifter/issues/595) | Notify organizers of new applications | P2 | 90 min | — |
+| 17 | [#915](https://github.com/Shifter-Swent/shifter/issues/915) | Show the pull to refresh as a floating bubble | P2 | 150 min | — |
+### Design families — cosmetic, large, and mostly waiting on each other
+
+| # | Issue | Title | Priority | Estimate | Waits for |
+|---|---|---|---|---|---|
+| 18 | [#894](https://github.com/Shifter-Swent/shifter/issues/894) | Float the top bar as bubbles | P2 | 150 min | — |
+| 19 | [#914](https://github.com/Shifter-Swent/shifter/issues/914) | Swipe between the tabs of an event | P2 | 240 min | [#894](https://github.com/Shifter-Swent/shifter/issues/894) |
+| 20 | [#916](https://github.com/Shifter-Swent/shifter/issues/916) | Swipe from an event back to My events | P2 | 180 min | [#914](https://github.com/Shifter-Swent/shifter/issues/914) |
+| 21 | [#895](https://github.com/Shifter-Swent/shifter/issues/895) | Switch events from the title of the top bar | P2 | 150 min | [#894](https://github.com/Shifter-Swent/shifter/issues/894), [#914](https://github.com/Shifter-Swent/shifter/issues/914) |
+| 22 | [#893](https://github.com/Shifter-Swent/shifter/issues/893) | Run the map behind the top bar | P2 | 60 min | [#894](https://github.com/Shifter-Swent/shifter/issues/894) |
+| 23 | [#920](https://github.com/Shifter-Swent/shifter/issues/920) | Store event cover photos in Firebase Storage | P2 | 240 min | — |
+| 24 | [#921](https://github.com/Shifter-Swent/shifter/issues/921) | Choose a cover photo when creating an event | P2 | 240 min | [#919](https://github.com/Shifter-Swent/shifter/issues/919), [#920](https://github.com/Shifter-Swent/shifter/issues/920) |
+| 25 | [#922](https://github.com/Shifter-Swent/shifter/issues/922) | Show the organizer's photo on the event covers | P2 | 150 min | [#918](https://github.com/Shifter-Swent/shifter/issues/918) |
+| 26 | [#923](https://github.com/Shifter-Swent/shifter/issues/923) | Delete an event's cover photo when the event or the account is deleted | P1 | 150 min | [#920](https://github.com/Shifter-Swent/shifter/issues/920), [#921](https://github.com/Shifter-Swent/shifter/issues/921) |
+| 27 | [#873](https://github.com/Shifter-Swent/shifter/issues/873) | Redesign the live map | P2 | — | — |
+| 28 | [#875](https://github.com/Shifter-Swent/shifter/issues/875) | Redesign the mission pins | P2 | 150 min | [#874](https://github.com/Shifter-Swent/shifter/issues/874) |
+| 29 | [#877](https://github.com/Shifter-Swent/shifter/issues/877) | Raise a mission card on tap | P2 | 180 min | [#874](https://github.com/Shifter-Swent/shifter/issues/874) |
+| 30 | [#884](https://github.com/Shifter-Swent/shifter/issues/884) | Show each role its missions | P2 | 90 min | [#874](https://github.com/Shifter-Swent/shifter/issues/874), [#881](https://github.com/Shifter-Swent/shifter/issues/881) |
+| 31 | [#885](https://github.com/Shifter-Swent/shifter/issues/885) | Filter the map by role | P2 | 90 min | [#881](https://github.com/Shifter-Swent/shifter/issues/881) |
+| 32 | [#889](https://github.com/Shifter-Swent/shifter/issues/889) | Share the organizer's position | P2 | 150 min | [#655](https://github.com/Shifter-Swent/shifter/issues/655), [#888](https://github.com/Shifter-Swent/shifter/issues/888) |
+| 33 | [#876](https://github.com/Shifter-Swent/shifter/issues/876) | Merge the missions sharing a place | P2 | 90 min | [#875](https://github.com/Shifter-Swent/shifter/issues/875) |
+| 34 | [#878](https://github.com/Shifter-Swent/shifter/issues/878) | Swipe between missions in the card | P2 | 120 min | [#877](https://github.com/Shifter-Swent/shifter/issues/877) |
+| 35 | [#879](https://github.com/Shifter-Swent/shifter/issues/879) | Open the route to a mission | P2 | 60 min | [#877](https://github.com/Shifter-Swent/shifter/issues/877) |
+| 36 | [#880](https://github.com/Shifter-Swent/shifter/issues/880) | Fold the mission card | P2 | 150 min | [#877](https://github.com/Shifter-Swent/shifter/issues/877) |
+| 37 | [#886](https://github.com/Shifter-Swent/shifter/issues/886) | Open a person's card | P2 | 180 min | [#877](https://github.com/Shifter-Swent/shifter/issues/877), [#881](https://github.com/Shifter-Swent/shifter/issues/881) |
+| 38 | [#887](https://github.com/Shifter-Swent/shifter/issues/887) | Contact a person from the map | P2 | 60 min | [#886](https://github.com/Shifter-Swent/shifter/issues/886) |
+| 39 | [#882](https://github.com/Shifter-Swent/shifter/issues/882) | Show a volunteer their team and manager | P2 | 90 min | [#881](https://github.com/Shifter-Swent/shifter/issues/881), [#890](https://github.com/Shifter-Swent/shifter/issues/890), [#901](https://github.com/Shifter-Swent/shifter/issues/901), [#902](https://github.com/Shifter-Swent/shifter/issues/902) |
+| 40 | [#883](https://github.com/Shifter-Swent/shifter/issues/883) | Show a manager the staff | P2 | 90 min | [#881](https://github.com/Shifter-Swent/shifter/issues/881), [#888](https://github.com/Shifter-Swent/shifter/issues/888), [#889](https://github.com/Shifter-Swent/shifter/issues/889), [#901](https://github.com/Shifter-Swent/shifter/issues/901) |
+
+## Updating the diagram
+
+Sprint 9 has no diagram yet: the live view carries the dependencies instead, and the tables above are
+its source. To draw one, follow the sprint 8 recipe — a PNG with its Excalidraw scene embedded:
+
+1. Clone the wiki: `git clone https://github.com/Shifter-Swent/shifter.wiki.git`.
+2. Open https://excalidraw.com and build the lanes of *Who does what*, with the arrows of *Merge first*.
+3. Use the sprint 8 legend: **grey** Sprint Backlog, **green** In Development or In Review, **purple** Done in 9; **P0 red**, **P1 orange**, **P2 grey**; a dashed border for an issue carried from sprint 8.
+4. Export as PNG with **Embed scene** checked, save it as `images/sprint-9-dependencies.png`, add it under the heading above, then commit and push.
 
 # Sprint 8
 
