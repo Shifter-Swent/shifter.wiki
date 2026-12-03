@@ -38,7 +38,21 @@ Who tested Shifter, what they found, and what we changed or plan to change becau
 | A volunteer made manager has no say: only the organizer can appoint or remove a manager, so they cannot refuse the role. | The student | Planned in #830: the volunteer accepts or declines |
 | The app is only in English, which the parents do not read fluently. | The parents | Planned in #831 |
 
+## November 2026: a student who organizes university events
+
+- **Who:** a computer science student and team member of AGEPoly, the student association, who helped create most of the events of a university: he knows how events of every size are run.
+- **Build:** `main` on 20 November 2026.
+- **What they did:** used the app as a volunteer, a manager and an organizer, for 15 to 20 minutes: created an event and its missions, shared the join code, used the map and the chat. The goal was to check that the app is easy to use and helps, rather than adding work.
+- **Ran by:** Yuael.
+- **What they liked:** "It could really help large events."
+
+| Finding | Status |
+|---|---|
+| Managers should share their position too, so that volunteers can find them easily on the map. | Changed in #898 |
+| Missions are not really needed for small events, and they cost flexibility (Overview, Planning). | Planned in #933 |
+| A simpler version of the app, with no missions, would reach small events too. The tester saw this as the most important point. | Planned in #933 |
+| The committee (managers and organizer) should be able to add notes to the planning, such as reminders. | Planned in #934 |
+
 ## Sessions still to add
 
 - Liam's sessions.
-- Yuael's sessions.
