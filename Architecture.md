@@ -505,8 +505,8 @@ flowchart TB
 | `UserRepository` | `UserRepositoryFirestore` | Firestore `users` (private profile, with the notification choices, #619), `publicProfiles` (name others see), with the deletion tombstone it carries (#688, #689); `deleteAccountData` writes that tombstone, deletes the private profile and creates the `deletionRequests` queue entry in one batch (#689, PR #852) |
 | `EventRepository` | `FirestoreEventRepository` | Firestore `events`; deleting an event with everything under it (#170): its rules (#799, PR #835) and `deleteEvent` (#800, PR #912) done, each team through `TeamRepository`; the deleted-event notices of its members, `users/{uid}/deletedEvents`, planned (#802) |
 | `TeamRepository` | `FirestoreTeamRepository` | Firestore `events/{id}/teams`; `addMember` and `removeMember` are transactions that also write the manager's notification (#599, PR #832) |
-| `MissionRepository` | `FirestoreMissionRepository` | Firestore `events/{id}/missions` |
-| `MembershipRequestRepository` | `MembershipRequestRepositoryFirestore` | Firestore `events/{id}/membershipRequests`, `eventParticipants`; an event's requests read once (`getMembershipRequestsByEId`) or followed (`observeMembershipRequestsByEId`, #738, PR #863); `accept`, `reject`, `withdraw` and `moveToTeam` are transactions that also write the manager's notification (#599, PR #832), which `withdraw(notifyManager = false)` skips for an account deletion (#689) |
+| `MissionRepository` | `FirestoreMissionRepository` | Firestore `events/{id}/missions`; for an account deletion, `assignedMissionEvents` reads from the server the events a uid is assigned a mission in, and `leaveAssignedMissions` takes them out of each mission that records nothing of them, one transaction per mission (#689, PR #871) |
+| `MembershipRequestRepository` | `MembershipRequestRepositoryFirestore` | Firestore `events/{id}/membershipRequests`, `eventParticipants`; an event's requests read once (`getMembershipRequestsByEId`) or followed (`observeMembershipRequestsByEId`, #738, PR #863); `accept`, `reject`, `withdraw` and `moveToTeam` are transactions that also write the manager's notification (#599, PR #832), which `withdraw(notifyManager = false)` skips for an account deletion (#689); `leaveEveryEvent` takes such an account out of every event it is still part of, one commit each and telling nobody (#689, PR #871) |
 | `CheckInRepository` | `FirestoreCheckInRepository` | Firestore `events/{id}/missions/{id}/checkIns` |
 | `ChatRepository` | `FirestoreChatRepository` | Firestore `events/{id}/teams/{id}/messages`, with the general (#425) and admin (#426) channels and announcements (#428) |
 | `LiveLocationRepository` | `FirestoreLiveLocationRepository` | Firestore, under each team of the event |
@@ -586,12 +586,14 @@ privacy policy keeps a report about someone only until it is handled. Only a mes
 reported for now.
 
 Deleting an account (#685) touches data owned by several repositories. The policy is decided in
-#688 and approved in #795. The **rules** are all in (#827, #851), and the repositories now delete
-what the account owns of itself (#689 PR 2): `UserRepository.deleteAccountData` starts the deletion,
-`NotificationInbox.deleteAll` empties the inbox and `BlockRepository.deleteAll` the block list.
-**Nothing orchestrates it and no screen offers it**: the event-side data (#689 PR 4, in review), the
-order and recovery (#689 PR 5), the Settings flow (#690) and the administrative cleanup (#817) are
-still to come.
+#688 and approved in #795. The **rules** are all in (#827, #851, #871), and the repositories now
+delete what the account owns of itself (#689 PR 2) and take it out of its events (#689 PR 4, PR
+#871): `UserRepository.deleteAccountData` starts the deletion, `NotificationInbox.deleteAll` empties
+the inbox, `BlockRepository.deleteAll` the block list,
+`MembershipRequestRepository.leaveEveryEvent` the events and
+`MissionRepository.leaveAssignedMissions` the missions that record nothing of them. **Nothing
+orchestrates it and no screen offers it**: the order and recovery (#689 PR 5), the Settings flow
+(#690) and the administrative cleanup (#817) are still to come.
 
 | Data | What deleting the account does |
 |---|---|
@@ -631,15 +633,38 @@ empties what it saw; anything written during or after it is for the cleanup. The
 notices of #802 are **not swept**: `users/{uid}/deletedEvents` does not exist yet, and its cleanup
 lands with that issue or in a follow-up on #689 once it does.
 
+**Leaving the events is one commit each** (#689 PR 4, PR #871).
+`MembershipRequestRepository.leaveEveryEvent` deletes, per event, the request whatever its status,
+the participants, every team of the event the uid is in or manages, the positions shared with those
+teams, their chosen shifts and `managers/{uid}` — deleted whole here, not `arrayRemove`d, which also
+clears the empty entry #817 would otherwise find, and any second team of the event the uid manages.
+The request is what a later run finds the event by, and a team may only be left once that request is
+gone, so splitting the work would delete the anchor first and leave the rest unreachable.
+`MissionRepository.assignedMissionEvents` is read **before**, since an organizer can assign a uid
+that never applied, and `leaveAssignedMissions` runs **after**: creating a check-in needs the
+volunteer to still be a participant, so an assignment kept for its attendance then grants no write
+at all. Each mission is read again in its own transaction, with the check-in that would preserve it,
+so one completed, past its end or checked in to meanwhile keeps its assignee. Nothing is notified:
+the withdrawal runs with `notifyManager = false`. Every event and every mission is tried and the
+first refusal reported once they all have been, so a run that was only interrupted is finished by
+the next one, while one the backend keeps refusing fails alone. One commit holds 500 writes, which
+leaves room for three teams of an event with the 490 shifts the rules allow; over that it is refused
+and nothing of that event is written.
+
 The **rule changes** of #689 are in. The deletion state itself (#827): those three writes, each
 conditioned on the others; the state never cleared and the private profile never recreated; no new
 event and no new application from a user being deleted. And the event side (#851): for that user
 alone, the right to delete their own rejected application, their manager index entry, and their
 assignment to a mission that is still open, not yet over and recording no check-in by them — what a
-user being deleted needs to clean up after themselves. A modified client gains each of them as soon
-as the rules are deployed, before any repository uses them. Deleting a manager index entry leaves
-the team it named still pointing at the deleted uid, and an organizer reorganising teams later
-recreates the entry empty, which grants nothing: both are residue for the cleanup (#817).
+user being deleted needs to clean up after themselves. #871 adds the last of them: that user may
+take itself off an event's participants, and write that list empty where the event has none, since a
+mission assignment reaches it without a request. The next list must be the stored one minus that uid
+and nothing else — `arrayRemove` computes it on the server, so the roster stays unreadable — and
+taking out nothing is allowed, so an event never joined, or a sweep running again, is not refused. A
+modified client gains each of them as soon as the rules are deployed, before any repository uses
+them. Deleting a manager index entry leaves the team it named still pointing at the deleted uid, and
+an organizer reorganising teams later recreates the entry empty, which grants nothing: both are
+residue for the cleanup (#817).
 
 **An interrupted deletion is resumed, never undone.** It spans several events and cannot be one
 transaction, so every step after the batch is either discoverable from the server or atomic, and
