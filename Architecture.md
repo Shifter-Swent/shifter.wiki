@@ -34,7 +34,7 @@ epics use it: Settings under Sign-in, Blocked people and Notifications under Com
 %%{init: {"flowchart": {"nodeSpacing": 28, "rankSpacing": 90}}}%%
 flowchart TB
   signin["Sign in / Start"]:::fW
-  terms["Terms<br>(accept)"]:::fP
+  terms["Terms<br>(accept)"]:::fW
   settings["Settings"]:::fW
   auth["Auth"]:::auth
   user["User +<br>publicProfiles"]:::user
@@ -46,8 +46,7 @@ flowchart TB
   inbox["Notification<br>Inbox"]:::inbox
   signin --> auth
   signin --> user
-  terms -.-> auth
-  terms -.-> user
+  terms --> auth
   settings --> auth
   settings --> user
   settings --> membership
@@ -58,16 +57,15 @@ flowchart TB
   settings -.-> inbox
   linkStyle 0 stroke:#3b7dd8,stroke-width:1.6px
   linkStyle 1 stroke:#1f9e8f,stroke-width:1.6px
-  linkStyle 2 stroke:#9aa0a6,stroke-width:1.3px,stroke-dasharray:2 4
-  linkStyle 3 stroke:#9aa0a6,stroke-width:1.3px,stroke-dasharray:2 4
-  linkStyle 4 stroke:#3b7dd8,stroke-width:1.6px
-  linkStyle 5 stroke:#1f9e8f,stroke-width:1.6px
-  linkStyle 6 stroke:#d0473f,stroke-width:1.6px
-  linkStyle 7 stroke:#2f9e47,stroke-width:1.6px
+  linkStyle 2 stroke:#3b7dd8,stroke-width:1.6px
+  linkStyle 3 stroke:#3b7dd8,stroke-width:1.6px
+  linkStyle 4 stroke:#1f9e8f,stroke-width:1.6px
+  linkStyle 5 stroke:#d0473f,stroke-width:1.6px
+  linkStyle 6 stroke:#2f9e47,stroke-width:1.6px
+  linkStyle 7 stroke:#9aa0a6,stroke-width:1.3px,stroke-dasharray:2 4
   linkStyle 8 stroke:#9aa0a6,stroke-width:1.3px,stroke-dasharray:2 4
   linkStyle 9 stroke:#9aa0a6,stroke-width:1.3px,stroke-dasharray:2 4
   linkStyle 10 stroke:#9aa0a6,stroke-width:1.3px,stroke-dasharray:2 4
-  linkStyle 11 stroke:#9aa0a6,stroke-width:1.3px,stroke-dasharray:2 4
   classDef fW fill:#ffffff,stroke:#1f2328,stroke-width:1.5px,color:#1f2328
   classDef fM fill:#ffffff,stroke:#1f2328,stroke-width:1.5px,stroke-dasharray:6 4,color:#1f2328
   classDef fP fill:#ffffff,stroke:#9aa0a6,stroke-width:1.3px,stroke-dasharray:3 3,color:#5f6368
@@ -85,8 +83,8 @@ flowchart TB
 |---|---|---|---|---|
 | Sign in | `SignInScreen`, a single sign-in for both modes; `ChooseModeScreen`, which asks a new account "Volunteer or Organizer?" once | `SignInViewModel`, which enters the mode saved on the profile or sends a new account to the choice; `ChooseModeViewModel`, which creates the profile with the mode chosen | Auth, User | wired; single sign-in and mode choice in #503 |
 | Start | `StartScreen`, a spinner at launch with a session open | `StartViewModel`, which reads the mode saved on the profile and enters its app, or asks for it when there is no profile (#503) | Auth, User | wired (drawn with Sign in) |
-| Terms | `TermsScreen`, after the first sign-in and whenever a new version is published, before the choice of a mode: the links to the privacy policy and the terms of use, and "I accept" (#684) | `TermsViewModel` (#684), which stores the version accepted and its date on the profile | Auth (signing out instead), User | planned (#684); the texts are public pages (#682) |
-| Settings | `SettingsScreen`, with a Notifications section: one switch per kind, as a volunteer, a manager and an organizer (#620); "Blocked people" (#693); "About", with the privacy policy and the terms of use (#684); and "Delete my account" (#690) | `SettingsViewModel` | Auth (deleting the Firebase account too, #690), User (the notification choices are saved on the profile, #619), MembershipRequest, Team; Mission, Chat, LiveLocation and NotificationInbox, to delete the user's data (#689); `LocalSharingConsent`, shared with the live location publisher (not a repository, see the data layer) | wired; notification choices done (#619, PR #695; #620, PR #734); deleting the account: the policy decided (#688, #795), the rest planned (#689, #690, #817) |
+| Terms | `TermsScreen`, after the first sign-in and whenever a new version is published, before the choice of a mode: the links to the privacy policy and the terms of use, and "I accept" (#684) | `TermsViewModel` (#684), which only lets the user accept or sign out: there is no profile yet, so `ChooseModeViewModel` saves the version accepted (`acceptedTermsVersion`) with the profile it creates | Auth (signing out instead) | wired (#684, PRs #858 and #913); asking again when a new version is published in review (#684, PR #935); the texts are public pages (#682) |
+| Settings | `SettingsScreen`, with a Notifications section: one switch per kind, as a volunteer, a manager and an organizer (#620); "Blocked people" (#693); "About", with the privacy policy and the terms of use (#684); and "Delete my account" (#690) | `SettingsViewModel` | Auth (deleting the Firebase account too, #690), User (the notification choices are saved on the profile, #619), MembershipRequest, Team; Mission, Chat, LiveLocation and NotificationInbox, to delete the user's data (#689); `LocalSharingConsent`, shared with the live location publisher (not a repository, see the data layer) | wired; notification choices done (#619, PR #695; #620, PR #734); "About" with the terms and the privacy policy done (#684, PR #862); "Blocked people" done (#686, PR #870); changing the mode applies at once, also offline (#842, PR #843); deleting the account: the policy decided (#688, #795), the rest planned (#689, #690, #817) |
 
 ### Organization & event setup
 
@@ -106,14 +104,14 @@ flowchart TB
   myevents --> event
   myevents --> membership
   myevents --> team
-  myevents -.-> shift
+  myevents --> shift
   scan --> qrscanner
   sharing --> event
   linkStyle 0 stroke:#d98a1c,stroke-width:1.6px
   linkStyle 1 stroke:#d98a1c,stroke-width:1.6px
   linkStyle 2 stroke:#d0473f,stroke-width:1.6px
   linkStyle 3 stroke:#2f9e47,stroke-width:1.6px
-  linkStyle 4 stroke:#9aa0a6,stroke-width:1.3px,stroke-dasharray:2 4
+  linkStyle 4 stroke:#e0781f,stroke-width:1.6px
   linkStyle 5 stroke:#6b7280,stroke-width:1.6px
   linkStyle 6 stroke:#d98a1c,stroke-width:1.6px
   classDef fW fill:#ffffff,stroke:#1f2328,stroke-width:1.5px,color:#1f2328
@@ -128,8 +126,8 @@ flowchart TB
 
 | Feature | Screens | ViewModel | Repositories used | State |
 |---|---|---|---|---|
-| My events | `OrgaEventsScreen`, `StaffEventsScreen`; on a pending card, "Change my shifts" opens the week grid in a sheet (#601), and a rejected request shows its badge (#603); an upcoming or ongoing event its organizer deleted shows as deleted, and opens a screen that says so, with "Remove from my events" (#802) | `MyEventsViewModel`, `StaffEventsViewModel` (fed by `OrganizerEventsLoader`, `StaffEventsLoader`, `MembershipEventWithdrawer`) | Event (also the deleted-event notices, #802), MembershipRequest, Team; Shift, for the grid of a pending card (#601) | wired; back to My Events after applying (#512) and pull to refresh (#526) done; changing one's shifts (#601) and the rejected badge (#603) planned; a deleted event planned (#802) |
-| Create event | `CreateEventScreen`, `EventCreatedScreen` | `CreateEventViewModel`, `EventCreatedViewModel` | Event | wired; picking the location on a map, like a mission's, planned (#408) |
+| My events | `OrgaEventsScreen`, `StaffEventsScreen`; on a pending card, "Change my shifts" opens the week grid in a sheet (#601), and a rejected request shows its badge (#603); an upcoming or ongoing event its organizer deleted shows as deleted, and opens a screen that says so, with "Remove from my events" (#802) | `MyEventsViewModel`, `StaffEventsViewModel` (fed by `OrganizerEventsLoader`, `StaffEventsLoader`, `MembershipEventWithdrawer`); `ChangeShiftsViewModel` for the sheet (#601) | Event (also the deleted-event notices, #802), MembershipRequest, Team; Shift, for the grid of a pending card (#601) | wired; back to My Events after applying (#512) and pull to refresh (#526) done; changing one's shifts done (#601, PRs #813 and #903); the rejected badge done (#603); an organizer opens their event by tapping its card (#797, PR #840); a deleted event planned (#802) |
+| Create event | `CreateEventScreen`, `EventCreatedScreen` | `CreateEventViewModel`, `EventCreatedViewModel` | Event | wired; picking the location on a map, like a mission's, done (#408, PR #483) |
 | Scan a QR code | `ScanScreen`, opened from Join Event (#510), with `ScanViewfinder` (#509), its fallback to the typed code (#511) and its result sheet (#513) | the scanned code fills `JoinEventViewModel` | QrScanner (#508) | wired (#508 to #513) |
 | Sharing | `SharingScreen`, the organizer's Share tab: QR code (`QrCodeImage`, #507), code, copy, and share through `EventSharer` (the system share sheet) | `EventCreatedViewModel`, the one of the event creation, which loads the event's title and join code | Event | wired (#504, PRs #565 and #576); exporting the QR code as an image planned (#506) |
 
@@ -177,7 +175,6 @@ flowchart TB
   requests --> membership
   requests --> user
   requests --> event
-  requests -.-> shift
   participants --> membership
   participants --> team
   participants --> user
@@ -206,10 +203,9 @@ flowchart TB
   linkStyle 22 stroke:#d0473f,stroke-width:1.6px
   linkStyle 23 stroke:#1f9e8f,stroke-width:1.6px
   linkStyle 24 stroke:#d98a1c,stroke-width:1.6px
-  linkStyle 25 stroke:#9aa0a6,stroke-width:1.3px,stroke-dasharray:2 4
-  linkStyle 26 stroke:#d0473f,stroke-width:1.6px
-  linkStyle 27 stroke:#2f9e47,stroke-width:1.6px
-  linkStyle 28 stroke:#1f9e8f,stroke-width:1.6px
+  linkStyle 25 stroke:#d0473f,stroke-width:1.6px
+  linkStyle 26 stroke:#2f9e47,stroke-width:1.6px
+  linkStyle 27 stroke:#1f9e8f,stroke-width:1.6px
   classDef fW fill:#ffffff,stroke:#1f2328,stroke-width:1.5px,color:#1f2328
   classDef fM fill:#ffffff,stroke:#1f2328,stroke-width:1.5px,stroke-dasharray:6 4,color:#1f2328
   classDef fP fill:#ffffff,stroke:#9aa0a6,stroke-width:1.3px,stroke-dasharray:3 3,color:#5f6368
@@ -225,10 +221,10 @@ flowchart TB
 |---|---|---|---|---|
 | Join event | `JoinEventScreen`, with its team selector, then the week grid (`ShiftGrid` in Pick mode) when the event has shifts (#600) | `JoinEventViewModel` | Event, MembershipRequest, Team; Shift (#600) | wired; picking shifts done (#600, PR #759), recorded on the shifts by `apply` (#594, PRs #782 and #791) |
 | Add / edit mission | `AddMissionScreen` | `AddMissionViewModel` (assignees from `RepositoryAssigneeCandidates`, moving to `model/mission/` in #670) | Event, Team, Mission, MembershipRequest, User | wired; editing (#395, #396) and managers (#393) done |
-| Organizer overview | `OrganizerOverviewScreen`: the missions one day at a time, with the team menu (#584, #633); a card per mission with its slot, a `PersonChip` per person on it and how many spots are open, plus the "No schedule yet" banner (#615); "Shifts" and "Generate schedule" buttons under "Manage teams" (#597, #610); a "⋮" menu to delete the event (#801) | `OrganizerOverviewViewModel` (assignees from `RepositoryAssigneeCandidates`; the names of each mission's people from `UserRepository.displayNames`, #615; the invitation code moved to the Sharing tab, #504) | Event (the days, #584; deleting the event, #801), Team, Mission, MembershipRequest, User | wired; days and team menu done (#584, #633); the names of each mission's people loaded in the ViewModel (#615, PR #798) and shown on each mission's card as `PersonChip`s, with its slot and how many spots are open (#615, PR #811); the "No schedule yet" banner planned (#615); the "Generate schedule" button, and the snackbar "Schedule saved: N new assignments" once back, in review (#610, PR #788); deleting the event: its rules (#799, PR #835) and the repository (#800, PR #912) done, the screen planned (#801) |
+| Organizer overview | `OrganizerOverviewScreen`: the missions one day at a time, with the team menu (#584, #633); a card per mission with its slot, a `PersonChip` per person on it and how many spots are open, plus the "No schedule yet" banner (#615); "Shifts" and "Generate schedule" buttons under "Manage teams" (#597, #610); a "⋮" menu to delete the event (#801) | `OrganizerOverviewViewModel` (assignees from `RepositoryAssigneeCandidates`; the names of each mission's people from `UserRepository.displayNames`, #615; the invitation code moved to the Sharing tab, #504) | Event (the days, #584; deleting the event, #801), Team, Mission, MembershipRequest, User | wired; days and team menu done (#584, #633); the names of each mission's people loaded in the ViewModel (#615, PR #798) and shown on each mission's card as `PersonChip`s, with its slot and how many spots are open (#615, PR #811); the "No schedule yet" banner done (#615, PR #844); the "Generate schedule" button, and the snackbar "Schedule saved: N new assignments" once back, done (#610, PR #788); followed live: missions assigned or changed elsewhere show without reloading (#809, PR #847; #906, PR #908); deleting the event: its rules (#799, PR #835) and the repository (#800, PR #912) done, the screen planned (#801) |
 | Shifts | `ShiftsScreen` (#597): the organizer's week grid of 2 h slots, in View or Edit, built on the shared `ShiftGrid` (#598); opened by the "Shifts" button next to "Manage teams" (route `OrganizerEventScreen.ManageShifts`) | `ShiftsViewModel` (#596) | Event, Shift | wired (#597, PR #776); the grid (#598, PR #722) and the ViewModel (#596, PR #728) done |
 | Generate schedule | `AutoScheduleScreen` (#610): the proposal one day at a time, accepted in one tap; a short mission opens the assign dialog, shared with the Overview. Opened by "Generate schedule" on the organizer's Overview (route `OrganizerEventScreen.AutoSchedule`); Accept goes back to it with how many were assigned, through its saved state | `AutoScheduleViewModel` (#607), which runs `proposeSchedule` (#604, #605) and saves with `MissionRepository.addAssignees` (#606); the people picked by hand in the dialog too, only added, with the candidates of `RepositoryAssigneeCandidates` | Event (the days), Team, Mission, MembershipRequest, User | wired (#610, PR #788); the contract (#604, PR #641), the proposal (#605, PR #667), the one-write save (#606, PR #730), the shared dialog (PR #729), the screen (#610, PR #731), the ViewModel (#607, PR #770) and finishing a mission by hand (#610, PR #772) done |
-| People: requests | `PeopleScreen` → `MembershipRequestsScreen`, each request with its chosen shifts as chips (#602) | `MembershipRequestVM` | MembershipRequest, User, Event; Shift (#602) | wired; pull to refresh done (#527); followed live: a request sent, decided or withdrawn elsewhere shows without reloading (#738, PR #863); chosen shifts planned (#602) |
+| People: requests | `PeopleScreen` → `MembershipRequestsScreen`, each request with its chosen shifts as chips (#602) | `MembershipRequestVM`, which reads the chosen shifts from the request itself (`shiftIds`), so it needs no `ShiftRepository` | MembershipRequest, User, Event | wired; pull to refresh done (#527); followed live: a request sent, decided or withdrawn elsewhere shows without reloading (#738, PR #863); chosen shifts done (#602, PR #814) |
 | People: participants | `PeopleScreen` → `ParticipantsList` | `ParticipantsViewModel` | MembershipRequest, Team, User | wired; moving a volunteer done (#397) |
 | Team setup | `TeamSetupScreen`, with `CreateTeamForm` for each new team | `TeamSetupViewModel`, `CreateTeamViewModel` | Team | wired; editing done (#226), deleting done (#399, PR #626, on the batch of #398) |
 
@@ -271,6 +267,8 @@ flowchart TB
   indicator --> event
   indicator --> team
   indicator --> user
+  map --> team
+  map --> clock
   linkStyle 0 stroke:#d98a1c,stroke-width:1.6px
   linkStyle 1 stroke:#7b5cd6,stroke-width:1.6px
   linkStyle 2 stroke:#2f9e47,stroke-width:1.6px
@@ -292,6 +290,8 @@ flowchart TB
   linkStyle 18 stroke:#d98a1c,stroke-width:1.6px
   linkStyle 19 stroke:#2f9e47,stroke-width:1.6px
   linkStyle 20 stroke:#1f9e8f,stroke-width:1.6px
+  linkStyle 21 stroke:#2f9e47,stroke-width:1.6px
+  linkStyle 22 stroke:#6b7280,stroke-width:1.6px
   classDef fW fill:#ffffff,stroke:#1f2328,stroke-width:1.5px,color:#1f2328
   classDef fM fill:#ffffff,stroke:#1f2328,stroke-width:1.5px,stroke-dasharray:6 4,color:#1f2328
   classDef fP fill:#ffffff,stroke:#9aa0a6,stroke-width:1.3px,stroke-dasharray:3 3,color:#5f6368
@@ -307,10 +307,10 @@ flowchart TB
 
 | Feature | Screens | ViewModel | Repositories used | State |
 |---|---|---|---|---|
-| Event overview / Attendance | `EventOverviewScreen`, with `ManagerOverviewContent` for a manager; `TeamNowCard` (#529, #530), built on the shared now-card components (#514, #515), at the top of the manager's Overview (#531) | `AttendanceViewModel`; `teamNowState` and the shared `AttendanceStatus` (#528) give the card its state, read from the missions the screen already holds, and its rows check a volunteer in through the screen's own `checkIn` with its Undo: the card has no ViewModel or repository of its own | Event, Mission, Team, User, CheckIn, Clock | wired; `teamNowState` and the shared status done (#528, PR #545); all five `TeamNowCard` states done (#529, PRs #564 and #578; #530, PR #582), Compose-tested, the green check-in moment preserved across Missing → Running and Missing → Arriving; shown at the top of the manager Overview with its check-in, its Undo and "View team on map" switching to the Map tab (#531, PR #629), reading the current event day alone, 04:00 to 04:00, through the `runsOnEventDay` it shares with the Planning; missions one day at a time (#532, PR #584) and pull to refresh (#526) done |
-| Auto check-in | `AutoCheckInRoute`, on the volunteer's Overview | `AutoCheckInViewModel` | Mission, CheckIn, LocationProvider | wired; GPS accuracy done (#276) |
-| Planning and now card | `PlanningScreen`, on the volunteer's Overview, one day at a time (#524, #525), with the `NowCard` on top in place of the check-in card (#514 to #516, #520) | `PlanningViewModel`, which also holds the now state (#517, #519) | Mission, CheckIn, Event, Clock | wired; opening on a given day, for a tapped notification, in review (#612, PR #774) |
-| Map | `MapScreen` | `MapViewModel` | Event, Mission, LiveLocation, User, LocationProvider | wired; one button centers on the user when their position is known, another on the venue (#521); the organizer's map is located too, given the `LocationProvider` like the volunteer's (#655, PR #658), and reads it only, sharing nothing; asking for the location on the Map tab done (#653, PR #659) |
+| Event overview / Attendance | `EventOverviewScreen`, with `ManagerOverviewContent` for a manager; `TeamNowCard` (#529, #530), built on the shared now-card components (#514, #515), at the top of the manager's Overview (#531) | `AttendanceViewModel`; `teamNowState` and the shared `AttendanceStatus` (#528) give the card its state, read from the missions the screen already holds, and its rows check a volunteer in through the screen's own `checkIn` with its Undo: the card has no ViewModel or repository of its own | Event, Mission, Team, User, CheckIn, Clock | wired; `teamNowState` and the shared status done (#528, PR #545); all five `TeamNowCard` states done (#529, PRs #564 and #578; #530, PR #582), Compose-tested, the green check-in moment preserved across Missing → Running and Missing → Arriving; shown at the top of the manager Overview with its check-in, its Undo and "View team on map" switching to the Map tab (#531, PR #629), reading the current event day alone, 04:00 to 04:00, through the `runsOnEventDay` it shares with the Planning; missions one day at a time (#532, PR #584) and pull to refresh (#526) done; followed live (#809, PR #909) |
+| Auto check-in | `AutoCheckInRoute`, on the volunteer's Overview | `AutoCheckInViewModel` | Mission, CheckIn, LocationProvider | wired; GPS accuracy done (#276); resuming on its own and telling the volunteer about check-ins made offline done (#482, PRs #812, #816 and #855); a clear card when only the approximate location is allowed (#750, PR #849) |
+| Planning and now card | `PlanningScreen`, on the volunteer's Overview, one day at a time (#524, #525), with the `NowCard` on top in place of the check-in card (#514 to #516, #520) | `PlanningViewModel`, which also holds the now state (#517, #519) | Mission, CheckIn, Event, Clock | wired; opening on a given day, for a tapped notification, done (#612, PR #774) |
+| Map | `MapScreen` | `MapViewModel`, with a `MapAudience` saying whose positions it shows (#873, PR #905) | Event, Mission, LiveLocation, User, LocationProvider; Clock (each mission's phase, #873, PR #900); Team (a manager follows the volunteers of the teams they manage, `MapAudiences.manager`) | wired; the managers' positions shared and a volunteer reading their team's (#873, PRs #898 and #899), aerial photos (#873, PR #897), a light map in the light theme (#846, PR #911); one button centers on the user when their position is known, another on the venue (#521); the organizer's map is located too, given the `LocationProvider` like the volunteer's (#655, PR #658), and reads it only, sharing nothing; asking for the location on the Map tab done (#653, PR #659) |
 | Location sharing indicator | `LocationSharingUi`, shown on every screen (#405) | `LocationSharingViewModel` | Event, Team, User | wired |
 
 ### Communication
@@ -321,7 +321,7 @@ flowchart TB
   channels["Chat: channels"]:::fW
   messages["Chat: messages"]:::fW
   reports["People:<br>reports"]:::fP
-  blocked["Blocked<br>people"]:::fP
+  blocked["Blocked<br>people"]:::fW
   notifications["Notifications<br>(Android)"]:::fW
   team["Team"]:::team
   chat["Chat"]:::chat
@@ -344,21 +344,21 @@ flowchart TB
   messages --> team
   messages -.-> readmarker
   messages -.-> report
-  messages -.-> block
+  messages --> block
   reports -.-> report
   reports -.-> chat
   reports -.-> membership
   reports -.-> user
-  blocked -.-> block
-  blocked -.-> user
+  blocked --> block
+  blocked --> user
   notifications --> inbox
   notifications --> user
   notifications --> event
   notifications --> mission
-  notifications -.-> membership
-  notifications -.-> team
-  notifications -.-> checkin
-  notifications -.-> clock
+  notifications --> membership
+  notifications --> team
+  notifications --> checkin
+  notifications --> clock
   linkStyle 0 stroke:#2f9e47,stroke-width:1.6px
   linkStyle 1 stroke:#9aa0a6,stroke-width:1.3px,stroke-dasharray:2 4
   linkStyle 2 stroke:#9aa0a6,stroke-width:1.3px,stroke-dasharray:2 4
@@ -368,28 +368,28 @@ flowchart TB
   linkStyle 6 stroke:#2f9e47,stroke-width:1.6px
   linkStyle 7 stroke:#9aa0a6,stroke-width:1.3px,stroke-dasharray:2 4
   linkStyle 8 stroke:#9aa0a6,stroke-width:1.3px,stroke-dasharray:2 4
-  linkStyle 9 stroke:#9aa0a6,stroke-width:1.3px,stroke-dasharray:2 4
+  linkStyle 9 stroke:#4aa8b8,stroke-width:1.6px
   linkStyle 10 stroke:#9aa0a6,stroke-width:1.3px,stroke-dasharray:2 4
   linkStyle 11 stroke:#9aa0a6,stroke-width:1.3px,stroke-dasharray:2 4
   linkStyle 12 stroke:#9aa0a6,stroke-width:1.3px,stroke-dasharray:2 4
   linkStyle 13 stroke:#9aa0a6,stroke-width:1.3px,stroke-dasharray:2 4
-  linkStyle 14 stroke:#9aa0a6,stroke-width:1.3px,stroke-dasharray:2 4
-  linkStyle 15 stroke:#9aa0a6,stroke-width:1.3px,stroke-dasharray:2 4
+  linkStyle 14 stroke:#4aa8b8,stroke-width:1.6px
+  linkStyle 15 stroke:#1f9e8f,stroke-width:1.6px
   linkStyle 16 stroke:#4060c8,stroke-width:1.6px
   linkStyle 17 stroke:#1f9e8f,stroke-width:1.6px
   linkStyle 18 stroke:#d98a1c,stroke-width:1.6px
   linkStyle 19 stroke:#7b5cd6,stroke-width:1.6px
-  linkStyle 20 stroke:#9aa0a6,stroke-width:1.3px,stroke-dasharray:2 4
-  linkStyle 21 stroke:#9aa0a6,stroke-width:1.3px,stroke-dasharray:2 4
-  linkStyle 22 stroke:#9aa0a6,stroke-width:1.3px,stroke-dasharray:2 4
-  linkStyle 23 stroke:#9aa0a6,stroke-width:1.3px,stroke-dasharray:2 4
+  linkStyle 20 stroke:#d0473f,stroke-width:1.6px
+  linkStyle 21 stroke:#2f9e47,stroke-width:1.6px
+  linkStyle 22 stroke:#d6457a,stroke-width:1.6px
+  linkStyle 23 stroke:#6b7280,stroke-width:1.6px
   classDef fW fill:#ffffff,stroke:#1f2328,stroke-width:1.5px,color:#1f2328
   classDef fM fill:#ffffff,stroke:#1f2328,stroke-width:1.5px,stroke-dasharray:6 4,color:#1f2328
   classDef fP fill:#ffffff,stroke:#9aa0a6,stroke-width:1.3px,stroke-dasharray:3 3,color:#5f6368
   classDef team fill:#c8f0cf,stroke:#2f9e47,stroke-width:1.5px,color:#1f2328
   classDef chat fill:#eedfd2,stroke:#8a5a3c,stroke-width:1.5px,color:#1f2328
   classDef user fill:#c9f0ea,stroke:#1f9e8f,stroke-width:1.5px,color:#1f2328
-  classDef readmarker fill:#efdcf7,stroke:#a35cc4,stroke-width:1.5px,color:#1f2328,stroke-dasharray:3 3
+  classDef readmarker fill:#efdcf7,stroke:#a35cc4,stroke-width:1.5px,color:#1f2328
   classDef report fill:#fde3e3,stroke:#c97a7a,stroke-width:1.5px,color:#1f2328
   classDef block fill:#dcf5f8,stroke:#4aa8b8,stroke-width:1.5px,color:#1f2328
   classDef membership fill:#f9d2d2,stroke:#d0473f,stroke-width:1.5px,color:#1f2328
@@ -402,11 +402,11 @@ flowchart TB
 
 | Feature | Screens | ViewModel | Repositories used | State |
 |---|---|---|---|---|
-| Blocked people | `BlockedPeopleScreen`, opened from Settings: the people the user blocked, each with "Unblock" (#693) | `BlockedPeopleViewModel` (#693) | Block, User | planned (#692, #693) |
+| Blocked people | `BlockedPeopleScreen`, opened from Settings: the people the user blocked, each with "Unblock" (#693) | `BlockedPeopleViewModel` | Block, User | wired (#686, PR #870), on `BlockRepository` (#692, PR #803) |
 | People: reports | `PeopleScreen` → a Reports tab (#694): each open report with its message, its reason and who sent it, and Dismiss, Delete message or Remove from the event | `ReportsViewModel` (#694) | Report, Chat (deleting a message), MembershipRequest (removing someone from the event), User | planned (#692, #694) |
-| Chat: channels | `ChatChannelsScreen`, with the general and admin channels (#427), restyled (#577, #697), each row with its last message and unread count (#706) | `ChatChannelsViewModel` | Team; Chat, User and ReadMarker for the last message and the unread count (#703, #704, #707) | wired; restyled list done (#697, PR #710); unread counts planned (#577, #703 to #707) |
-| Chat: messages | `TeamChatScreen`, with announcements (#429); restyled (#698 to #702), with the unread divider and the "↓" button (#715, #716); a long press on a message reports it or blocks its author, whose messages are then hidden (#693) | `TeamChatViewModel`, which marks the channel read once it is seen (#705) | Chat, User, Team; ReadMarker (#705); Report and Block (#693) | wired; grouping by sender done (#698, PR #709); the rest of the restyle and unread messages planned (#699 to #702, #705, #715, #716); report and block planned (#693); announcement filter in the Product Backlog (#430) |
-| Notifications | no screen: Android notifications, one channel per kind (#614); a tap opens its screen through `MainActivity` and `ShifterNavHost` (#612) | no ViewModel: `NotificationEngine` (#614) formats the inbox (one `NotificationFormat` per kind) and runs the `TimedCheck`s (`OpenSpots` #608, `MissedCheckIn` #611), skipping the kinds turned off in Settings | NotificationInbox, User (the choices, #619), Event and Mission (`OpenSpots`), MembershipRequest, Event, Team, Mission, CheckIn and User (`MissedCheckIn`: the events the manager was accepted to, their teams' missions, the check-ins, the volunteers' names), Clock | running from `MainActivity` (#614); the contract (#613, PR #634), the inbox read from Firestore (#616, PR #723), `OpenSpots` (#608, PR #660), the tap that opens its screen (#612, PRs #724 and #732), the permission (#614, PR #763), the engine (#614, PR #760), opening a day and a team (#612, PR #774) and `TeamChangedFormat`, registered in the engine (#599, PR #757), and the writers that fill a manager's inbox on a team change (#599, PR #832), done; `MissedCheckIn` (#611, PR #754) in review |
+| Chat: channels | `ChatChannelsScreen`, with the general and admin channels (#427), restyled (#577, #697), each row with its last message and unread count (#706) | `ChatChannelsViewModel` | Team; Chat, User and ReadMarker for the last message and the unread count (#703, #704, #707) | wired; restyled list done (#697, PR #710); `ReadMarkerRepository` done (#704, PR #826); #703 closed without a PR: the last message and the unread count will be computed from `ChatRepository.messages` (#707); unread counts on the screen planned (#577, #705 to #707) |
+| Chat: messages | `TeamChatScreen`, with announcements (#429); restyled (#698 to #702), with the unread divider and the "↓" button (#715, #716); a long press on a message reports it or blocks its author, whose messages are then hidden (#693) | `TeamChatViewModel`, which hides the messages of the people blocked (#686) and will mark the channel read once it is seen (#705) | Chat, User, Team, Block; ReadMarker (#705) and Report (#693) planned | wired; grouping by sender (#698, PR #709), the day chips (#699, PR #775), the announcement card (#700, PR #717) and the composer (#701, PR #713) done; a queued message shown as sent once delivered (#736, PR #808); blocking a sender from the chat done (#686, PR #869); the pinned announcement and unread messages planned (#702, #705, #715, #716); reporting planned (#693); announcement filter in the Product Backlog (#430) |
+| Notifications | no screen: Android notifications, one channel per kind (#614); a tap opens its screen through `MainActivity` and `ShifterNavHost` (#612) | no ViewModel: `NotificationEngine` (#614) formats the inbox (one `NotificationFormat` per kind) and runs the `TimedCheck`s (`OpenSpots` #608, `MissedCheckIn` #611), skipping the kinds turned off in Settings | NotificationInbox, User (the choices, #619), Event and Mission (`OpenSpots`), MembershipRequest, Event, Team, Mission, CheckIn and User (`MissedCheckIn`: the events the manager was accepted to, their teams' missions, the check-ins, the volunteers' names), Clock | running from `MainActivity` (#614); the contract (#613, PR #634), the inbox read from Firestore (#616, PR #723), `OpenSpots` (#608, PR #660), the tap that opens its screen (#612, PRs #724 and #732), the permission (#614, PR #763), the engine (#614, PR #760), opening a day and a team (#612, PR #774) and `TeamChangedFormat`, registered in the engine (#599, PR #757), the writers that fill a manager's inbox on a team change (#599, PR #832), `MissedCheckIn` (#611, PR #754), the mission notifications (#586, PRs #768 and #769), the announcements (#33, PR #778) and the decided applications (#603, PR #815), done |
 
 `User` stands for public profiles: other users' names are read from `publicProfiles/{uid}`, never
 from `users/{uid}`, which only its owner reads. The user's own profile also holds their mode and
@@ -465,15 +465,14 @@ flowchart TB
   qrcode["QrCodeGenerator<br>(QR drawing, UI only)"]:::clock
   fbauth["Firebase Auth"]:::backend
   firestore["Cloud Firestore<br>(rules in firestore.rules)"]:::backend
-  datastore["DataStore<br>(on the phone)"]:::backendP
+  datastore["DataStore<br>(on the phone)"]:::backend
   gps["FusedLocationProvider<br>(GPS)"]:::device
   camera["CameraX + ML Kit<br>(camera)"]:::device
   zxing["ZXing core<br>(on the device)"]:::device
   auth --> fbauth
   event -- "deletes its teams through" --> team
-  event & team & mission & checkin & membership & user & chat & livelocation & shift & inbox & block --> firestore
-  report -.-> firestore
-  readmarker -.-> datastore
+  event & team & mission & checkin & membership & user & chat & livelocation & shift & inbox & block & report --> firestore
+  readmarker --> datastore
   location --> gps
   qrscanner --> camera
   qrcode --> zxing
@@ -493,7 +492,7 @@ flowchart TB
   classDef inbox fill:#d9e2fc,stroke:#4060c8,stroke-width:1.5px,color:#1f2328
   classDef report fill:#fde3e3,stroke:#c97a7a,stroke-width:1.5px,color:#1f2328
   classDef block fill:#dcf5f8,stroke:#4aa8b8,stroke-width:1.5px,color:#1f2328
-  classDef readmarker fill:#efdcf7,stroke:#a35cc4,stroke-width:1.5px,color:#1f2328,stroke-dasharray:3 3
+  classDef readmarker fill:#efdcf7,stroke:#a35cc4,stroke-width:1.5px,color:#1f2328
   classDef location fill:#e8eaed,stroke:#6b7280,stroke-width:1.5px,color:#1f2328
   classDef qrscanner fill:#e8eaed,stroke:#6b7280,stroke-width:1.5px,color:#1f2328
   classDef clock fill:#e8eaed,stroke:#6b7280,stroke-width:1.5px,color:#1f2328
@@ -512,9 +511,9 @@ flowchart TB
 | `LiveLocationRepository` | `FirestoreLiveLocationRepository` | Firestore, under each team of the event |
 | `ShiftRepository` (#592, PR #711) | `FirestoreShiftRepository` (#593, PRs #725 and #762) | Firestore `events/{id}/shifts`: the 2 h slots an organizer opens, read once (`getShifts`) or followed (`observeShifts`); applying adds the volunteer to the slots they chose (#594) |
 | `NotificationInbox` (#613, PR #634) | `FirestoreNotificationInbox` (#616, PR #723) | Firestore `users/{uid}/notifications`: the notifications waiting for their recipient's phone; `deleteAll` empties it for an account deletion, server-confirmed (#689, PR #852) |
-| `ReportRepository` (#692, PR #810) | `FirestoreReportRepository`, planned (#692, PR #857) | Firestore `events/{id}/reports`: a chat message reported, copied as it was sent, with its reason; only the event's organizer reads them, and handling a report deletes it |
+| `ReportRepository` (#692, PR #810) | `FirestoreReportRepository` (#692, PR #857) | Firestore `events/{id}/reports`: a chat message reported, copied as it was sent, with its reason; only the event's organizer reads them, and handling a report deletes it |
 | `BlockRepository` (#692, PR #803) | `FirestoreBlockRepository` (#692, PR #803) | Firestore `users/{uid}/blockedUsers`: the people a user blocked, read by that user only; `deleteAll` empties it for an account deletion, server-confirmed (#689, PR #852) |
-| `ReadMarkerRepository`, planned (#704) | DataStore, planned (#704) | On the phone, not Firebase: how far the user read each channel |
+| `ReadMarkerRepository` (#704, PR #826) | `DataStoreReadMarkerRepository` (#704, PR #826) | On the phone, not Firebase: how far the user read each channel |
 | `LocationProvider` | `FusedLocationProvider` | Device GPS (Fused Location), not Firebase |
 | `QrScanner` (#508) | `CameraQrScanner`: CameraX, with ML Kit barcode scanning (model bundled) | Device camera, not Firebase |
 | `MinuteClock` (#518), drawn as Clock | `DeviceMinuteClock`, ticks every minute | Device time, not Firebase |
@@ -581,7 +580,9 @@ Reports and blocks (#692) answer Google Play's rules for apps where users talk t
 report goes to the organizer of its event, who handles it from People (#694); a block hides the
 author's messages in every channel of the person who blocked them, who alone can read whom they
 blocked. `BlockRepository` is delivered by #803; `ReportRepository` and its rules by #810, and its
-implementation `FirestoreReportRepository` comes with #857. A handled report is deleted, as the
+implementation `FirestoreReportRepository` by #857. Blocking from the chat (#869) and the list of
+the people blocked in Settings (#870) are wired; reporting from the chat (#693) and the organizer's
+Reports tab (#694) are still to come. A handled report is deleted, as the
 privacy policy keeps a report about someone only until it is handled. Only a message can be
 reported for now.
 
@@ -696,9 +697,10 @@ marked `deleting`, except those of the deletion itself, and let the event go onl
 deleted-event notice in their own space, `users/{uid}/deletedEvents`, which My events shows until
 the event's end (#802); deleting an account removes these notices with the user's other data (#689).
 
-`ReadMarkerRepository` (#704) is the app's first local store: how far the user read each channel,
-in DataStore on the phone, since nobody else needs it. The channel list counts the unread messages
-from it (#707), and the chat marks a channel read once it is seen (#705).
+`ReadMarkerRepository` (#704, PR #826) is the app's first local store: how far the user read each
+channel, in DataStore on the phone, since nobody else needs it. `RepositoryProviderFactory` builds
+it with `DataStoreReadMarkerRepository.of(context)`, but no ViewModel reads it yet: the channel list will count
+the unread messages from it (#707), and the chat will mark a channel read once it is seen (#705).
 
 Encrypting the messages (#407) will add a component next to `ChatRepository`; it is drawn once
 the issue has decided who holds the keys.
