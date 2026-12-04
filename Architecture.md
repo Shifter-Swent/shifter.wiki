@@ -439,8 +439,9 @@ through its interface. No use case is planned for it.
 
 ## Data layer
 
-Where each repository keeps its data. `Clock` has no backend: it is the device's time, behind an
-interface the tests replace.
+Where each repository keeps its data. An arrow between two repositories means the first one uses
+the second. `Clock` has no backend: it is the device's time, behind an interface the tests
+replace.
 
 ```mermaid
 %%{init: {"flowchart": {"nodeSpacing": 22, "rankSpacing": 80}}}%%
@@ -469,6 +470,7 @@ flowchart TB
   camera["CameraX + ML Kit<br>(camera)"]:::device
   zxing["ZXing core<br>(on the device)"]:::device
   auth --> fbauth
+  event -- "deletes its teams through" --> team
   event & team & mission & checkin & membership & user & chat & livelocation & shift & inbox & block --> firestore
   report -.-> firestore
   readmarker -.-> datastore
