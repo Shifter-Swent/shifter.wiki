@@ -322,7 +322,7 @@ flowchart TB
 flowchart TB
   channels["Chat: channels"]:::fW
   messages["Chat: messages"]:::fW
-  reports["People:<br>reports"]:::fP
+  reports["People:<br>reports"]:::fW
   blocked["Blocked<br>people"]:::fW
   notifications["Notifications<br>(Android)"]:::fW
   team["Team"]:::team
@@ -345,12 +345,12 @@ flowchart TB
   messages --> user
   messages --> team
   messages -.-> readmarker
-  messages -.-> report
+  messages --> report
   messages --> block
-  reports -.-> report
+  reports --> report
   reports -.-> chat
   reports -.-> membership
-  reports -.-> user
+  reports --> user
   blocked --> block
   blocked --> user
   notifications --> inbox
@@ -361,6 +361,7 @@ flowchart TB
   notifications --> team
   notifications --> checkin
   notifications --> clock
+  reports --> team
   linkStyle 0 stroke:#2f9e47,stroke-width:1.6px
   linkStyle 1 stroke:#9aa0a6,stroke-width:1.3px,stroke-dasharray:2 4
   linkStyle 2 stroke:#9aa0a6,stroke-width:1.3px,stroke-dasharray:2 4
@@ -369,12 +370,12 @@ flowchart TB
   linkStyle 5 stroke:#1f9e8f,stroke-width:1.6px
   linkStyle 6 stroke:#2f9e47,stroke-width:1.6px
   linkStyle 7 stroke:#9aa0a6,stroke-width:1.3px,stroke-dasharray:2 4
-  linkStyle 8 stroke:#9aa0a6,stroke-width:1.3px,stroke-dasharray:2 4
+  linkStyle 8 stroke:#c97a7a,stroke-width:1.6px
   linkStyle 9 stroke:#4aa8b8,stroke-width:1.6px
-  linkStyle 10 stroke:#9aa0a6,stroke-width:1.3px,stroke-dasharray:2 4
+  linkStyle 10 stroke:#c97a7a,stroke-width:1.6px
   linkStyle 11 stroke:#9aa0a6,stroke-width:1.3px,stroke-dasharray:2 4
   linkStyle 12 stroke:#9aa0a6,stroke-width:1.3px,stroke-dasharray:2 4
-  linkStyle 13 stroke:#9aa0a6,stroke-width:1.3px,stroke-dasharray:2 4
+  linkStyle 13 stroke:#1f9e8f,stroke-width:1.6px
   linkStyle 14 stroke:#4aa8b8,stroke-width:1.6px
   linkStyle 15 stroke:#1f9e8f,stroke-width:1.6px
   linkStyle 16 stroke:#4060c8,stroke-width:1.6px
@@ -385,6 +386,7 @@ flowchart TB
   linkStyle 21 stroke:#2f9e47,stroke-width:1.6px
   linkStyle 22 stroke:#d6457a,stroke-width:1.6px
   linkStyle 23 stroke:#6b7280,stroke-width:1.6px
+  linkStyle 24 stroke:#2f9e47,stroke-width:1.6px
   classDef fW fill:#ffffff,stroke:#1f2328,stroke-width:1.5px,color:#1f2328
   classDef fM fill:#ffffff,stroke:#1f2328,stroke-width:1.5px,stroke-dasharray:6 4,color:#1f2328
   classDef fP fill:#ffffff,stroke:#9aa0a6,stroke-width:1.3px,stroke-dasharray:3 3,color:#5f6368
@@ -405,9 +407,9 @@ flowchart TB
 | Feature | Screens | ViewModel | Repositories used | State |
 |---|---|---|---|---|
 | Blocked people | `BlockedPeopleScreen`, opened from Settings: the people the user blocked, each with "Unblock" (#693) | `BlockedPeopleViewModel` | Block, User | wired (#686, PR #870), on `BlockRepository` (#692, PR #803) |
-| People: reports | `PeopleScreen` → a Reports tab (#694): each open report with its message, its reason and who sent it, and Dismiss, Delete message or Remove from the event | `ReportsViewModel` (#694) | Report, Chat (deleting a message), MembershipRequest (removing someone from the event), User | planned (#692, #694) |
+| People: reports | `PeopleScreen` → a Reports tab (#694): each open report with its message, its reason and who sent it, and Dismiss, Delete message or Remove from the event | `ReportsViewModel` (#694), which groups the open reports by message and names their channels | Report, User, Team (the name of a team's channel, a dependency the plan did not show); Chat (deleting a message) and MembershipRequest (removing someone from the event) planned | wired; the list and Dismiss done (#694, PRs #971 and #982); Delete message and Remove from the event planned (#694), the organizer removing a message in the chat in review (#694, PR #955) |
 | Chat: channels | `ChatChannelsScreen`, with the general and admin channels (#427), restyled (#577, #697), each row with its last message and unread count (#706) | `ChatChannelsViewModel` | Team; Chat, User and ReadMarker for the last message and the unread count (#703, #704, #707) | wired; restyled list done (#697, PR #710); `ReadMarkerRepository` done (#704, PR #826); #703 closed without a PR: the last message and the unread count will be computed from `ChatRepository.messages` (#707); unread counts on the screen planned (#577, #705 to #707) |
-| Chat: messages | `TeamChatScreen`, with announcements (#429); restyled (#698 to #702), with the unread divider and the "↓" button (#715, #716); a long press on a message reports it or blocks its author, whose messages are then hidden (#693) | `TeamChatViewModel`, which hides the messages of the people blocked (#686) and will mark the channel read once it is seen (#705) | Chat, User, Team, Block; ReadMarker (#705) and Report (#693) planned | wired; grouping by sender (#698, PR #709), the day chips (#699, PR #775), the announcement card (#700, PR #717) and the composer (#701, PR #713) done; a queued message shown as sent once delivered (#736, PR #808); blocking a sender from the chat done (#686, PR #869); the pinned announcement and unread messages planned (#702, #705, #715, #716); reporting planned (#693); announcement filter in the Product Backlog (#430) |
+| Chat: messages | `TeamChatScreen`, with announcements (#429); restyled (#698 to #702), with the unread divider and the "↓" button (#715, #716); a long press on a message reports it or blocks its author, whose messages are then hidden (#693) | `TeamChatViewModel`, which hides the messages of the people blocked (#686) and will mark the channel read once it is seen (#705) | Chat, User, Team, Block, Report (#693); ReadMarker (#705) planned | wired; grouping by sender (#698, PR #709), the day chips (#699, PR #775), the announcement card (#700, PR #717) and the composer (#701, PR #713) done; a queued message shown as sent once delivered (#736, PR #808); blocking a sender from the chat done (#686, PR #869); the pinned announcement and unread messages planned (#702, #705, #715, #716); reporting a message done (#693, PR #942); announcement filter in the Product Backlog (#430) |
 | Notifications | no screen: Android notifications, one channel per kind (#614); a tap opens its screen through `MainActivity` and `ShifterNavHost` (#612) | no ViewModel: `NotificationEngine` (#614) formats the inbox (one `NotificationFormat` per kind) and runs the `TimedCheck`s (`OpenSpots` #608, `MissedCheckIn` #611), skipping the kinds turned off in Settings | NotificationInbox, User (the choices, #619), Event and Mission (`OpenSpots`), MembershipRequest, Event, Team, Mission, CheckIn and User (`MissedCheckIn`: the events the manager was accepted to, their teams' missions, the check-ins, the volunteers' names), Clock | running from `MainActivity` (#614); the contract (#613, PR #634), the inbox read from Firestore (#616, PR #723), `OpenSpots` (#608, PR #660), the tap that opens its screen (#612, PRs #724 and #732), the permission (#614, PR #763), the engine (#614, PR #760), opening a day and a team (#612, PR #774) and `TeamChangedFormat`, registered in the engine (#599, PR #757), the writers that fill a manager's inbox on a team change (#599, PR #832), `MissedCheckIn` (#611, PR #754), the mission notifications (#586, PRs #768 and #769), the announcements (#33, PR #778) and the decided applications (#603, PR #815), done |
 
 `User` stands for public profiles: other users' names are read from `publicProfiles/{uid}`, never
@@ -583,8 +585,9 @@ report goes to the organizer of its event, who handles it from People (#694); a 
 author's messages in every channel of the person who blocked them, who alone can read whom they
 blocked. `BlockRepository` is delivered by #803; `ReportRepository` and its rules by #810, and its
 implementation `FirestoreReportRepository` by #857. Blocking from the chat (#869) and the list of
-the people blocked in Settings (#870) are wired; reporting from the chat (#693) and the organizer's
-Reports tab (#694) are still to come. A handled report is deleted, as the
+the people blocked in Settings (#870) are wired, as are reporting from the chat (#693, PR #942) and
+the organizer's Reports tab with Dismiss (#694, PRs #971 and #982); deleting the message and
+removing its author from the event, from that tab, are still to come (#694). A handled report is deleted, as the
 privacy policy keeps a report about someone only until it is handled. Only a message can be
 reported for now.
 
