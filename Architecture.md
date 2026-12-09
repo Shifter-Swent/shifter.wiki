@@ -36,6 +36,7 @@ flowchart TB
   signin["Sign in / Start"]:::fW
   terms["Terms<br>(accept)"]:::fW
   settings["Settings"]:::fW
+  finish["Finish<br>deletion"]:::fW
   auth["Auth"]:::auth
   user["User +<br>publicProfiles"]:::user
   membership["Membership<br>Request"]:::membership
@@ -56,6 +57,8 @@ flowchart TB
   settings -.-> livelocation
   settings -.-> inbox
   terms --> user
+  finish --> auth
+  finish --> user
   linkStyle 0 stroke:#3b7dd8,stroke-width:1.6px
   linkStyle 1 stroke:#1f9e8f,stroke-width:1.6px
   linkStyle 2 stroke:#3b7dd8,stroke-width:1.6px
@@ -68,6 +71,8 @@ flowchart TB
   linkStyle 9 stroke:#9aa0a6,stroke-width:1.3px,stroke-dasharray:2 4
   linkStyle 10 stroke:#9aa0a6,stroke-width:1.3px,stroke-dasharray:2 4
   linkStyle 11 stroke:#1f9e8f,stroke-width:1.6px
+  linkStyle 12 stroke:#3b7dd8,stroke-width:1.6px
+  linkStyle 13 stroke:#1f9e8f,stroke-width:1.6px
   classDef fW fill:#ffffff,stroke:#1f2328,stroke-width:1.5px,color:#1f2328
   classDef fM fill:#ffffff,stroke:#1f2328,stroke-width:1.5px,stroke-dasharray:6 4,color:#1f2328
   classDef fP fill:#ffffff,stroke:#9aa0a6,stroke-width:1.3px,stroke-dasharray:3 3,color:#5f6368
@@ -86,7 +91,8 @@ flowchart TB
 | Sign in | `SignInScreen`, a single sign-in for both modes; `ChooseModeScreen`, which asks a new account "Volunteer or Organizer?" once | `SignInViewModel`, which enters the mode saved on the profile, sends a new account to the terms then the choice, and a profile that accepted an older version of the terms back to them (#684); `ChooseModeViewModel`, which creates the profile with the mode chosen | Auth, User | wired; single sign-in and mode choice in #503 |
 | Start | `StartScreen`, a spinner at launch with a session open | `StartViewModel`, which reads the mode saved on the profile and enters its app, asks for it when there is no profile (#503), and asks for the terms first when the profile accepted an older version (#684) | Auth, User | wired (drawn with Sign in) |
 | Terms | `TermsScreen` (route `AcceptingTerms(mode)`), after the first sign-in, before the choice of a mode, and at sign-in or launch when the profile accepted an older version, then saying "Our terms have changed": the links to the privacy policy and the terms of use, and "I accept" (#684) | `TermsViewModel` (#684), which only lets the user accept or sign out. Without a profile it saves nothing: `ChooseModeViewModel` saves the version accepted (`acceptedTermsVersion`) with the profile it creates. With one, it saves the acceptance with `UserRepository.acceptTerms` without waiting (offline, it leaves at once and Firestore sends the write on reconnection), then enters the mode saved | Auth (signing out instead), User (the version accepted, on an existing profile) | wired (#684, PRs #858 and #913); asking again when a new version is published done (#684, PR #935); the texts are public pages (#682) |
-| Settings | `SettingsScreen`, with a Notifications section: one switch per kind, as a volunteer, a manager and an organizer (#620); "Blocked people" (#693); "About", with the privacy policy and the terms of use (#684); and "Delete my account" (#690) | `SettingsViewModel` | Auth (deleting the Firebase account too, #690), User (the notification choices are saved on the profile, #619), MembershipRequest, Team; Mission, Chat, LiveLocation and NotificationInbox, to delete the user's data (#689), which #690 will delete through `AccountDeletion` rather than repository by repository; `LocalSharingConsent`, shared with the live location publisher (not a repository, see the data layer) | wired; notification choices done (#619, PR #695; #620, PR #734); "About" with the terms and the privacy policy done (#684, PR #862); "Blocked people" done (#686, PR #870); changing the mode applies at once, also offline (#842, PR #843); deleting the account: the policy decided (#688, #795); everything a client may delete is done, through `AccountDeletion`, which calls each repository in the order the rules need, refuses while the user still owns an event and finishes a deletion that was interrupted (#689, PRs #827, #851, #852, #871 and #932); the screen, the re-authentication and the Firebase Auth deletion (#690) and the administrative cleanup (#817) are still planned |
+| Settings | `SettingsScreen`, with a Notifications section: one switch per kind, as a volunteer, a manager and an organizer (#620); "Blocked people" (#693); "About", with the privacy policy and the terms of use (#684); and "Delete my account" (#690) | `SettingsViewModel` | Auth (deleting the Firebase account too, #690), User (the notification choices are saved on the profile, #619), MembershipRequest, Team; Mission, Chat, LiveLocation and NotificationInbox, to delete the user's data (#689), which #690 will delete through `AccountDeletion` rather than repository by repository; `LocalSharingConsent`, shared with the live location publisher (not a repository, see the data layer) | wired; notification choices done (#619, PR #695; #620, PR #734); "About" with the terms and the privacy policy done (#684, PR #862); "Blocked people" done (#686, PR #870); changing the mode applies at once, also offline (#842, PR #843); deleting the account: the policy decided (#688, #795); everything a client may delete is done, through `AccountDeletion`, which calls each repository in the order the rules need, refuses while the user still owns an event and finishes a deletion that was interrupted (#689, PRs #827, #851, #852, #871 and #932); the re-authentication and the deletion of the Firebase account are done (#690, PR #960), and so is the screen that finishes an interrupted one (#690, PR #1007); the row that starts a deletion from here (#690) and the administrative cleanup (#817) are still planned |
+| Finish deletion | `FinishDeletionScreen` (route `FinishingDeletion`), the only screen an account whose deletion started can reach: what is left to do, Resume and Sign out (#690) | `AccountDeletionViewModel`, which resumes the deletion — the data on the server, then the files this phone keeps, then the Firebase account, and the mark last — and says what is left when it cannot finish | Auth (proving the account again, then deleting it), User (the deletion tombstone, read from the cache as well as the server); `AccountDeletion` and `AccountLocalData`, which are not repositories (see the data layer) | wired (#690, PR #1007); `StartViewModel` and `SignInViewModel` read the tombstone before the profile and send a deleting account here, `ChooseModeViewModel` reports the one its profile creation is refused with, and a back stack restored into the app is sent here too |
 
 ### Organization & event setup
 
@@ -505,7 +511,7 @@ flowchart TB
 | Repository | Firebase implementation | Backend |
 |---|---|---|
 | `AuthRepository` | `AuthRepositoryFirebase` | Firebase Auth (Google Sign-In) |
-| `UserRepository` | `UserRepositoryFirestore` | Firestore `users` (private profile, with the notification choices, #619, and the version of the terms accepted, #684), `publicProfiles` (name others see), with the deletion tombstone it carries (#688, #689); `deleteAccountData` writes that tombstone, deletes the private profile and creates the `deletionRequests` queue entry in one batch (#689, PR #852) |
+| `UserRepository` | `UserRepositoryFirestore` | Firestore `users` (private profile, with the notification choices, #619, and the version of the terms accepted, #684), `publicProfiles` (name others see), with the deletion tombstone it carries (#688, #689); `deleteAccountData` writes that tombstone, deletes the private profile and creates the `deletionRequests` queue entry in one batch (#689, PR #852); `hasCachedDeletionTombstone` reads it from the Firestore cache alone, so a deletion this device has seen keeps the account out offline (#690, PR #1007) |
 | `EventRepository` | `FirestoreEventRepository` | Firestore `events`; deleting an event with everything under it (#170): its rules (#799, PR #835) and `deleteEvent` (#800, PR #912) done, each team through `TeamRepository`; the deleted-event notices of its members, `users/{uid}/deletedEvents`, planned (#802) |
 | `TeamRepository` | `FirestoreTeamRepository` | Firestore `events/{id}/teams`; `addMember` and `removeMember` are transactions that also write the manager's notification (#599, PR #832) |
 | `MissionRepository` | `FirestoreMissionRepository` | Firestore `events/{id}/missions`; for an account deletion, `assignedMissionEvents` reads from the server the events a uid is assigned a mission in, and `leaveAssignedMissions` takes them out of each mission that records nothing of them, one transaction per mission (#689, PR #871) |
@@ -597,9 +603,10 @@ delete what the account owns of itself (#689 PR 2) and take it out of its events
 #871): `UserRepository.deleteAccountData` starts the deletion, `NotificationInbox.deleteAll` empties
 the inbox, `BlockRepository.deleteAll` the block list,
 `MembershipRequestRepository.leaveEveryEvent` the events and
-`MissionRepository.leaveAssignedMissions` the missions that record nothing of them. **Nothing
-orchestrates it and no screen offers it**: the order and recovery (#689 PR 5), the Settings flow
-(#690) and the administrative cleanup (#817) are still to come.
+`MissionRepository.leaveAssignedMissions` the missions that record nothing of them.
+`AccountDeletion` runs them in the order the rules need (#689 PR 5, PR #932), and a deletion already
+started is finished from `FinishDeletionScreen` (#690, PR #1007). **No screen starts one yet**: the
+Settings row (#690) and the administrative cleanup (#817) are still to come.
 
 | Data | What deleting the account does |
 |---|---|
@@ -628,6 +635,13 @@ mutually dependent, so none of the three can happen without the other two.
 user may cancel and nothing is deleted; after it, only resume. Offline it does not return, and the
 commit is already in Firestore's persisted queue when the wait starts, so a caller that times out
 must treat the deletion as **possibly committed**, never as not started.
+
+**The phone marks the deletion before anything irreversible** (#690, PR #1007).
+`AccountLocalData` keeps those marks and clears what an account leaves on the device, its
+notifications and its chat read markers, never Firestore's own cache (#999). The mark is dropped
+only once the Firebase account is gone, so a deletion the process died in the middle of is found
+again at the next launch, and the launch, sign-in and mode screens refuse the account until it is
+finished.
 
 **The sweeps confirm with the server.** `NotificationInbox.deleteAll` and
 `BlockRepository.deleteAll` share `model/firestore/deleteAllOnServer`: it settles the writes this
