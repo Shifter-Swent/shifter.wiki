@@ -338,9 +338,9 @@ flowchart TB
   checkin["CheckIn"]:::checkin
   clock["Clock<br>(time interface)"]:::clock
   channels --> team
-  channels -.-> chat
-  channels -.-> user
-  channels -.-> readmarker
+  channels --> chat
+  channels --> user
+  channels --> readmarker
   messages --> chat
   messages --> user
   messages --> team
@@ -363,9 +363,9 @@ flowchart TB
   notifications --> clock
   reports --> team
   linkStyle 0 stroke:#2f9e47,stroke-width:1.6px
-  linkStyle 1 stroke:#9aa0a6,stroke-width:1.3px,stroke-dasharray:2 4
-  linkStyle 2 stroke:#9aa0a6,stroke-width:1.3px,stroke-dasharray:2 4
-  linkStyle 3 stroke:#9aa0a6,stroke-width:1.3px,stroke-dasharray:2 4
+  linkStyle 1 stroke:#8a5a3c,stroke-width:1.6px
+  linkStyle 2 stroke:#1f9e8f,stroke-width:1.6px
+  linkStyle 3 stroke:#a35cc4,stroke-width:1.6px
   linkStyle 4 stroke:#8a5a3c,stroke-width:1.6px
   linkStyle 5 stroke:#1f9e8f,stroke-width:1.6px
   linkStyle 6 stroke:#2f9e47,stroke-width:1.6px
@@ -408,7 +408,7 @@ flowchart TB
 |---|---|---|---|---|
 | Blocked people | `BlockedPeopleScreen`, opened from Settings: the people the user blocked, each with "Unblock" (#693) | `BlockedPeopleViewModel` | Block, User | wired (#686, PR #870), on `BlockRepository` (#692, PR #803) |
 | People: reports | `PeopleScreen` → a Reports tab (#694): each open report with its message, its reason and who sent it, and Dismiss, Delete message or Remove from the event | `ReportsViewModel` (#694), which groups the open reports by message and names their channels | Report, User, Team (the name of a team's channel, a dependency the plan did not show); Chat (deleting a message) and MembershipRequest (removing someone from the event) planned | wired; the list and Dismiss done (#694, PRs #971 and #982); Delete message and Remove from the event planned (#694), the organizer removing a message in the chat in review (#694, PR #955) |
-| Chat: channels | `ChatChannelsScreen`, with the general and admin channels (#427), restyled (#577, #697), each row with its last message and unread count (#706) | `ChatChannelsViewModel` | Team; Chat, User and ReadMarker for the last message and the unread count (#703, #704, #707) | wired; restyled list done (#697, PR #710); `ReadMarkerRepository` done (#704, PR #826); #703 closed without a PR: the last message and the unread count will be computed from `ChatRepository.messages` (#707); unread counts on the screen planned (#577, #705 to #707) |
+| Chat: channels | `ChatChannelsScreen`, with the general and admin channels (#427), restyled (#577, #697), each row with its last message and unread count (#706) | `ChatChannelsViewModel` | Team; Chat, User and ReadMarker for the last message and the unread count (#704, #707) | wired; restyled list done (#697, PR #710); `ReadMarkerRepository` done (#704, PR #826); the last message, its sender and the unread count of each channel are computed from `ChatRepository.messages` (#703 was closed without a PR), the sender's name from the public profiles and the count from the read marker, a failing channel showing no preview (#707, PR #1017); the row shows a removed last message as "Message deleted" |
 | Chat: messages | `TeamChatScreen`, with announcements (#429); restyled (#698 to #702), with the unread divider and the "↓" button (#715, #716); a long press on a message reports it or blocks its author, whose messages are then hidden (#693) | `TeamChatViewModel`, which hides the messages of the people blocked (#686) and will mark the channel read once it is seen (#705) | Chat, User, Team, Block, Report (#693); ReadMarker (#705) planned | wired; grouping by sender (#698, PR #709), the day chips (#699, PR #775), the announcement card (#700, PR #717) and the composer (#701, PR #713) done; a queued message shown as sent once delivered (#736, PR #808); blocking a sender from the chat done (#686, PR #869); the pinned announcement and unread messages planned (#702, #705, #715, #716); reporting a message done (#693, PR #942); announcement filter in the Product Backlog (#430) |
 | Notifications | no screen: Android notifications, one channel per kind (#614); a tap opens its screen through `MainActivity` and `ShifterNavHost` (#612) | no ViewModel: `NotificationEngine` (#614) formats the inbox (one `NotificationFormat` per kind) and runs the `TimedCheck`s (`OpenSpots` #608, `MissedCheckIn` #611), skipping the kinds turned off in Settings | NotificationInbox, User (the choices, #619), Event and Mission (`OpenSpots`), MembershipRequest, Event, Team, Mission, CheckIn and User (`MissedCheckIn`: the events the manager was accepted to, their teams' missions, the check-ins, the volunteers' names), Clock | running from `MainActivity` (#614); the contract (#613, PR #634), the inbox read from Firestore (#616, PR #723), `OpenSpots` (#608, PR #660), the tap that opens its screen (#612, PRs #724 and #732), the permission (#614, PR #763), the engine (#614, PR #760), opening a day and a team (#612, PR #774) and `TeamChangedFormat`, registered in the engine (#599, PR #757), the writers that fill a manager's inbox on a team change (#599, PR #832), `MissedCheckIn` (#611, PR #754), the mission notifications (#586, PRs #768 and #769), the announcements (#33, PR #778) and the decided applications (#603, PR #815), done |
 
@@ -704,8 +704,7 @@ the event's end (#802); deleting an account removes these notices with the user'
 
 `ReadMarkerRepository` (#704, PR #826) is the app's first local store: how far the user read each
 channel, in DataStore on the phone, since nobody else needs it. `RepositoryProviderFactory` builds
-it with `DataStoreReadMarkerRepository.of(context)`, but no ViewModel reads it yet: the channel list will count
-the unread messages from it (#707), and the chat will mark a channel read once it is seen (#705).
+it with `DataStoreReadMarkerRepository.of(context)`, and the channel list counts the unread messages from it (#707, PR #1017); the chat will mark a channel read once it is seen (#705).
 
 Encrypting the messages (#407) will add a component next to `ChatRepository`; it is drawn once
 the issue has decided who holds the keys.
