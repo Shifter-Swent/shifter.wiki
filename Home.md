@@ -116,7 +116,7 @@ Sprint Retrospective.
 | Risk | Likelihood | Impact | Plan |
 |---|---|---|---|
 | **GPS check-in is unreliable**: poor accuracy indoors, permission refused, battery drain | High | High | Location behind an interface, tested with fakes. Generous check-in zones. The manager can always check a volunteer in by hand (#165). Foreground location only (#167) |
-| **Offline check-ins get lost**: a queued write the rules deny is silently rolled back on sync | High | High | Store manager check-ins locally first (Room), then sync with retries. Test every check-in path offline, against the emulator rules |
+| **Offline check-ins get lost**: a queued write the rules deny is silently rolled back on sync | High | High | A check-in is an idempotent document keyed by uid (`checkIns/{uid}`), so a replayed write lands in the same place; Firestore's own persisted queue carries it until it is confirmed, so no store of ours was needed and Room was not adopted. Test every check-in path offline, against the emulator rules |
 | **Firebase free plan**: no Cloud Functions, so no push notifications, cascading deletes or server-side sync | High | Medium | Design without server code: atomic batches checked by the rules, soft delete for events, in-app announcements instead of push. Decide as a team before adopting the Blaze plan |
 | **Manager permissions in the rules**: managers must write their team's missions and check-ins without seeing other teams' data | Medium | High | Extend the rules feature by feature, each with emulator tests for every role (#160, #170) |
 | **Camera and QR scanning** for staff arrival | Medium | Medium | CameraX and ML Kit scanning on device, free. Camera behind an interface so the flow is testable without a camera. Manual check-in as fallback |

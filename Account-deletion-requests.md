@@ -35,4 +35,4 @@ The email thread is the record of the request: keep it until the cleanup is done
 
 ## Until the tools exist
 
-The script of #817 and the deletion of an event (#800, #802) are not done yet, so steps 3, 4 and 6 cannot be carried out as written. Shifter is not on the Play Store yet (#777), so few requests are expected before then. If one comes, answer it and tell the team at once, so it is carried out within the 30 days.
+Deleting an event is done (#800, #801), so step 3 can be carried out in the app, except that its members are not told yet (#802). The script of #817 is not done, so steps 4 and 6 cannot be carried out as written. Shifter is not on the Play Store yet (#777), so few requests are expected before then. If one comes, answer it and tell the team at once, so it is carried out within the 30 days.
