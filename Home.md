@@ -2,7 +2,7 @@
 
 ## Design
 
-- [Figma (M2, kept up to date)](https://www.figma.com/design/mO0rO29TWFRdEhGfm0NPDT/Shifter-Design): the wireframes, mockups and test tags of every screen on `main`. Each PR that changes a screen updates it.
+- [Figma (M3, kept up to date)](https://www.figma.com/design/mO0rO29TWFRdEhGfm0NPDT/Shifter-Design): the wireframes, mockups and test tags of every screen on `main`. Each PR that changes a screen updates it.
 
 ## Association
 
@@ -11,6 +11,16 @@
 ## Users
 
 - [[User tests]]: who tested Shifter, what they found, and the stories and tasks it led to. Each Sprint Retrospective links it.
+
+## M3 deliverables
+
+| Deliverable | Where |
+|---|---|
+| Figma (wireframes, mockups, linked screens) | [Figma, version "M3"](https://www.figma.com/design/mO0rO29TWFRdEhGfm0NPDT/Shifter-Design?version-id=2431491895760326660&node-id=110-2&p=f) |
+| Architecture diagram | [[Architecture]] |
+| Product Backlog and Sprint Backlog (S9) | [Scrum board](https://github.com/orgs/Shifter-Swent/projects/2) |
+| CI, Sonar and tests | [GitHub Actions](https://github.com/Shifter-Swent/shifter/actions) · [SonarCloud](https://sonarcloud.io/project/overview?id=Shifter-Swent_shifter) |
+| M3 APK | [Releases](https://github.com/Shifter-Swent/shifter/releases), or the [Build APK](https://github.com/Shifter-Swent/shifter/actions/workflows/apk.yml) run of the commit it is built from |
 
 ## M2 deliverables
 
@@ -59,6 +69,8 @@
 - [The board](#the-board): how the closed issues move on the Scrum board.
 - [[Play Console]]: how to build a signed release bundle, the secrets and who holds the upload key (#687).
 - [[Naming conventions]]: how we name branches, commits, classes, functions, tests and test tags.
+- [[Sprint Dependencies]]: who waits for whom in each sprint, with its goal, the lanes and the hours.
+- [[AI-assisted development]]: how we work with AI agents, from reading the issue to the merge, and who owns the result.
 - [`AGENTS.md`](https://github.com/Shifter-Swent/shifter/blob/main/AGENTS.md): rules for every contributor, human or AI (MVVM, definition of done, PRs).
 
 ## The board
