@@ -41,10 +41,6 @@ flowchart TB
   user["User +<br>publicProfiles"]:::user
   membership["Membership<br>Request"]:::membership
   team["Team"]:::team
-  mission["Mission"]:::mission
-  chat["Chat"]:::chat
-  livelocation["LiveLocation"]:::livelocation
-  inbox["Notification<br>Inbox"]:::inbox
   signin --> auth
   signin --> user
   terms --> auth
@@ -52,10 +48,6 @@ flowchart TB
   settings --> user
   settings --> membership
   settings --> team
-  settings -.-> mission
-  settings -.-> chat
-  settings -.-> livelocation
-  settings -.-> inbox
   terms --> user
   finish --> auth
   finish --> user
@@ -66,13 +58,9 @@ flowchart TB
   linkStyle 4 stroke:#1f9e8f,stroke-width:1.6px
   linkStyle 5 stroke:#d0473f,stroke-width:1.6px
   linkStyle 6 stroke:#2f9e47,stroke-width:1.6px
-  linkStyle 7 stroke:#9aa0a6,stroke-width:1.3px,stroke-dasharray:2 4
-  linkStyle 8 stroke:#9aa0a6,stroke-width:1.3px,stroke-dasharray:2 4
-  linkStyle 9 stroke:#9aa0a6,stroke-width:1.3px,stroke-dasharray:2 4
-  linkStyle 10 stroke:#9aa0a6,stroke-width:1.3px,stroke-dasharray:2 4
-  linkStyle 11 stroke:#1f9e8f,stroke-width:1.6px
-  linkStyle 12 stroke:#3b7dd8,stroke-width:1.6px
-  linkStyle 13 stroke:#1f9e8f,stroke-width:1.6px
+  linkStyle 7 stroke:#1f9e8f,stroke-width:1.6px
+  linkStyle 8 stroke:#3b7dd8,stroke-width:1.6px
+  linkStyle 9 stroke:#1f9e8f,stroke-width:1.6px
   classDef fW fill:#ffffff,stroke:#1f2328,stroke-width:1.5px,color:#1f2328
   classDef fM fill:#ffffff,stroke:#1f2328,stroke-width:1.5px,stroke-dasharray:6 4,color:#1f2328
   classDef fP fill:#ffffff,stroke:#9aa0a6,stroke-width:1.3px,stroke-dasharray:3 3,color:#5f6368
@@ -80,10 +68,6 @@ flowchart TB
   classDef user fill:#c9f0ea,stroke:#1f9e8f,stroke-width:1.5px,color:#1f2328
   classDef membership fill:#f9d2d2,stroke:#d0473f,stroke-width:1.5px,color:#1f2328
   classDef team fill:#c8f0cf,stroke:#2f9e47,stroke-width:1.5px,color:#1f2328
-  classDef mission fill:#ddd5fb,stroke:#7b5cd6,stroke-width:1.5px,color:#1f2328
-  classDef chat fill:#eedfd2,stroke:#8a5a3c,stroke-width:1.5px,color:#1f2328
-  classDef livelocation fill:#eef1c8,stroke:#8a9a1c,stroke-width:1.5px,color:#1f2328
-  classDef inbox fill:#d9e2fc,stroke:#4060c8,stroke-width:1.5px,color:#1f2328
 ```
 
 | Feature | Screens | ViewModel | Repositories used | State |
@@ -91,7 +75,7 @@ flowchart TB
 | Sign in | `SignInScreen`, a single sign-in for both modes; `ChooseModeScreen`, which asks a new account "Volunteer or Organizer?" once | `SignInViewModel`, which enters the mode saved on the profile, sends a new account to the terms then the choice, and a profile that accepted an older version of the terms back to them (#684); `ChooseModeViewModel`, which creates the profile with the mode chosen | Auth, User | wired; single sign-in and mode choice in #503 |
 | Start | `StartScreen`, a spinner at launch with a session open | `StartViewModel`, which reads the mode saved on the profile and enters its app, asks for it when there is no profile (#503), and asks for the terms first when the profile accepted an older version (#684) | Auth, User | wired (drawn with Sign in) |
 | Terms | `TermsScreen` (route `AcceptingTerms(mode)`), after the first sign-in, before the choice of a mode, and at sign-in or launch when the profile accepted an older version, then saying "Our terms have changed": the links to the privacy policy and the terms of use, and "I accept" (#684) | `TermsViewModel` (#684), which only lets the user accept or sign out. Without a profile it saves nothing: `ChooseModeViewModel` saves the version accepted (`acceptedTermsVersion`) with the profile it creates. With one, it saves the acceptance with `UserRepository.acceptTerms` without waiting (offline, it leaves at once and Firestore sends the write on reconnection), then enters the mode saved | Auth (signing out instead), User (the version accepted, on an existing profile) | wired (#684, PRs #858 and #913); asking again when a new version is published done (#684, PR #935); the texts are public pages (#682) |
-| Settings | `SettingsScreen`, with a Notifications section: one switch per kind, as a volunteer, a manager and an organizer (#620); "Blocked people" (#693); "About", with the privacy policy and the terms of use (#684); and "Delete my account" (#690) | `SettingsViewModel` | Auth (deleting the Firebase account too, #690), User (the notification choices are saved on the profile, #619), MembershipRequest, Team; Mission, Chat, LiveLocation and NotificationInbox, to delete the user's data (#689), which #690 will delete through `AccountDeletion` rather than repository by repository; `LocalSharingConsent`, shared with the live location publisher (not a repository, see the data layer) | wired; notification choices done (#619, PR #695; #620, PR #734); "About" with the terms and the privacy policy done (#684, PR #862); "Blocked people" done (#686, PR #870); changing the mode applies at once, also offline (#842, PR #843); deleting the account: the policy decided (#688, #795); everything a client may delete is done, through `AccountDeletion`, which calls each repository in the order the rules need, refuses while the user still owns an event and finishes a deletion that was interrupted (#689, PRs #827, #851, #852, #871 and #932); the re-authentication and the deletion of the Firebase account are done (#690, PR #960), and so is the screen that finishes an interrupted one (#690, PR #1007); the row that starts a deletion from here (#690) and the administrative cleanup (#817) are still planned |
+| Settings | `SettingsScreen`, with a Notifications section: one switch per kind, as a volunteer, a manager and an organizer (#620); "Blocked people" (#693); "About", with the privacy policy and the terms of use (#684); and "Delete my account" (#690) | `SettingsViewModel`, and `AccountDeletionViewModel` for a deletion started here (#690) | Auth (deleting the Firebase account too, #690), User (the notification choices are saved on the profile, #619), MembershipRequest, Team; `AccountDeletion` and `AccountLocalData` for the deletion, which reach the user's data in its stead (#689, #690) and are not repositories either (see the data layer); `LocalSharingConsent`, shared with the live location publisher (not a repository, see the data layer) | wired; notification choices done (#619, PR #695; #620, PR #734); "About" with the terms and the privacy policy done (#684, PR #862); "Blocked people" done (#686, PR #870); changing the mode applies at once, also offline (#842, PR #843); deleting the account: the policy decided (#688, #795); everything a client may delete is done, through `AccountDeletion`, which calls each repository in the order the rules need, refuses while the user still owns an event and finishes a deletion that was interrupted (#689, PRs #827, #851, #852, #871 and #932); the re-authentication and the deletion of the Firebase account are done (#690, PR #960), and so are the screen that finishes an interrupted one (#690, PR #1007) and the row that starts one, with its confirmation and the events an organizer has to delete first (#690, PR #1021); clearing Firestore's own cache (#999) and the administrative cleanup (#817) are still planned |
 | Finish deletion | `FinishDeletionScreen` (route `FinishingDeletion`), the only screen an account whose deletion started can reach: what is left to do, Resume and Sign out (#690) | `AccountDeletionViewModel`, which resumes the deletion — the data on the server, then the files this phone keeps, then the Firebase account, and the mark last — and says what is left when it cannot finish | Auth (proving the account again, then deleting it), User (the deletion tombstone, read from the cache as well as the server); `AccountDeletion` and `AccountLocalData`, which are not repositories (see the data layer) | wired (#690, PR #1007); `StartViewModel` and `SignInViewModel` read the tombstone before the profile and send a deleting account here, `ChooseModeViewModel` reports the one its profile creation is refused with, and a back stack restored into the app is sent here too |
 
 ### Organization & event setup
@@ -607,8 +591,9 @@ the inbox, `BlockRepository.deleteAll` the block list,
 `MembershipRequestRepository.leaveEveryEvent` the events and
 `MissionRepository.leaveAssignedMissions` the missions that record nothing of them.
 `AccountDeletion` runs them in the order the rules need (#689 PR 5, PR #932), and a deletion already
-started is finished from `FinishDeletionScreen` (#690, PR #1007). **No screen starts one yet**: the
-Settings row (#690) and the administrative cleanup (#817) are still to come.
+started is finished from `FinishDeletionScreen` (#690, PR #1007). **The Settings row starts one**
+(#690, PR #1021), behind a confirmation that says what goes and what stays, and only once the
+user has deleted the events they organize. The administrative cleanup (#817) is still to come.
 
 | Data | What deleting the account does |
 |---|---|
