@@ -52,7 +52,3 @@ Who tested Shifter, what they found, and what we changed or plan to change becau
 | Missions are not really needed for small events, and they cost flexibility (Overview, Planning). | Planned in #933 |
 | A simpler version of the app, with no missions, would reach small events too. The tester saw this as the most important point. | Planned in #933 |
 | The committee (managers and organizer) should be able to add notes to the planning, such as reminders. | Planned in #934 |
-
-## Sessions still to add
-
-- Liam's sessions.
