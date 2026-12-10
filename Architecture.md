@@ -92,6 +92,7 @@ flowchart TB
   team["Team"]:::team
   shift["Shift"]:::shift
   qrscanner["QrScanner<br>(camera interface)"]:::qrscanner
+  eventcover["EventCover"]:::eventcover
   createevent --> event
   myevents --> event
   myevents --> membership
@@ -99,6 +100,8 @@ flowchart TB
   myevents --> shift
   scan --> qrscanner
   sharing --> event
+  myevents --> eventcover
+  createevent --> eventcover
   linkStyle 0 stroke:#d98a1c,stroke-width:1.6px
   linkStyle 1 stroke:#d98a1c,stroke-width:1.6px
   linkStyle 2 stroke:#d0473f,stroke-width:1.6px
@@ -106,6 +109,8 @@ flowchart TB
   linkStyle 4 stroke:#e0781f,stroke-width:1.6px
   linkStyle 5 stroke:#6b7280,stroke-width:1.6px
   linkStyle 6 stroke:#d98a1c,stroke-width:1.6px
+  linkStyle 7 stroke:#b03a8c,stroke-width:1.6px
+  linkStyle 8 stroke:#b03a8c,stroke-width:1.6px
   classDef fW fill:#ffffff,stroke:#1f2328,stroke-width:1.5px,color:#1f2328
   classDef fM fill:#ffffff,stroke:#1f2328,stroke-width:1.5px,stroke-dasharray:6 4,color:#1f2328
   classDef fP fill:#ffffff,stroke:#9aa0a6,stroke-width:1.3px,stroke-dasharray:3 3,color:#5f6368
@@ -114,12 +119,13 @@ flowchart TB
   classDef team fill:#c8f0cf,stroke:#2f9e47,stroke-width:1.5px,color:#1f2328
   classDef shift fill:#fde4c8,stroke:#e0781f,stroke-width:1.5px,color:#1f2328
   classDef qrscanner fill:#e8eaed,stroke:#6b7280,stroke-width:1.5px,color:#1f2328
+  classDef eventcover fill:#f5d7ec,stroke:#b03a8c,stroke-width:1.5px,color:#1f2328
 ```
 
 | Feature | Screens | ViewModel | Repositories used | State |
 |---|---|---|---|---|
-| My events | `OrgaEventsScreen`, `StaffEventsScreen`; on a pending card, "Change my shifts" opens the week grid in a sheet (#601), and a rejected request shows its badge (#603); an upcoming or ongoing event its organizer deleted shows as deleted, and opens a screen that says so, with "Remove from my events" (#802) | `MyEventsViewModel`, `StaffEventsViewModel` (fed by `OrganizerEventsLoader`, `StaffEventsLoader`, `MembershipEventWithdrawer`); `ChangeShiftsViewModel` for the sheet (#601) | Event (also the deleted-event notices, #802), MembershipRequest, Team; Shift, for the grid of a pending card (#601) | wired; back to My Events after applying (#512) and pull to refresh (#526) done; changing one's shifts done (#601, PRs #813 and #903); the rejected badge done (#603); an organizer opens their event by tapping its card (#797, PR #840); a deleted event planned (#802); followed live: an application accepted or rejected while My Events is open shows at once, through `StaffEventsLoader.cards()` (#739, PR #961) |
-| Create event | `CreateEventScreen`, `EventCreatedScreen` | `CreateEventViewModel`, `EventCreatedViewModel` | Event | wired; picking the location on a map, like a mission's, done (#408, PR #483) |
+| My events | `OrgaEventsScreen`, `StaffEventsScreen`; on a pending card, "Change my shifts" opens the week grid in a sheet (#601), and a rejected request shows its badge (#603); an upcoming or ongoing event its organizer deleted shows as deleted, and opens a screen that says so, with "Remove from my events" (#802) | `MyEventsViewModel`, `StaffEventsViewModel` (fed by `OrganizerEventsLoader`, `StaffEventsLoader`, `MembershipEventWithdrawer`, and `EventCoverReader` for the photos of the cards, #922); `ChangeShiftsViewModel` for the sheet (#601) | Event (also the deleted-event notices, #802), MembershipRequest, Team; Shift, for the grid of a pending card (#601); EventCover, read through `RepositoryEventCoverReader`, which decodes the JPEG outside the ViewModel (#922) | wired; back to My Events after applying (#512) and pull to refresh (#526) done; changing one's shifts done (#601, PRs #813 and #903); the rejected badge done (#603); an organizer opens their event by tapping its card (#797, PR #840); a deleted event planned (#802); followed live: an application accepted or rejected while My Events is open shows at once, through `StaffEventsLoader.cards()` (#739, PR #961); the organizer's photo on the cards, the default cover of its type otherwise, done (#922, PR #1030) |
+| Create event | `CreateEventScreen`, `EventCreatedScreen` | `CreateEventViewModel`, `EventCreatedViewModel` | Event; EventCover, for the photo chosen (#921) | wired; picking the location on a map, like a mission's, done (#408, PR #483); choosing a cover photo done (#921, PR #1010) |
 | Scan a QR code | `ScanScreen`, opened from Join Event (#510), with `ScanViewfinder` (#509), its fallback to the typed code (#511) and its result sheet (#513) | the scanned code fills `JoinEventViewModel` | QrScanner (#508) | wired (#508 to #513) |
 | Sharing | `SharingScreen`, the organizer's Share tab: QR code (`QrCodeImage`, #507), code, copy, and share through `EventSharer` (the system share sheet), which also sends the QR code as a PNG (#506) | `EventCreatedViewModel`, the one of the event creation, which loads the event's title and join code | Event | wired (#504, PRs #565 and #576); exporting the QR code as an image done (#506, PR #963) |
 
@@ -444,6 +450,7 @@ replace.
 flowchart TB
   auth["Auth"]:::auth
   event["Event"]:::event
+  eventcover["EventCover"]:::eventcover
   team["Team"]:::team
   mission["Mission"]:::mission
   checkin["CheckIn"]:::checkin
@@ -467,7 +474,7 @@ flowchart TB
   zxing["ZXing core<br>(on the device)"]:::device
   auth --> fbauth
   event -- "deletes its teams through" --> team
-  event & team & mission & checkin & membership & user & chat & livelocation & shift & inbox & block & report --> firestore
+  event & eventcover & team & mission & checkin & membership & user & chat & livelocation & shift & inbox & block & report --> firestore
   readmarker --> datastore
   location --> gps
   qrscanner --> camera
@@ -477,6 +484,7 @@ flowchart TB
   classDef device fill:#e8eaed,stroke:#6b7280,stroke-width:1.5px,color:#1f2328
   classDef auth fill:#cfe2fb,stroke:#3b7dd8,stroke-width:1.5px,color:#1f2328
   classDef event fill:#fbe0b8,stroke:#d98a1c,stroke-width:1.5px,color:#1f2328
+  classDef eventcover fill:#f5d7ec,stroke:#b03a8c,stroke-width:1.5px,color:#1f2328
   classDef team fill:#c8f0cf,stroke:#2f9e47,stroke-width:1.5px,color:#1f2328
   classDef mission fill:#ddd5fb,stroke:#7b5cd6,stroke-width:1.5px,color:#1f2328
   classDef checkin fill:#fbd0e1,stroke:#d6457a,stroke-width:1.5px,color:#1f2328
@@ -499,6 +507,7 @@ flowchart TB
 | `AuthRepository` | `AuthRepositoryFirebase` | Firebase Auth (Google Sign-In) |
 | `UserRepository` | `UserRepositoryFirestore` | Firestore `users` (private profile, with the notification choices, #619, and the version of the terms accepted, #684), `publicProfiles` (name others see), with the deletion tombstone it carries (#688, #689); `deleteAccountData` writes that tombstone, deletes the private profile and creates the `deletionRequests` queue entry in one batch (#689, PR #852); `hasCachedDeletionTombstone` reads it from the Firestore cache alone, so a deletion this device has seen keeps the account out offline (#690, PR #1007) |
 | `EventRepository` | `FirestoreEventRepository` | Firestore `events`; deleting an event with everything under it (#170): its rules (#799, PR #835) and `deleteEvent` (#800, PR #912) done, each team through `TeamRepository`; the deleted-event notices of its members, `users/{uid}/deletedEvents`, planned (#802) |
+| `EventCoverRepository` (#1011) | `FirestoreEventCoverRepository` (#1011, PR #1013) | Firestore `events/{id}/cover/image`: the event's cover photo, a JPEG of at most 700 KB, uploaded by its organizer while creating the event (#921); `getCover` reads the server, or Firestore's cache offline. It first lived in Cloud Storage (#920, PR #996); deleting it with its event or account is in review (#923, PR #1035) |
 | `TeamRepository` | `FirestoreTeamRepository` | Firestore `events/{id}/teams`; `addMember` and `removeMember` are transactions that also write the manager's notification (#599, PR #832) |
 | `MissionRepository` | `FirestoreMissionRepository` | Firestore `events/{id}/missions`; for an account deletion, `assignedMissionEvents` reads from the server the events a uid is assigned a mission in, and `leaveAssignedMissions` takes them out of each mission that records nothing of them, one transaction per mission (#689, PR #871) |
 | `MembershipRequestRepository` | `MembershipRequestRepositoryFirestore` | Firestore `events/{id}/membershipRequests`, `eventParticipants`; an event's requests read once (`getMembershipRequestsByEId`) or followed (`observeMembershipRequestsByEId`, #738, PR #863), and a volunteer's own requests followed (`observeMembershipRequestsByUId`, #739, PR #961); `accept`, `reject`, `withdraw` and `moveToTeam` are transactions that also write the manager's notification (#599, PR #832), which `withdraw(notifyManager = false)` skips for an account deletion (#689); `leaveEveryEvent` takes such an account out of every event it is still part of, one commit each and telling nobody (#689, PR #871) |
