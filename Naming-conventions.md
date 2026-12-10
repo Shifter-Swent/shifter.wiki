@@ -4,13 +4,15 @@ The rules the team agreed on. Agents follow them too (see `AGENTS.md`).
 
 ## Branches
 
-`feature/<issue>-short-name`, `fix/<issue>-short-name`, `refactor/...`, `docs/...`
-— e.g. `feature/150-mission-teams-and-roles`.
+`<type>/<issue>-short-name`, where the type is the one of the main change: `feature`, `fix`,
+`refactor`, `test`, `style`, `docs` or `chore` — e.g. `feature/150-mission-teams-and-roles`.
 
 ## Commits
 
-Imperative subject, capitalized, at most 50 characters (`Add user authentication`). Add a body
-wrapped at 72 characters when the subject is not enough.
+`<type>: <Subject>`, with the same types as the branches. The subject is imperative and
+capitalized, and the whole line is at most 50 characters, the type included
+(`fix: Show Shifter as the name of the app`). Add a body wrapped at 72 characters, in a `What:`
+and a `Why:` paragraph, when the subject is not enough.
 
 ## Code
 
