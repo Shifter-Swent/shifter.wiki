@@ -16,7 +16,7 @@
 
 | Deliverable | Where |
 |---|---|
-| Figma (wireframes, mockups, linked screens) | [Figma, version "M3"](https://www.figma.com/design/mO0rO29TWFRdEhGfm0NPDT/Shifter-Design?version-id=2431512348952933120&node-id=6133-46207&p=f) |
+| Figma (wireframes, mockups, linked screens) | [Figma, version "M3"](https://www.figma.com/design/mO0rO29TWFRdEhGfm0NPDT/Shifter-Design?version-id=2431524910761803614&node-id=6133-46207&p=f) |
 | Architecture diagram | [[Architecture]] |
 | Product Backlog and Sprint Backlog (S10) | [Scrum board](https://github.com/orgs/Shifter-Swent/projects/2) |
 | CI, Sonar and tests | [GitHub Actions](https://github.com/Shifter-Swent/shifter/actions) · [SonarCloud](https://sonarcloud.io/project/overview?id=Shifter-Swent_shifter) |
