@@ -22,6 +22,18 @@
 | CI, Sonar and tests | [GitHub Actions](https://github.com/Shifter-Swent/shifter/actions) · [SonarCloud](https://sonarcloud.io/project/overview?id=Shifter-Swent_shifter) |
 | M3 APK | [Releases](https://github.com/Shifter-Swent/shifter/releases), or the [Build APK](https://github.com/Shifter-Swent/shifter/actions/workflows/apk.yml) run of the commit it is built from |
 
+## Main user flow in M3
+
+1. **Sign in** with Google, **accept the terms**, and choose **Volunteer or Organizer**. A short **tutorial** introduces the mode the first time, and can be replayed in **Settings**.
+2. **Organizer:** **create an event** with a cover photo, its location and dates, **set up its teams**, and draw its **shifts** on the week grid. The **Share** tab shows the join code and its **QR code**, to copy or send.
+3. **Volunteer:** **scan the QR code** (or type the code), **pick a team and the shifts** they can do, and apply. While the request is pending, they can **change their shifts** from **My Events**.
+4. **Organizer:** **notified of each new application**, they accept or reject it in **People → Requests**, which shows the shifts it chose. In **People → Participants**, they make a volunteer the **manager** of their team, or move them to another team.
+5. **Organizer or manager:** on the **Overview**, **add the missions**, then **generate the schedule**: the app proposes who goes on each mission from the shifts chosen, and it is accepted in one tap. Each mission's card shows who is on it and how many spots are open.
+6. **Volunteer:** **notified when they are assigned**. On the event day, the **Now card** on top of the **Planning** shows their current or next mission, and they are **checked in automatically** by GPS, even offline.
+7. **Manager:** the team's **Now card** on the **Overview** shows who is there. **Notified of a missed check-in**, they **check the volunteer in by hand**, even offline, and follow their team live on the **Map**.
+8. **Everyone:** chat in the **Chat** tab, where each channel shows its last message and unread count. A long press on a message **reports** it or **blocks** its author; the organizer handles the reports in **People → Reports**.
+9. **After the event:** the organizer can **delete the event**, and anyone can **delete their account** from **Settings** (if they unfortunately don't plan to use Shifter ever again).
+
 ## M2 deliverables
 
 | Deliverable | Where |
