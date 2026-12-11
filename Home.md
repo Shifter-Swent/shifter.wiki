@@ -20,7 +20,7 @@
 | Architecture diagram | [[Architecture]] |
 | Product Backlog and Sprint Backlog (S9) | [Scrum board](https://github.com/orgs/Shifter-Swent/projects/2) |
 | CI, Sonar and tests | [GitHub Actions](https://github.com/Shifter-Swent/shifter/actions) · [SonarCloud](https://sonarcloud.io/project/overview?id=Shifter-Swent_shifter) |
-| M3 APK | [Releases](https://github.com/Shifter-Swent/shifter/releases), or the [Build APK](https://github.com/Shifter-Swent/shifter/actions/workflows/apk.yml) run of the commit it is built from |
+| M3 APK | [Build APK run](https://github.com/Shifter-Swent/shifter/actions/runs/48678741022), [Download](https://github.com/Shifter-Swent/shifter/actions/runs/48678741022/artifacts/16470597627) |
 
 ## Main user flow in M3
 
