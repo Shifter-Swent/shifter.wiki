@@ -23,7 +23,8 @@ New here? Start with "Your first contribution" in the [README](https://github.co
 
 **What we do.**
 - **A write that must work offline is a `set`, `update` or `WriteBatch`, never a transaction.** A transaction needs the network. The few transactions left, as in `MembershipRequestRepositoryFirestore`, are where atomicity matters more.
-- **The repositories wait for the confirmation for a bounded time** (`WRITE_CONFIRMATION_TIMEOUT`, 10 s), with `Task.confirmedWithin` in [`model/firestore/WriteConfirmation.kt`](https://github.com/Shifter-Swent/shifter/blob/main/app/src/main/java/com/android/shifter/model/firestore/WriteConfirmation.kt):
+- **The repositories that support it wait for the confirmation for a bounded time** (`WRITE_CONFIRMATION_TIMEOUT`, 10 s), with `Task.confirmedWithin` in [`model/firestore/WriteConfirmation.kt`](https://github.com/Shifter-Swent/shifter/blob/main/app/src/main/java/com/android/shifter/model/firestore/WriteConfirmation.kt):
+  - Today: the chat, the live location, the missions, the shifts, the teams and the event cover. The other repositories do not use this bound.
   - `true`: the server confirmed the write;
   - `false`: the write is queued, which is **saved, not failed**, and must not be sent again;
   - a refusal in time still throws.
@@ -75,7 +76,7 @@ New here? Start with "Your first contribution" in the [README](https://github.co
   - the organizer shares theirs under the reserved team id `staff`.
 - **The rules check the consent again on every write** (`locationSharingEnabled`), so a stale `true` is refused rather than shared.
 - **Turning sharing off stops the GPS before anything is written.** [`LocalSharingConsent`](https://github.com/Shifter-Swent/shifter/blob/main/app/src/main/java/com/android/shifter/model/location/LocalSharingConsent.kt) forces sharing off in memory until Firestore reports the change back, so neither a fail-closed `false` nor a stale `true` can restart it in between.
-- **At the event's `endAt`, the client stops starting new writes.** A write already queued offline may still land; the rules keep a read margin, and the map hides a position that is too old (`MapViewModel.STALE_AFTER`, `HIDDEN_AFTER`).
+- **At the event's `endAt`, the client stops starting new writes.** A write already queued offline may still land; the rules keep a read margin, and the map greys a position older than 10 minutes (`MapViewModel.STALE_AFTER`), then hides it after an hour (`HIDDEN_AFTER`).
 - **Only a delete removes a position earlier:** sharing turned off, leaving the team, or the event deleted.
 - **Who reads it:**
   - teammates read each other one document at a time, except someone who blocked them;
@@ -113,9 +114,11 @@ New here? Start with "Your first contribution" in the [README](https://github.co
 **What we do for an event (#170, #799).**
 1. The organizer marks the event `deleting: true`. From then on nothing under it may change, except what its deletion needs.
 2. Everything under it is deleted, reading from the server each time (`EventRepository.deleteEvent`, #800):
-   - each team, with its missions, check-ins, messages and positions;
-   - then the shifts, the channels, the reports, the requests and the indexes.
-3. The event goes **last**, with its join code and its cover: once it is gone, the rules no longer know its organizer, and nobody could delete what is left.
+   - first the notice of each accepted volunteer and pending applicant, unless the event is over (#802);
+   - each team, with its missions, check-ins, messages, positions and pending applications;
+   - the missions left, which belong to no team by then, with their check-ins;
+   - then the shifts, the channels, the reports, the requests and the managers index.
+3. The event goes **last**, with its participants list (`eventParticipants`), its join code and its cover: once it is gone, the rules no longer know its organizer, and nobody could delete what is left.
 
 The repository deletes collections on the server with [`deleteAllOnServer`](https://github.com/Shifter-Swent/shifter/blob/main/app/src/main/java/com/android/shifter/model/firestore/DeleteAllOnServer.kt) (`model/firestore/DeleteAllOnServer.kt`), which settles the writes still queued on the phone first.
 
@@ -138,7 +141,7 @@ What no client may reach is left to the administrative cleanup (#817), through t
 - A phone must still learn what happened to its user, in their language, also when the app is closed, and never twice.
 
 **What we do.**
-- **The inbox.** The app of the person who acts writes a notification in the recipient's inbox, `users/{uid}/notifications/{id}`, **in the same batch** as the action, with `InboxDocs.documents`.
+- **The inbox.** The app of the person who acts writes a notification in the recipient's inbox, `users/{uid}/notifications/{id}`, **in the same batch or transaction** as the action, with `InboxDocs.documents`.
   - It holds data, not text, so the recipient's phone writes it in its own language.
   - Nobody writes in their own inbox.
 - **The engine.** [`NotificationEngine`](https://github.com/Shifter-Swent/shifter/blob/main/app/src/main/java/com/android/shifter/model/notification/NotificationEngine.kt) (`model/notification/`) reads the inbox, shows what the user did not turn off, and deletes what it handled.
