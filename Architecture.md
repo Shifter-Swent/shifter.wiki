@@ -104,6 +104,8 @@ flowchart TB
   sharing --> event
   myevents --> eventcover
   createevent --> eventcover
+  createevent -.-> shift
+  createevent -.-> team
   linkStyle 0 stroke:#d98a1c,stroke-width:1.6px
   linkStyle 1 stroke:#d98a1c,stroke-width:1.6px
   linkStyle 2 stroke:#d0473f,stroke-width:1.6px
@@ -113,6 +115,8 @@ flowchart TB
   linkStyle 6 stroke:#d98a1c,stroke-width:1.6px
   linkStyle 7 stroke:#b03a8c,stroke-width:1.6px
   linkStyle 8 stroke:#b03a8c,stroke-width:1.6px
+  linkStyle 9 stroke:#9aa0a6,stroke-width:1.4px,stroke-dasharray:2 4
+  linkStyle 10 stroke:#9aa0a6,stroke-width:1.4px,stroke-dasharray:2 4
   classDef fW fill:#ffffff,stroke:#1f2328,stroke-width:1.5px,color:#1f2328
   classDef fM fill:#ffffff,stroke:#1f2328,stroke-width:1.5px,stroke-dasharray:6 4,color:#1f2328
   classDef fP fill:#ffffff,stroke:#9aa0a6,stroke-width:1.3px,stroke-dasharray:3 3,color:#5f6368
@@ -127,7 +131,7 @@ flowchart TB
 | Feature | Screens | ViewModel | Repositories used | State |
 |---|---|---|---|---|
 | My events | `OrgaEventsScreen`, `StaffEventsScreen`; on a pending card, "Change my shifts" opens the week grid in a sheet (#601), and a rejected request shows its badge (#603); an upcoming or ongoing event its organizer deleted shows as deleted, and opens a screen that says so, with "Remove from my events" (#802) | `MyEventsViewModel`, `StaffEventsViewModel` (fed by `OrganizerEventsLoader`, `StaffEventsLoader`, `MembershipEventWithdrawer`, and `EventCoverReader` for the photos of the cards, #922); `ChangeShiftsViewModel` for the sheet (#601) | Event (also the deleted-event notices, #802), MembershipRequest, Team; Shift, for the grid of a pending card (#601); EventCover, read through `RepositoryEventCoverReader`, which decodes the JPEG outside the ViewModel (#922) | wired; back to My Events after applying (#512) and pull to refresh (#526) done; changing one's shifts done (#601, PRs #813 and #903); the rejected badge done (#603); an organizer opens their event by tapping its card (#797, PR #840); a deleted event planned (#802); followed live: an application accepted or rejected while My Events is open shows at once, through `StaffEventsLoader.cards()` (#739, PR #961); the organizer's photo on the cards, the default cover of its type otherwise, done (#922, PR #1030) |
-| Create event | `CreateEventScreen`, `EventCreatedScreen` | `CreateEventViewModel`, `EventCreatedViewModel` | Event; EventCover, for the photo chosen (#921) | wired; picking the location on a map, like a mission's, done (#408, PR #483); choosing a cover photo done (#921, PR #1010); the form, the id it reserves for the event and the photo chosen kept in `CreateEventViewModel`'s `SavedStateHandle`, so Android stopping the app while the photo picker is open loses neither the fields nor the event, with `CoverPhotoCompressor` taking and giving back the right to read that photo once the app is stopped (#1029, PR #1076) |
+| Create event | `CreateEventFlowScreen`, the steps of the creation in a `StepFlowSheet` (#414): Event details, Location selection, Dates and Review, whose Edit opens each part (#1155); then `EventCreatedScreen` | `CreateEventFlowViewModel`, which holds the step, checks the fields of each one with `CreateEventViewModel.checkFields` and writes nothing before Create (#1155); `CreateEventViewModel` for the fields, rules, cover and save, sharing the nav entry's `SavedStateHandle`; `EventCreatedViewModel` | Event; EventCover, for the photo chosen (#921); planned: Shift, to open the slots chosen in a Shift selection step (#1157), and Team, to create the teams of a Team creation step (#1158) | wired; split into steps (#1155, PR #1190); planned in the step flow (#1150): asking before leaving (#1156), shifts (#1157), teams (#1158), the join code as the last page (#1159), and writing the event and its teams at once (#415); picking the location on a map, like a mission's, done (#408, PR #483); choosing a cover photo done (#921, PR #1010); the form, the id it reserves for the event and the photo chosen kept in `CreateEventViewModel`'s `SavedStateHandle`, so Android stopping the app while the photo picker is open loses neither the fields nor the event, with `CoverPhotoCompressor` taking and giving back the right to read that photo once the app is stopped (#1029, PR #1076) |
 | Scan a QR code | `ScanScreen`, opened from Join Event (#510), with `ScanViewfinder` (#509), its fallback to the typed code (#511) and its result sheet (#513) | the scanned code fills `JoinEventViewModel` | QrScanner (#508) | wired (#508 to #513) |
 | Sharing | `SharingScreen`, the organizer's Share tab: QR code (`QrCodeImage`, #507), code, copy, and share through `EventSharer` (the system share sheet), which also sends the QR code as a PNG (#506) | `EventCreatedViewModel`, the one of the event creation, which loads the event's title and join code | Event | wired (#504, PRs #565 and #576); exporting the QR code as an image done (#506, PR #963) |
 
