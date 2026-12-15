@@ -77,6 +77,7 @@
 ## Technical
 
 - [[Architecture]]: layers, screens, view models and repositories, kept in step with `main`.
+- [[Hard parts]]: the short version of what is hard to get right (offline writes, the GPS check-in, the live location, the schedule proposal, the deletions, the notifications, the packages), with where to read more. New here? Start with [Your first contribution](https://github.com/Shifter-Swent/shifter#your-first-contribution) in the README.
 - [Firestore schema](https://github.com/Shifter-Swent/shifter/blob/main/docs/firestore-schema.md): collections, fields and security rules.
 - [The board](#the-board): how the closed issues move on the Scrum board.
 - [[Play Console]]: how to build a signed release bundle, the secrets and who holds the upload key (#687).
