@@ -512,7 +512,7 @@ flowchart TB
 |---|---|---|
 | `AuthRepository` | `AuthRepositoryFirebase` | Firebase Auth (Google Sign-In) |
 | `UserRepository` | `UserRepositoryFirestore` | Firestore `users` (private profile, with the notification choices, #619, and the version of the terms accepted, #684), `publicProfiles` (name others see), with the deletion tombstone it carries (#688, #689); `deleteAccountData` writes that tombstone, deletes the private profile and creates the `deletionRequests` queue entry in one batch (#689, PR #852); `hasCachedDeletionTombstone` reads it from the Firestore cache alone, so a deletion this device has seen keeps the account out offline (#690, PR #1007) |
-| `EventRepository` | `FirestoreEventRepository` | Firestore `events`; deleting an event with everything under it (#170): its rules (#799, PR #835) and `deleteEvent` (#800, PR #912) done, each team through `TeamRepository`; the deleted-event notices of its members, `users/{uid}/deletedEvents`, planned (#802) |
+| `EventRepository` | `FirestoreEventRepository` | Firestore `events`; deleting an event with everything under it (#170): its rules (#799, PR #835) and `deleteEvent` (#800, PR #912) done, each team through `TeamRepository`; the deleted-event notices of its members, `users/{uid}/deletedEvents` (#802): `deleteEvent` writes them, `getDeletedEvents` and `removeDeletedEvent` for the screens still to come, and `removeAllDeletedEvents` for an account deletion (PR #1099) |
 | `EventCoverRepository` (#1011) | `FirestoreEventCoverRepository` (#1011, PR #1013) | Firestore `events/{id}/cover/image`: the event's cover photo, a JPEG of at most 700 KB, uploaded by its organizer while creating the event (#921); `getCover` reads the server, or Firestore's cache offline. It first lived in Cloud Storage (#920, PR #996); deleting it with its event or account done (#923, PR #1035) |
 | `TeamRepository` | `FirestoreTeamRepository` | Firestore `events/{id}/teams`; `addMember` and `removeMember` are transactions that also write the manager's notification (#599, PR #832) |
 | `MissionRepository` | `FirestoreMissionRepository` | Firestore `events/{id}/missions`; for an account deletion, `assignedMissionEvents` reads from the server the events a uid is assigned a mission in, and `leaveAssignedMissions` takes them out of each mission that records nothing of them, one transaction per mission (#689, PR #871) |
@@ -603,6 +603,7 @@ Deleting an account (#685) touches data owned by several repositories. The polic
 delete what the account owns of itself (#689 PR 2) and take it out of its events (#689 PR 4, PR
 #871): `UserRepository.deleteAccountData` starts the deletion, `NotificationInbox.deleteAll` empties
 the inbox, `BlockRepository.deleteAll` the block list,
+`EventRepository.removeAllDeletedEvents` the deleted-event notices (#802, PR #1099),
 `MembershipRequestRepository.leaveEveryEvent` the events and
 `MissionRepository.leaveAssignedMissions` the missions that record nothing of them.
 `AccountDeletion` runs them in the order the rules need (#689 PR 5, PR #932), and a deletion already
