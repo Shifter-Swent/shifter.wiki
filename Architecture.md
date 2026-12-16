@@ -42,6 +42,7 @@ flowchart TB
   user["User +<br>publicProfiles"]:::user
   membership["Membership<br>Request"]:::membership
   team["Team"]:::team
+  theme["Theme"]:::theme
   signin --> auth
   signin --> user
   terms --> auth
@@ -52,6 +53,7 @@ flowchart TB
   terms --> user
   finish --> auth
   finish --> user
+  settings --> theme
   linkStyle 0 stroke:#3b7dd8,stroke-width:1.6px
   linkStyle 1 stroke:#1f9e8f,stroke-width:1.6px
   linkStyle 2 stroke:#3b7dd8,stroke-width:1.6px
@@ -62,6 +64,7 @@ flowchart TB
   linkStyle 7 stroke:#1f9e8f,stroke-width:1.6px
   linkStyle 8 stroke:#3b7dd8,stroke-width:1.6px
   linkStyle 9 stroke:#1f9e8f,stroke-width:1.6px
+  linkStyle 10 stroke:#4f7f99,stroke-width:1.6px
   classDef fW fill:#ffffff,stroke:#1f2328,stroke-width:1.5px,color:#1f2328
   classDef fM fill:#ffffff,stroke:#1f2328,stroke-width:1.5px,stroke-dasharray:6 4,color:#1f2328
   classDef fP fill:#ffffff,stroke:#9aa0a6,stroke-width:1.3px,stroke-dasharray:3 3,color:#5f6368
@@ -69,6 +72,7 @@ flowchart TB
   classDef user fill:#c9f0ea,stroke:#1f9e8f,stroke-width:1.5px,color:#1f2328
   classDef membership fill:#f9d2d2,stroke:#d0473f,stroke-width:1.5px,color:#1f2328
   classDef team fill:#c8f0cf,stroke:#2f9e47,stroke-width:1.5px,color:#1f2328
+  classDef theme fill:#dde6ec,stroke:#4f7f99,stroke-width:1.5px,color:#1f2328
 ```
 
 | Feature | Screens | ViewModel | Repositories used | State |
@@ -76,7 +80,7 @@ flowchart TB
 | Sign in | `SignInScreen`, a single sign-in for both modes; `ChooseModeScreen`, which asks a new account "Volunteer or Organizer?" once | `SignInViewModel`, which enters the mode saved on the profile, sends a new account to the terms then the choice, and a profile that accepted an older version of the terms back to them (#684); `ChooseModeViewModel`, which creates the profile with the mode chosen | Auth, User | wired; single sign-in and mode choice in #503 |
 | Start | `StartScreen`, a spinner at launch with a session open | `StartViewModel`, which reads the mode saved on the profile and enters its app, asks for it when there is no profile (#503), and asks for the terms first when the profile accepted an older version (#684) | Auth, User | wired (drawn with Sign in) |
 | Terms | `TermsScreen` (route `AcceptingTerms(mode)`), after the first sign-in, before the choice of a mode, and at sign-in or launch when the profile accepted an older version, then saying "Our terms have changed": the links to the privacy policy and the terms of use, and "I accept" (#684) | `TermsViewModel` (#684), which only lets the user accept or sign out. Without a profile it saves nothing: `ChooseModeViewModel` saves the version accepted (`acceptedTermsVersion`) with the profile it creates. With one, it saves the acceptance with `UserRepository.acceptTerms` without waiting (offline, it leaves at once and Firestore sends the write on reconnection), then enters the mode saved | Auth (signing out instead), User (the version accepted, on an existing profile) | wired (#684, PRs #858 and #913); asking again when a new version is published done (#684, PR #935); the texts are public pages (#682) |
-| Settings | `SettingsScreen`, with a Notifications section: one switch per kind, as a volunteer, a manager and an organizer (#620); "Blocked people" (#693); "About", with the privacy policy and the terms of use (#684); "Replay the tutorial" (#748); and "Delete my account" (#690) | `SettingsViewModel`, and `AccountDeletionViewModel` for a deletion started here (#690) | Auth (deleting the Firebase account too, #690), User (the notification choices are saved on the profile, #619), MembershipRequest, Team; `AccountDeletion` and `AccountLocalData` for the deletion, which reach the user's data in its stead (#689, #690) and are not repositories either (see the data layer); `LocalSharingConsent`, shared with the live location publisher (not a repository, see the data layer) | wired; notification choices done (#619, PR #695; #620, PR #734); "About" with the terms and the privacy policy done (#684, PR #862); "Blocked people" done (#686, PR #870); "Replay the tutorial" done (#748, PR #1002); changing the mode applies at once, also offline (#842, PR #843); deleting the account: the policy decided (#688, #795); everything a client may delete is done, through `AccountDeletion`, which calls each repository in the order the rules need, refuses while the user still owns an event and finishes a deletion that was interrupted (#689, PRs #827, #851, #852, #871 and #932); the re-authentication and the deletion of the Firebase account are done (#690, PR #960), and so are the screen that finishes an interrupted one (#690, PR #1007) and the row that starts one, with its confirmation and the events an organizer has to delete first (#690, PR #1021); clearing Firestore's own cache (#999) and the administrative cleanup (#817) are still planned |
+| Settings | `SettingsScreen`, with an Appearance section: the theme the app draws itself in, System default, Dark or Light (#1081); a Notifications section: one switch per kind, as a volunteer, a manager and an organizer (#620); "Blocked people" (#693); "About", with the privacy policy and the terms of use (#684); "Replay the tutorial" (#748); and "Delete my account" (#690) | `SettingsViewModel`, and `AccountDeletionViewModel` for a deletion started here (#690) | Auth (deleting the Firebase account too, #690), User (the notification choices are saved on the profile, #619), MembershipRequest, Team, Theme (the theme of the app, kept on the phone rather than on the profile, #1081); `AccountDeletion` and `AccountLocalData` for the deletion, which reach the user's data in its stead (#689, #690) and are not repositories either (see the data layer); `LocalSharingConsent`, shared with the live location publisher (not a repository, see the data layer) | wired; notification choices done (#619, PR #695; #620, PR #734); "About" with the terms and the privacy policy done (#684, PR #862); "Blocked people" done (#686, PR #870); "Replay the tutorial" done (#748, PR #1002); changing the mode applies at once, also offline (#842, PR #843); deleting the account: the policy decided (#688, #795); everything a client may delete is done, through `AccountDeletion`, which calls each repository in the order the rules need, refuses while the user still owns an event and finishes a deletion that was interrupted (#689, PRs #827, #851, #852, #871 and #932); the re-authentication and the deletion of the Firebase account are done (#690, PR #960), and so are the screen that finishes an interrupted one (#690, PR #1007) and the row that starts one, with its confirmation and the events an organizer has to delete first (#690, PR #1021); choosing the theme the app draws itself in, kept on the phone and applied at once (#1081, PR #1116); clearing Firestore's own cache (#999) and the administrative cleanup (#817) are still planned |
 | Finish deletion | `FinishDeletionScreen` (route `FinishingDeletion`), the only screen an account whose deletion started can reach: what is left to do, Resume and Sign out (#690) | `AccountDeletionViewModel`, which resumes the deletion — the data on the server, then the files this phone keeps, then the Firebase account, and the mark last — and says what is left when it cannot finish | Auth (proving the account again, then deleting it), User (the deletion tombstone, read from the cache as well as the server); `AccountDeletion` and `AccountLocalData`, which are not repositories (see the data layer) | wired (#690, PR #1007); `StartViewModel` and `SignInViewModel` read the tombstone before the profile and send a deleting account here, `ChooseModeViewModel` reports the one its profile creation is refused with, and a back stack restored into the app is sent here too |
 | Tutorial | `TutorialScreen` (routes `Volunteer.Tutorial` and `Organizer.Tutorial`), the pages that introduce a mode (#748). Opens by itself on top of My Events the first time an account chooses the mode, in `ChooseModeScreen` or Settings, unless a notification is waiting to open; Settings replays it | None: `ShifterNavHost` reads and marks what has opened in `TutorialProgress` | None; `TutorialProgress`, which is not a repository (see the data layer) | wired (#748, PR #1002); opening by itself done (#748, PR #1033); the illustrations of the pages, animated, done (#748, PR #1034) |
 
@@ -473,12 +477,14 @@ flowchart TB
   report["Report"]:::report
   block["Block"]:::block
   readmarker["ReadMarker"]:::readmarker
+  theme["Theme"]:::theme
   location["LocationProvider"]:::location
   qrscanner["QrScanner"]:::qrscanner
   qrcode["QrCodeGenerator<br>(QR drawing, UI only)"]:::clock
   fbauth["Firebase Auth"]:::backend
   firestore["Cloud Firestore<br>(rules in firestore.rules)"]:::backend
   datastore["DataStore<br>(on the phone)"]:::backend
+  prefs["SharedPreferences<br>(on the phone)"]:::backend
   gps["FusedLocationProvider<br>(GPS)"]:::device
   camera["CameraX + ML Kit<br>(camera)"]:::device
   zxing["ZXing core<br>(on the device)"]:::device
@@ -486,6 +492,7 @@ flowchart TB
   event -- "deletes its teams through" --> team
   event & eventcover & team & mission & checkin & membership & user & chat & livelocation & shift & inbox & block & report --> firestore
   readmarker --> datastore
+  theme --> prefs
   location --> gps
   qrscanner --> camera
   qrcode --> zxing
@@ -507,6 +514,7 @@ flowchart TB
   classDef report fill:#fde3e3,stroke:#c97a7a,stroke-width:1.5px,color:#1f2328
   classDef block fill:#dcf5f8,stroke:#4aa8b8,stroke-width:1.5px,color:#1f2328
   classDef readmarker fill:#efdcf7,stroke:#a35cc4,stroke-width:1.5px,color:#1f2328
+  classDef theme fill:#dde6ec,stroke:#4f7f99,stroke-width:1.5px,color:#1f2328
   classDef location fill:#e8eaed,stroke:#6b7280,stroke-width:1.5px,color:#1f2328
   classDef qrscanner fill:#e8eaed,stroke:#6b7280,stroke-width:1.5px,color:#1f2328
   classDef clock fill:#e8eaed,stroke:#6b7280,stroke-width:1.5px,color:#1f2328
@@ -529,6 +537,7 @@ flowchart TB
 | `ReportRepository` (#692, PR #810) | `FirestoreReportRepository` (#692, PR #857) | Firestore `events/{id}/reports`: a chat message reported, copied as it was sent, with its reason; only the event's organizer reads them, and handling a report deletes it |
 | `BlockRepository` (#692, PR #803) | `FirestoreBlockRepository` (#692, PR #803) | Firestore `users/{uid}/blockedUsers`: the people a user blocked, read by that user only; `deleteAll` empties it for an account deletion, server-confirmed (#689, PR #852) |
 | `ReadMarkerRepository` (#704, PR #826) | `DataStoreReadMarkerRepository` (#704, PR #826) | On the phone, not Firebase: how far the user read each channel |
+| `ThemeRepository` (#1081, PR #1116) | `SharedPreferencesThemeRepository` (#1081, PR #1116) | On the phone, not Firebase: the theme the app draws itself in, which belongs to the device rather than to the account; read once, when it is built, so the first frame has it |
 | `LocationProvider` | `FusedLocationProvider` | Device GPS (Fused Location), not Firebase |
 | `QrScanner` (#508) | `CameraQrScanner`: CameraX, with ML Kit barcode scanning (model bundled) | Device camera, not Firebase |
 | `MinuteClock` (#518), drawn as Clock | `DeviceMinuteClock`, ticks every minute | Device time, not Firebase |
