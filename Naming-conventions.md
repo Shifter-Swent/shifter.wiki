@@ -9,10 +9,10 @@ The rules the team agreed on. Agents follow them too (see `AGENTS.md`).
 
 ## Commits
 
-`<type>: <Subject>`, with the same types as the branches. The subject is imperative and
-capitalized, and the whole line is at most 50 characters, the type included
-(`fix: Show Shifter as the name of the app`). Add a body wrapped at 72 characters, in a `What:`
-and a `Why:` paragraph, when the subject is not enough.
+`<type>: <Subject>`, with the same types as the branches, except `feature`, which is `feat` in a
+commit. The subject is imperative and capitalized, and the whole line is at most 50 characters,
+the type included (`fix: Show Shifter as the name of the app`). Add a body wrapped at 72
+characters, in a `What:` and a `Why:` paragraph, when the subject is not enough.
 
 ## Code
 
