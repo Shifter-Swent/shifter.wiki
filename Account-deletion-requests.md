@@ -5,7 +5,7 @@ How the association handles a request to delete an account sent by email, withou
 ## Who handles them
 
 - **The committee** of the association designates who handles the requests. The names are added here once the association is founded (#777).
-- **Check and answer**: any member the committee designates reads the association's address (`[CONTACT EMAIL]` until #777), checks each request and answers it.
+- **Check and answer**: any member the committee designates reads the association's address (`shifter.swiss@gmail.com`), checks each request and answers it.
 - **Carry out the deletion**: only the members with the **Firebase admin access**, at least **two** of them, so an absence never breaks the delay. No more than needed: this access can read and delete everything. Its credentials are **never** in the repository, an issue, a PR, this wiki or a chat.
 
 ## The delay
@@ -25,7 +25,7 @@ The public page promises:
    - delete the events themselves in the app;
    - or confirm in writing that the association deletes them.
 
-   In both cases, tell them first what deleting an event removes: its teams, shifts, missions, assignments, check-ins, messages, applications and reports, and that the volunteers of an event not over yet are told it was deleted.
+   In both cases, tell them first what deleting an event removes: its teams, shifts, missions, assignments, check-ins, messages, applications and reports, and that, for an event not over yet, a notice is recorded for its volunteers that the app does not show them yet (#802).
 3. **Delete the organizer's events, if asked.** Only the events they confirmed in writing, and with the **same effects as in the app** (#800), including the deleted-event notices of its members (#802). **Never by hand in the Firebase console**: it would leave data under the event and the volunteers without a notice.
 4. **Delete the account** with the same effects as in the app (#688): deleted, removed, kept under a pseudonym, as section 10 says. This goes through the administrative script of #817.
 5. **Confirm** to the user by email that the account is deleted.
