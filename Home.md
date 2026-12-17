@@ -19,6 +19,7 @@
 | Figma (wireframes, mockups, linked screens) | [Figma, version "BOTA"](https://www.figma.com/design/mO0rO29TWFRdEhGfm0NPDT/Shifter-Design?version-id=2434116940584175859&node-id=6133-46207&p=f) |
 | Architecture diagram | [[Architecture]] |
 | CI, Sonar and tests | [GitHub Actions](https://github.com/Shifter-Swent/shifter/actions) · [SonarCloud](https://sonarcloud.io/project/overview?id=Shifter-Swent_shifter) |
+| BOTA APK | TODO: link the Build APK run and its download |
 
 ## Main user flow after S10
 
