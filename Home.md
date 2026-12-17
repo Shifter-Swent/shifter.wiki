@@ -12,7 +12,14 @@
 
 - [[User tests]]: who tested Shifter, what they found, and the stories and tasks it led to. Each Sprint Retrospective links it.
 
-<<<<<<< Updated upstream
+## BOTA deliverables
+
+| Deliverable | Where |
+|---|---|
+| Figma (wireframes, mockups, linked screens) | [Figma, version "BOTA"](https://www.figma.com/design/mO0rO29TWFRdEhGfm0NPDT/Shifter-Design?version-id=2434116940584175859&node-id=6133-46207&p=f) |
+| Architecture diagram | [[Architecture]] |
+| CI, Sonar and tests | [GitHub Actions](https://github.com/Shifter-Swent/shifter/actions) · [SonarCloud](https://sonarcloud.io/project/overview?id=Shifter-Swent_shifter) |
+
 ## Main user flow after S10
 
 1. **Sign in** with Google, **accept the terms**, and choose **Volunteer or Organizer**. A short **tutorial** introduces the mode the first time; **Settings** replays it and holds the **theme**, the location sharing, the notifications and the people they have blocked.
@@ -27,15 +34,6 @@
 10. **Everyone:** chat in the **Chat** tab, where each channel shows its last message and unread count. A channel opens at the **divider** above the messages left unread since the last visit, a button scrolls back down to the latest messages, and the latest **announcement** is pinned at the top once it has scrolled out of sight. A long press on a message **reports** it or **blocks** its author; the organizer handles the reports in **People → Reports**.
 11. **Offline:** **My Events** and an event's **Overview**, the volunteer's **Planning** included, open from the phone and say when they **last synced**, while a pill over the tabs says **waiting to sync**, then **synced**. A change kept on the phone that the backend refuses later is said in a Snackbar: a mission created or completed, a team, a closed slot, or a check-in made by hand. What needs a connection instead — deciding on a request, saving a schedule, deleting anything — says so.
 12. **After the event:** the organizer can **delete the event**: a slow deletion goes on in the background, and one that was cut short is finished by hand. Anyone can **delete their account** from **Settings** once they no longer organize any event (if they unfortunately don't plan to use Shifter ever again).
-=======
-## BOTA deliverables
-
-| Deliverable | Where |
-|---|---|
-| Figma (wireframes, mockups, linked screens) | [Figma, version "BOTA"](https://www.figma.com/design/mO0rO29TWFRdEhGfm0NPDT/Shifter-Design?version-id=2434116940584175859&node-id=6133-46207&p=f) |
-| Architecture diagram | [[Architecture]] |
-| CI, Sonar and tests | [GitHub Actions](https://github.com/Shifter-Swent/shifter/actions) · [SonarCloud](https://sonarcloud.io/project/overview?id=Shifter-Swent_shifter) |
->>>>>>> Stashed changes
 
 ## M3 deliverables
 
