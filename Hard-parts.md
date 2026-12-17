@@ -26,7 +26,7 @@ New here? Start with "Your first contribution" in the [README](https://github.co
 - **The repositories that support it wait for the confirmation for a bounded time** (`WRITE_CONFIRMATION_TIMEOUT`, 10 s), with `Task.confirmedWithin` in [`model/firestore/WriteConfirmation.kt`](https://github.com/Shifter-Swent/shifter/blob/main/app/src/main/java/com/android/shifter/model/firestore/WriteConfirmation.kt):
   - Today: the chat, the live location, the missions, the shifts, the teams and the event cover. The other repositories do not use this bound.
   - `true`: the server confirmed the write;
-  - `false`: the write is queued, which is **saved, not failed**, and must not be sent again;
+  - `false`: the write is queued, which is **saved, not failed**, and must not be sent again; when `Connectivity` knows the phone is offline, that answer comes at once rather than after the bound (#992);
   - a refusal in time still throws.
 - **What the caller gets back is a [`Saved<T>`](https://github.com/Shifter-Swent/shifter/blob/main/app/src/main/java/com/android/shifter/model/Saved.kt)`(value, pending)`**, and a listener marks a document `pending` from `metadata.hasPendingWrites()`. The screens show such a write as waiting to sync.
 - **A refusal after the wait is not lost.** `confirmedOrReported` reports it to [`RefusedWrites`](https://github.com/Shifter-Swent/shifter/blob/main/app/src/main/java/com/android/shifter/model/RefusedWrites.kt), one list for the process, which the screens read to tell the user it was not saved after all (#1058).
