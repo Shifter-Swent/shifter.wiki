@@ -99,6 +99,7 @@ flowchart TB
   shift["Shift"]:::shift
   qrscanner["QrScanner<br>(camera interface)"]:::qrscanner
   eventcover["EventCover"]:::eventcover
+  synctime["SyncTime<br>(on the phone)"]:::synctime
   createevent --> event
   myevents --> event
   myevents --> membership
@@ -110,6 +111,7 @@ flowchart TB
   createevent --> eventcover
   createevent -.-> shift
   createevent -.-> team
+  myevents --> synctime
   linkStyle 0 stroke:#d98a1c,stroke-width:1.6px
   linkStyle 1 stroke:#d98a1c,stroke-width:1.6px
   linkStyle 2 stroke:#d0473f,stroke-width:1.6px
@@ -121,6 +123,7 @@ flowchart TB
   linkStyle 8 stroke:#b03a8c,stroke-width:1.6px
   linkStyle 9 stroke:#9aa0a6,stroke-width:1.4px,stroke-dasharray:2 4
   linkStyle 10 stroke:#9aa0a6,stroke-width:1.4px,stroke-dasharray:2 4
+  linkStyle 11 stroke:#0369a1,stroke-width:1.6px
   classDef fW fill:#ffffff,stroke:#1f2328,stroke-width:1.5px,color:#1f2328
   classDef fM fill:#ffffff,stroke:#1f2328,stroke-width:1.5px,stroke-dasharray:6 4,color:#1f2328
   classDef fP fill:#ffffff,stroke:#9aa0a6,stroke-width:1.3px,stroke-dasharray:3 3,color:#5f6368
@@ -130,11 +133,12 @@ flowchart TB
   classDef shift fill:#fde4c8,stroke:#e0781f,stroke-width:1.5px,color:#1f2328
   classDef qrscanner fill:#e8eaed,stroke:#6b7280,stroke-width:1.5px,color:#1f2328
   classDef eventcover fill:#f5d7ec,stroke:#b03a8c,stroke-width:1.5px,color:#1f2328
+  classDef synctime fill:#d4e9f7,stroke:#0369a1,stroke-width:1.5px,color:#1f2328
 ```
 
 | Feature | Screens | ViewModel | Repositories used | State |
 |---|---|---|---|---|
-| My events | `OrgaEventsScreen`, `StaffEventsScreen`; on a pending card, "Change my shifts" opens the week grid in a sheet (#601), and a rejected request shows its badge (#603); an upcoming or ongoing event its organizer deleted shows as deleted, and opens a screen that says so, with "Remove from my events" (#802) | `MyEventsViewModel`, `StaffEventsViewModel` (fed by `OrganizerEventsLoader`, `StaffEventsLoader`, `MembershipEventWithdrawer`, and `EventCoverReader` for the photos of the cards, #922); `ChangeShiftsViewModel` for the sheet (#601) | Event (also the deleted-event notices, #802), MembershipRequest, Team; Shift, for the grid of a pending card (#601); EventCover, read through `RepositoryEventCoverReader`, which decodes the JPEG outside the ViewModel (#922) | wired; back to My Events after applying (#512) and pull to refresh (#526) done; changing one's shifts done (#601, PRs #813 and #903); the rejected badge done (#603); an organizer opens their event by tapping its card (#797, PR #840); a deleted event planned (#802); followed live: an application accepted or rejected while My Events is open shows at once, through `StaffEventsLoader.cards()` (#739, PR #961); the organizer's photo on the cards, the default cover of its type otherwise, done (#922, PR #1030) |
+| My events | `OrgaEventsScreen`, `StaffEventsScreen`; on a pending card, "Change my shifts" opens the week grid in a sheet (#601), and a rejected request shows its badge (#603); an upcoming or ongoing event its organizer deleted shows as deleted, and opens a screen that says so, with "Remove from my events" (#802) | `MyEventsViewModel`, `StaffEventsViewModel` (fed by `OrganizerEventsLoader`, `StaffEventsLoader`, `MembershipEventWithdrawer`, and `EventCoverReader` for the photos of the cards, #922); `ChangeShiftsViewModel` for the sheet (#601) | Event (also the deleted-event notices, #802), MembershipRequest, Team; Shift, for the grid of a pending card (#601); EventCover, read through `RepositoryEventCoverReader`, which decodes the JPEG outside the ViewModel (#922); SyncTime, when the list was last synced, both ViewModels through a `SyncTracker` (#1055) | wired; when the list was last synced, said offline (#1055, PR #1188); the card of an event its organizer just deleted leaves at once, the Overview passing its id back through the saved state of My events (#1231, PR #1233); back to My Events after applying (#512) and pull to refresh (#526) done; changing one's shifts done (#601, PRs #813 and #903); the rejected badge done (#603); an organizer opens their event by tapping its card (#797, PR #840); a deleted event planned (#802); followed live: an application accepted or rejected while My Events is open shows at once, through `StaffEventsLoader.cards()` (#739, PR #961); the organizer's photo on the cards, the default cover of its type otherwise, done (#922, PR #1030) |
 | Create event | `CreateEventFlowScreen`, the steps of the creation in a `StepFlowSheet` (#414): Event details, Location selection, Dates and Review, whose Edit opens each part (#1155); then `EventCreatedScreen` | `CreateEventFlowViewModel`, which holds the step, checks the fields of each one with `CreateEventViewModel.checkFields` and writes nothing before Create (#1155); `CreateEventViewModel` for the fields, rules, cover and save, sharing the nav entry's `SavedStateHandle`; `EventCreatedViewModel` | Event; EventCover, for the photo chosen (#921); planned: Shift, to open the slots chosen in a Shift selection step (#1157), and Team, to create the teams of a Team creation step (#1158) | wired; split into steps (#1155, PR #1190); planned in the step flow (#1150): asking before leaving (#1156), shifts (#1157), teams (#1158), the join code as the last page (#1159), and writing the event and its teams at once (#415); picking the location on a map, like a mission's, done (#408, PR #483); choosing a cover photo done (#921, PR #1010); the form, the id it reserves for the event and the photo chosen kept in `CreateEventViewModel`'s `SavedStateHandle`, so Android stopping the app while the photo picker is open loses neither the fields nor the event, with `CoverPhotoCompressor` taking and giving back the right to read that photo once the app is stopped (#1029, PR #1076) |
 | Scan a QR code | `ScanScreen`, opened from Join Event (#510), with `ScanViewfinder` (#509), its fallback to the typed code (#511) and its result sheet (#513) | the scanned code fills `JoinEventViewModel` | QrScanner (#508) | wired (#508 to #513) |
 | Sharing | `SharingScreen`, the organizer's Share tab: QR code (`QrCodeImage`, #507), code, copy, and share through `EventSharer` (the system share sheet), which also sends the QR code as a PNG (#506) | `EventCreatedViewModel`, the one of the event creation, which loads the event's title and join code | Event | wired (#504, PRs #565 and #576); exporting the QR code as an image done (#506, PR #963) |
@@ -158,6 +162,8 @@ flowchart TB
   shift["Shift"]:::shift
   mission["Mission"]:::mission
   user["User +<br>publicProfiles"]:::user
+  synctime["SyncTime<br>(on the phone)"]:::synctime
+  connectivity["Connectivity<br>(network interface)"]:::connectivity
   join --> event
   join --> membership
   join --> team
@@ -187,6 +193,9 @@ flowchart TB
   participants --> membership
   participants --> team
   participants --> user
+  overview --> synctime
+  requests --> connectivity
+  participants --> connectivity
   linkStyle 0 stroke:#d98a1c,stroke-width:1.6px
   linkStyle 1 stroke:#d0473f,stroke-width:1.6px
   linkStyle 2 stroke:#2f9e47,stroke-width:1.6px
@@ -216,6 +225,9 @@ flowchart TB
   linkStyle 26 stroke:#d0473f,stroke-width:1.6px
   linkStyle 27 stroke:#2f9e47,stroke-width:1.6px
   linkStyle 28 stroke:#1f9e8f,stroke-width:1.6px
+  linkStyle 29 stroke:#0369a1,stroke-width:1.6px
+  linkStyle 30 stroke:#6b7280,stroke-width:1.6px
+  linkStyle 31 stroke:#6b7280,stroke-width:1.6px
   classDef fW fill:#ffffff,stroke:#1f2328,stroke-width:1.5px,color:#1f2328
   classDef fM fill:#ffffff,stroke:#1f2328,stroke-width:1.5px,stroke-dasharray:6 4,color:#1f2328
   classDef fP fill:#ffffff,stroke:#9aa0a6,stroke-width:1.3px,stroke-dasharray:3 3,color:#5f6368
@@ -225,17 +237,19 @@ flowchart TB
   classDef shift fill:#fde4c8,stroke:#e0781f,stroke-width:1.5px,color:#1f2328
   classDef mission fill:#ddd5fb,stroke:#7b5cd6,stroke-width:1.5px,color:#1f2328
   classDef user fill:#c9f0ea,stroke:#1f9e8f,stroke-width:1.5px,color:#1f2328
+  classDef synctime fill:#d4e9f7,stroke:#0369a1,stroke-width:1.5px,color:#1f2328
+  classDef connectivity fill:#e8eaed,stroke:#6b7280,stroke-width:1.5px,color:#1f2328
 ```
 
 | Feature | Screens | ViewModel | Repositories used | State |
 |---|---|---|---|---|
 | Join event | `JoinEventScreen`, with its team selector, then the week grid (`ShiftGrid` in Pick mode) when the event has shifts (#600) | `JoinEventViewModel` | Event, MembershipRequest, Team; Shift (#600) | wired; picking shifts done (#600, PR #759), recorded on the shifts by `apply` (#594, PRs #782 and #791); the status of a request found is followed live until another lookup (#739, PR #961) |
 | Add / edit mission | `AddMissionScreen` | `AddMissionViewModel` (assignees from `RepositoryAssigneeCandidates`, moving to `model/mission/` in #670) | Event, Team, Mission, MembershipRequest, User | wired; editing (#395, #396) and managers (#393) done; saving offline counts as done once queued, and the mission is shown waiting to sync (#181, PRs #948 and #949) |
-| Organizer overview | `OrganizerOverviewScreen`: the missions one day at a time, with the team menu (#584, #633); a card per mission with its slot, a `PersonChip` per person on it and how many spots are open, plus the "No schedule yet" banner (#615); "Shifts" and "Generate schedule" buttons under "Manage teams" (#597, #610); a "⋮" menu to delete the event (#801) | `OrganizerOverviewViewModel` (assignees from `RepositoryAssigneeCandidates`; the names of each mission's people from `UserRepository.displayNames`, #615; the invitation code moved to the Sharing tab, #504) | Event (the days, #584; deleting the event, #801), Team, Mission, MembershipRequest, User | wired; days and team menu done (#584, #633); the names of each mission's people loaded in the ViewModel (#615, PR #798) and shown on each mission's card as `PersonChip`s, with its slot and how many spots are open (#615, PR #811); the "No schedule yet" banner done (#615, PR #844); the "Generate schedule" button, and the snackbar "Schedule saved: N new assignments" once back, done (#610, PR #788); followed live: missions assigned or changed elsewhere show without reloading (#809, PR #847; #906, PR #908); deleting the event: its rules (#799, PR #835), the repository (#800, PR #912), the ViewModel (#801, PR #964) and the screen, with its confirmation and a page to finish a deletion left unfinished (#801, PR #1028), done; a mission not synced yet labelled "Not synced yet" (#181, PR #949); assigning volunteers, a transaction, says it needs a connection when offline (#181, PR #950) |
+| Organizer overview | `OrganizerOverviewScreen`: the missions one day at a time, with the team menu (#584, #633); a card per mission with its slot, a `PersonChip` per person on it and how many spots are open, plus the "No schedule yet" banner (#615); "Shifts" and "Generate schedule" buttons under "Manage teams" (#597, #610); a "⋮" menu to delete the event (#801) | `OrganizerOverviewViewModel` (assignees from `RepositoryAssigneeCandidates`; the names of each mission's people from `UserRepository.displayNames`, #615; the invitation code moved to the Sharing tab, #504) | Event (the days, #584; deleting the event, #801), Team, Mission, MembershipRequest, User; SyncTime, when the event's data was last synced, through a `SyncTracker` (#1055) | wired; when the event's data was last synced, said offline (#1055, PR #1085); days and team menu done (#584, #633); the names of each mission's people loaded in the ViewModel (#615, PR #798) and shown on each mission's card as `PersonChip`s, with its slot and how many spots are open (#615, PR #811); the "No schedule yet" banner done (#615, PR #844); the "Generate schedule" button, and the snackbar "Schedule saved: N new assignments" once back, done (#610, PR #788); followed live: missions assigned or changed elsewhere show without reloading (#809, PR #847; #906, PR #908); deleting the event: its rules (#799, PR #835), the repository (#800, PR #912), the ViewModel (#801, PR #964) and the screen, with its confirmation and a page to finish a deletion left unfinished (#801, PR #1028), done; a mission not synced yet labelled "Not synced yet" (#181, PR #949); assigning volunteers, a transaction, said it needed a connection when offline (#181, PR #950), and is now a read followed by a batch the phone keeps offline: the dialog closes and the mission shows "Not synced yet" (#1077, PR #1098), and Save shows it runs (#1077, PR #1138) |
 | Shifts | `ShiftsScreen` (#597): the organizer's week grid of 2 h slots, in View or Edit, built on the shared `ShiftGrid` (#598); opened by the "Shifts" button next to "Manage teams" (route `OrganizerEventScreen.ManageShifts`) | `ShiftsViewModel` (#596) | Event, Shift | wired (#597, PR #776); the grid (#598, PR #722) and the ViewModel (#596, PR #728) done; closing a slot offline no longer hangs: it counts as done and waits to sync (#181, PR #1003) |
 | Generate schedule | `AutoScheduleScreen` (#610): the proposal one day at a time, accepted in one tap; a short mission opens the assign dialog, shared with the Overview. Opened by "Generate schedule" on the organizer's Overview (route `OrganizerEventScreen.AutoSchedule`); Accept goes back to it with how many were assigned, through its saved state | `AutoScheduleViewModel` (#607), which runs `proposeSchedule` (#604, #605) and saves with `MissionRepository.addAssignees` (#606); the people picked by hand in the dialog too, only added, with the candidates of `RepositoryAssigneeCandidates` | Event (the days), Team, Mission, MembershipRequest, User | wired (#610, PR #788); the contract (#604, PR #641), the proposal (#605, PR #667), the one-write save (#606, PR #730), the shared dialog (PR #729), the screen (#610, PR #731), the ViewModel (#607, PR #770) and finishing a mission by hand (#610, PR #772) done; saving the schedule, a transaction, says it needs a connection when offline (#181, PR #950) |
-| People: requests | `PeopleScreen` → `MembershipRequestsScreen`, each request with its chosen shifts as chips (#602) | `MembershipRequestVM`, which reads the chosen shifts from the request itself (`shiftIds`), so it needs no `ShiftRepository` | MembershipRequest, User, Event, Team (the team of each request and the team filter, followed live, #822, PR #959) | wired; pull to refresh done (#527); followed live: a request sent, decided or withdrawn elsewhere shows without reloading (#738, PR #863); chosen shifts done (#602, PR #814) |
-| People: participants | `PeopleScreen` → `ParticipantsList` | `ParticipantsViewModel` | MembershipRequest, Team, User | wired; moving a volunteer done (#397) |
+| People: requests | `PeopleScreen` → `MembershipRequestsScreen`, each request with its chosen shifts as chips (#602) | `MembershipRequestVM`, which reads the chosen shifts from the request itself (`shiftIds`), so it needs no `ShiftRepository` | MembershipRequest, User, Event, Team (the team of each request and the team filter, followed live, #822, PR #959); Connectivity (#1107) | wired; pull to refresh done (#527); followed live: a request sent, decided or withdrawn elsewhere shows without reloading (#738, PR #863); chosen shifts done (#602, PR #814); offline, a decision says at once that it needs a connection, without trying its transaction, and a failed one is said in the Snackbar (#1107, PR #1205) |
+| People: participants | `PeopleScreen` → `ParticipantsList` | `ParticipantsViewModel` | MembershipRequest, Team, User; Connectivity (#1107) | wired; moving a volunteer done (#397); offline, a move or a change of manager says at once that it needs a connection, and a failed one is said in the Snackbar (#1107, PR #1205) |
 | Team setup | `TeamSetupScreen`, with `CreateTeamForm` for each new team | `TeamSetupViewModel`, `CreateTeamViewModel` | Team | wired; editing done (#226), deleting done (#399, PR #626, on the batch of #398); creating or editing a team offline counts as done, its card labelled "Not synced yet" (#181, PRs #949 and #1005); deleting one reads the server, so offline it says it needs a connection (#181, PR #950) |
 
 ### Event-day coverage
@@ -256,6 +270,7 @@ flowchart TB
   clock["Clock<br>(time interface)"]:::clock
   location["LocationProvider<br>(GPS interface)"]:::location
   livelocation["LiveLocation"]:::livelocation
+  synctime["SyncTime<br>(on the phone)"]:::synctime
   attendance --> event
   attendance --> mission
   attendance --> team
@@ -280,6 +295,8 @@ flowchart TB
   map --> team
   map --> clock
   indicator --> location
+  attendance --> synctime
+  planning --> synctime
   linkStyle 0 stroke:#d98a1c,stroke-width:1.6px
   linkStyle 1 stroke:#7b5cd6,stroke-width:1.6px
   linkStyle 2 stroke:#2f9e47,stroke-width:1.6px
@@ -304,6 +321,8 @@ flowchart TB
   linkStyle 21 stroke:#2f9e47,stroke-width:1.6px
   linkStyle 22 stroke:#6b7280,stroke-width:1.6px
   linkStyle 23 stroke:#6b7280,stroke-width:1.6px
+  linkStyle 24 stroke:#0369a1,stroke-width:1.6px
+  linkStyle 25 stroke:#0369a1,stroke-width:1.6px
   classDef fW fill:#ffffff,stroke:#1f2328,stroke-width:1.5px,color:#1f2328
   classDef fM fill:#ffffff,stroke:#1f2328,stroke-width:1.5px,stroke-dasharray:6 4,color:#1f2328
   classDef fP fill:#ffffff,stroke:#9aa0a6,stroke-width:1.3px,stroke-dasharray:3 3,color:#5f6368
@@ -315,13 +334,14 @@ flowchart TB
   classDef clock fill:#e8eaed,stroke:#6b7280,stroke-width:1.5px,color:#1f2328
   classDef location fill:#e8eaed,stroke:#6b7280,stroke-width:1.5px,color:#1f2328
   classDef livelocation fill:#eef1c8,stroke:#8a9a1c,stroke-width:1.5px,color:#1f2328
+  classDef synctime fill:#d4e9f7,stroke:#0369a1,stroke-width:1.5px,color:#1f2328
 ```
 
 | Feature | Screens | ViewModel | Repositories used | State |
 |---|---|---|---|---|
-| Event overview / Attendance | `EventOverviewScreen`, with `ManagerOverviewContent` for a manager; `TeamNowCard` (#529, #530), built on the shared now-card components (#514, #515), at the top of the manager's Overview (#531) | `AttendanceViewModel`; `teamNowState` and the shared `AttendanceStatus` (#528) give the card its state, read from the missions the screen already holds, and its rows check a volunteer in through the screen's own `checkIn` with its Undo: the card has no ViewModel or repository of its own | Event, Mission, Team, User, CheckIn, Clock | wired; `teamNowState` and the shared status done (#528, PR #545); all five `TeamNowCard` states done (#529, PRs #564 and #578; #530, PR #582), Compose-tested, the green check-in moment preserved across Missing → Running and Missing → Arriving; shown at the top of the manager Overview with its check-in, its Undo and "View team on map" switching to the Map tab (#531, PR #629), reading the current event day alone, 04:00 to 04:00, through the `runsOnEventDay` it shares with the Planning; missions one day at a time (#532, PR #584) and pull to refresh (#526) done; followed live (#809, PR #909); marking a mission completed offline no longer hangs: it counts as done and waits to sync (#181, PR #1003) |
-| Auto check-in | `AutoCheckInRoute`, on the volunteer's Overview | `AutoCheckInViewModel` | Mission, CheckIn, LocationProvider | wired; GPS accuracy done (#276); resuming on its own and telling the volunteer about check-ins made offline done (#482, PRs #812, #816 and #855); a clear card when only the approximate location is allowed (#750, PR #849) |
-| Planning and now card | `PlanningScreen`, on the volunteer's Overview, one day at a time (#524, #525), with the `NowCard` on top in place of the check-in card (#514 to #516, #520) | `PlanningViewModel`, which also holds the now state (#517, #519) | Mission, CheckIn, Event, Clock | wired; opening on a given day, for a tapped notification, done (#612, PR #774) |
+| Event overview / Attendance | `EventOverviewScreen`, with `ManagerOverviewContent` for a manager; `TeamNowCard` (#529, #530), built on the shared now-card components (#514, #515), at the top of the manager's Overview (#531) | `AttendanceViewModel`; `teamNowState` and the shared `AttendanceStatus` (#528) give the card its state, read from the missions the screen already holds, and its rows check a volunteer in through the screen's own `checkIn` with its Undo: the card has no ViewModel or repository of its own | Event, Mission, Team, User, CheckIn, Clock; SyncTime, when the event's data was last synced, through a `SyncTracker` (#1055) | wired; when the event's data was last synced, said offline (#1055, PR #1085); a manual check-in the backend refuses once its screen is closed is told by the app-wide snackbar of the refused changes, naming the volunteer (#391, PR #1200); `teamNowState` and the shared status done (#528, PR #545); all five `TeamNowCard` states done (#529, PRs #564 and #578; #530, PR #582), Compose-tested, the green check-in moment preserved across Missing → Running and Missing → Arriving; shown at the top of the manager Overview with its check-in, its Undo and "View team on map" switching to the Map tab (#531, PR #629), reading the current event day alone, 04:00 to 04:00, through the `runsOnEventDay` it shares with the Planning; missions one day at a time (#532, PR #584) and pull to refresh (#526) done; followed live (#809, PR #909); marking a mission completed offline no longer hangs: it counts as done and waits to sync (#181, PR #1003) |
+| Auto check-in | `AutoCheckInRoute`, on the volunteer's Overview, and on a manager's while they have a mission they can still be checked in to, with its notices above their attendance (#319, PR #1094) | `AutoCheckInViewModel` | Mission, CheckIn, LocationProvider | wired; managers checked in to their own missions too (#319, PR #1094); GPS accuracy done (#276); resuming on its own and telling the volunteer about check-ins made offline done (#482, PRs #812, #816 and #855); a clear card when only the approximate location is allowed (#750, PR #849) |
+| Planning and now card | `PlanningScreen`, on the volunteer's Overview, one day at a time (#524, #525), with the `NowCard` on top in place of the check-in card (#514 to #516, #520) | `PlanningViewModel`, which also holds the now state (#517, #519) | Mission, CheckIn, Event, Clock; SyncTime, when the event's data was last synced, through a `SyncTracker` (#1055) | wired; opening on a given day, for a tapped notification, done (#612, PR #774); when the event's data was last synced, said offline (#1055, PR #1085) |
 | Map | `MapScreen`, with `MissionSheet` and `PersonSheet` raised over it in the shared `SwipeDownSheet` (#877, #886) | `MapViewModel`, with a `MapAudience` saying whose positions it shows (#873, PR #905) | Event, Mission, LiveLocation, User, LocationProvider; Clock (each mission's phase, #873, PR #900); Team (`MapAudiences.staff`: a volunteer or a manager sees the missions of their teams, the General ones and those they are assigned to, and a manager follows the volunteers of the teams they manage; the organizer sees every mission and the staff of every team, #884, PR #979; #389, PR #1031). `MapAudiences` has one source per role: `volunteer`, `staff`, `volunteerApp` and `organizer` (#882, PR #1016; #883, PRs #1032 and #1040) | wired; the managers' positions shared and a volunteer reading their team's (#873, PRs #898 and #899), aerial photos (#873, PR #897), a light map in the light theme (#846, PR #911); one button centers on the user when their position is known, another on the venue (#521); the organizer's map is located too, given the `LocationProvider` like the volunteer's (#655, PR #658), and the organizer now shares their own position as well, in the event's staff channel rather than a team, read by its managers (#889, PR #983); asking for the location on the Map tab done (#653, PR #659); each role sees its missions (#884, PR #979); people shown as dots with their initials in their role's colour, greyed when stale, above the mission pins (#390, PR #991); a chip per role hides or shows its people (#885, PR #1015); the missions sharing a place merged into one pin (#876, PR #1018); a tap raises the mission's card (#877, PR #967), swiped sideways between the missions of that pin (#878, PR #1025); the card folds, compact leaving the map around the mission visible and expanded adding its place, its staffing and its description, a swipe down folding it then closing the sheet (#880, PR #1042), with a Directions button on the expanded card that opens the route to it (#879, PR #1024); a tap on a person raises their card, with their teams, their role, how far away they are and how old their position is (#886, PR #1041); the organizer sees the staff of every team (#389, PR #1031); said when the positions cannot be read (#490, PR #1009) |
 | Location sharing indicator | `LocationSharingUi`, shown on every screen (#405) | `LocationSharingViewModel` | Event, Team, User; LocationProvider (its permission status, refreshed from the sheet, #850) | wired; saying when only the approximate location is allowed, and how to allow the precise one (#850, PR #974) |
 
@@ -347,6 +367,7 @@ flowchart TB
   mission["Mission"]:::mission
   checkin["CheckIn"]:::checkin
   clock["Clock<br>(time interface)"]:::clock
+  connectivity["Connectivity<br>(network interface)"]:::connectivity
   channels --> team
   channels --> chat
   channels --> user
@@ -373,6 +394,7 @@ flowchart TB
   notifications --> clock
   reports --> team
   channels --> block
+  reports --> connectivity
   linkStyle 0 stroke:#2f9e47,stroke-width:1.6px
   linkStyle 1 stroke:#8a5a3c,stroke-width:1.6px
   linkStyle 2 stroke:#1f9e8f,stroke-width:1.6px
@@ -399,6 +421,7 @@ flowchart TB
   linkStyle 23 stroke:#6b7280,stroke-width:1.6px
   linkStyle 24 stroke:#2f9e47,stroke-width:1.6px
   linkStyle 25 stroke:#4aa8b8,stroke-width:1.6px
+  linkStyle 26 stroke:#6b7280,stroke-width:1.6px
   classDef fW fill:#ffffff,stroke:#1f2328,stroke-width:1.5px,color:#1f2328
   classDef fM fill:#ffffff,stroke:#1f2328,stroke-width:1.5px,stroke-dasharray:6 4,color:#1f2328
   classDef fP fill:#ffffff,stroke:#9aa0a6,stroke-width:1.3px,stroke-dasharray:3 3,color:#5f6368
@@ -414,15 +437,45 @@ flowchart TB
   classDef mission fill:#ddd5fb,stroke:#7b5cd6,stroke-width:1.5px,color:#1f2328
   classDef checkin fill:#fbd0e1,stroke:#d6457a,stroke-width:1.5px,color:#1f2328
   classDef clock fill:#e8eaed,stroke:#6b7280,stroke-width:1.5px,color:#1f2328
+  classDef connectivity fill:#e8eaed,stroke:#6b7280,stroke-width:1.5px,color:#1f2328
 ```
 
 | Feature | Screens | ViewModel | Repositories used | State |
 |---|---|---|---|---|
 | Blocked people | `BlockedPeopleScreen`, opened from Settings: the people the user blocked, each with "Unblock" (#693) | `BlockedPeopleViewModel` | Block, User | wired (#686, PR #870), on `BlockRepository` (#692, PR #803) |
-| People: reports | `PeopleScreen` → a Reports tab (#694): each open report with its message, its reason and who sent it, and Dismiss, Delete message or Remove from the event | `ReportsViewModel` (#694), which groups the open reports by message and names their channels | Report, User, Team (the name of a team's channel, a dependency the plan did not show), Chat (deleting a message) and MembershipRequest (removing someone from the event) | wired; the list and Dismiss done (#694, PRs #971 and #982); Delete message and Remove from the event done (#694, PR #1001), and the organizer removing a message in the chat (#694, PR #955) |
+| People: reports | `PeopleScreen` → a Reports tab (#694): each open report with its message, its reason and who sent it, and Dismiss, Delete message or Remove from the event | `ReportsViewModel` (#694), which groups the open reports by message and names their channels | Report, User, Team (the name of a team's channel, a dependency the plan did not show), Chat (deleting a message) and MembershipRequest (removing someone from the event); Connectivity (#1107) | wired; offline, removing someone from the event says at once that it needs a connection, in the Snackbar (#1107, PR #1205); the list and Dismiss done (#694, PRs #971 and #982); Delete message and Remove from the event done (#694, PR #1001), and the organizer removing a message in the chat (#694, PR #955) |
 | Chat: channels | `ChatChannelsScreen`, with the general and admin channels (#427), restyled (#577, #697), each row with its last message and unread count (#706) | `ChatChannelsViewModel` | Team; Chat, User, ReadMarker and Block for the last message and the unread count (#704, #707) | wired; restyled list done (#697, PR #710); `ReadMarkerRepository` done (#704, PR #826); the last message, its sender and the unread count of each channel are computed from `ChatRepository.messages` (#703 was closed without a PR), the sender's name from the public profiles and the count from the read marker, the messages of the people blocked left out of both, a failing channel showing no preview until it is listened to again (#707, PR #1017); stopping these listeners while the list is not shown is planned (#1039); the row shows a removed last message as "Message deleted" |
 | Chat: messages | `TeamChatScreen`, with announcements (#429); restyled (#698 to #702); a long press on a message reports it or blocks its author, whose messages are then hidden (#693) | `TeamChatViewModel`, which hides the messages of the people blocked (#686) and marks the channel read once it is seen (#705) | Chat, User, Team, Block, Report (#693), ReadMarker (#705) | wired; grouping by sender (#698, PR #709), the day chips (#699, PR #775), the announcement card (#700, PR #717) and the composer (#701, PR #713) done; a queued message shown as sent once delivered (#736, PR #808); blocking a sender from the chat done (#686, PR #869); marking a channel read once it is seen done (#705, PR #957); the pinned announcement done (#702, PR #958); the unread divider planned (#715, #716); reporting a message done (#693, PR #942); the announcement filter dropped (#430, closed as not planned) |
 | Notifications | no screen: Android notifications, one channel per kind (#614); a tap opens its screen through `MainActivity` and `ShifterNavHost` (#612) | no ViewModel: `NotificationEngine` (#614) formats the inbox (one `NotificationFormat` per kind) and runs the `TimedCheck`s (`OpenSpots` #608, `MissedCheckIn` #611), skipping the kinds turned off in Settings | NotificationInbox, User (the choices, #619), Event and Mission (`OpenSpots`), MembershipRequest, Event, Team, Mission, CheckIn and User (`MissedCheckIn`: the events the manager was accepted to, their teams' missions, the check-ins, the volunteers' names), Clock | running from `MainActivity` (#614); the contract (#613, PR #634), the inbox read from Firestore (#616, PR #723), `OpenSpots` (#608, PR #660), the tap that opens its screen (#612, PRs #724 and #732), the permission (#614, PR #763), the engine (#614, PR #760), opening a day and a team (#612, PR #774) and `TeamChangedFormat`, registered in the engine (#599, PR #757), the writers that fill a manager's inbox on a team change (#599, PR #832), `MissedCheckIn` (#611, PR #754), the mission notifications (#586, PRs #768 and #769), the announcements (#33, PR #778) and the decided applications (#603, PR #815), done |
+
+### Project foundations
+
+```mermaid
+%%{init: {"flowchart": {"nodeSpacing": 28, "rankSpacing": 90}}}%%
+flowchart TB
+  refused["Refused changes<br>(Snackbar of the app)"]:::fW
+  pending["Changes waiting<br>(pill on the event tabs)"]:::fW
+  auth["Auth"]:::auth
+  refusedwrites["RefusedWrites<br>(in memory)"]:::refusedwrites
+  pendingwrites["PendingWrites"]:::pendingwrites
+  refused --> refusedwrites
+  refused --> auth
+  pending --> pendingwrites
+  linkStyle 0 stroke:#9f1239,stroke-width:1.6px
+  linkStyle 1 stroke:#3b7dd8,stroke-width:1.6px
+  linkStyle 2 stroke:#4d7c0f,stroke-width:1.6px
+  classDef fW fill:#ffffff,stroke:#1f2328,stroke-width:1.5px,color:#1f2328
+  classDef fM fill:#ffffff,stroke:#1f2328,stroke-width:1.5px,stroke-dasharray:6 4,color:#1f2328
+  classDef fP fill:#ffffff,stroke:#9aa0a6,stroke-width:1.3px,stroke-dasharray:3 3,color:#5f6368
+  classDef auth fill:#cfe2fb,stroke:#3b7dd8,stroke-width:1.5px,color:#1f2328
+  classDef refusedwrites fill:#fbd3df,stroke:#9f1239,stroke-width:1.5px,color:#1f2328
+  classDef pendingwrites fill:#e3f1cc,stroke:#4d7c0f,stroke-width:1.5px,color:#1f2328
+```
+
+| Feature | Screens | ViewModel | Repositories used | State |
+|---|---|---|---|---|
+| Refused changes | no screen of its own: a Snackbar at the root of the app, above whatever screen is open, that names the change the backend refused after the app said it was kept on the phone (#1058) | `RefusedWritesViewModel`, built in `ShifterNavHost`, which tells the refusals one at a time, oldest first, and forgets them once the user signs out | RefusedWrites, filled by the Mission, Team, Shift and CheckIn repositories; Auth (`authState`, to forget them at sign-out) | wired; the refusals collected (#1058, PR #1070), told (#1058, PR #1126), and a manager's manual check-in among them (#391, PR #1200) |
+| Changes waiting | no screen of its own: a pill on the event tabs, saying that changes made on this phone wait to be sent, then that they were sent (#1109) | `PendingWritesViewModel`, built in `ShifterNavHost`, which asks only while the event tabs are shown, and gives way to the Snackbar of a refused change | PendingWrites | wired (#1109, PR #1216) |
 
 `User` stands for public profiles: other users' names are read from `publicProfiles/{uid}`, never
 from `users/{uid}`, which only its owner reads. The user's own profile also holds their mode and
@@ -478,6 +531,10 @@ flowchart TB
   block["Block"]:::block
   readmarker["ReadMarker"]:::readmarker
   theme["Theme"]:::theme
+  synctime["SyncTime"]:::synctime
+  refusedwrites["RefusedWrites<br>(in memory)"]:::refusedwrites
+  pendingwrites["PendingWrites"]:::pendingwrites
+  connectivity["Connectivity"]:::connectivity
   location["LocationProvider"]:::location
   qrscanner["QrScanner"]:::qrscanner
   qrcode["QrCodeGenerator<br>(QR drawing, UI only)"]:::clock
@@ -488,10 +545,15 @@ flowchart TB
   gps["FusedLocationProvider<br>(GPS)"]:::device
   camera["CameraX + ML Kit<br>(camera)"]:::device
   zxing["ZXing core<br>(on the device)"]:::device
+  network["ConnectivityManager<br>(network)"]:::device
   auth --> fbauth
   event -- "deletes its teams through" --> team
   event & eventcover & team & mission & checkin & membership & user & chat & livelocation & shift & inbox & block & report --> firestore
-  readmarker --> datastore
+  readmarker & synctime --> datastore
+  pendingwrites -- "waits on its queue" --> firestore
+  mission & team & shift & checkin --> refusedwrites
+  team & mission & shift & chat & livelocation & eventcover --> connectivity
+  connectivity --> network
   theme --> prefs
   location --> gps
   qrscanner --> camera
@@ -515,6 +577,10 @@ flowchart TB
   classDef block fill:#dcf5f8,stroke:#4aa8b8,stroke-width:1.5px,color:#1f2328
   classDef readmarker fill:#efdcf7,stroke:#a35cc4,stroke-width:1.5px,color:#1f2328
   classDef theme fill:#dde6ec,stroke:#4f7f99,stroke-width:1.5px,color:#1f2328
+  classDef synctime fill:#d4e9f7,stroke:#0369a1,stroke-width:1.5px,color:#1f2328
+  classDef refusedwrites fill:#fbd3df,stroke:#9f1239,stroke-width:1.5px,color:#1f2328
+  classDef pendingwrites fill:#e3f1cc,stroke:#4d7c0f,stroke-width:1.5px,color:#1f2328
+  classDef connectivity fill:#e8eaed,stroke:#6b7280,stroke-width:1.5px,color:#1f2328
   classDef location fill:#e8eaed,stroke:#6b7280,stroke-width:1.5px,color:#1f2328
   classDef qrscanner fill:#e8eaed,stroke:#6b7280,stroke-width:1.5px,color:#1f2328
   classDef clock fill:#e8eaed,stroke:#6b7280,stroke-width:1.5px,color:#1f2328
@@ -538,6 +604,10 @@ flowchart TB
 | `BlockRepository` (#692, PR #803) | `FirestoreBlockRepository` (#692, PR #803) | Firestore `users/{uid}/blockedUsers`: the people a user blocked, read by that user only; `deleteAll` empties it for an account deletion, server-confirmed (#689, PR #852) |
 | `ReadMarkerRepository` (#704, PR #826) | `DataStoreReadMarkerRepository` (#704, PR #826) | On the phone, not Firebase: how far the user read each channel |
 | `ThemeRepository` (#1081, PR #1116) | `SharedPreferencesThemeRepository` (#1081, PR #1116) | On the phone, not Firebase: the theme the app draws itself in, which belongs to the device rather than to the account; read once, when it is built, so the first frame has it |
+| `SyncTimeRepository` (#1055, PR #1069) | `DataStoreSyncTimeRepository` (#1055, PR #1069) | On the phone, not Firebase: when My Events and each event were last known to be up to date, per user, so a screen offline says how old its data is; `AccountLocalData` forgets an account's times with its other local data |
+| `PendingWrites` (#1109, PR #1216) | `FirestorePendingWrites` (#1109, PR #1216) | Firestore's own queue of offline writes, through `waitForPendingWrites`, so every write of every repository counts without any of them reporting it |
+| `RefusedWrites` (#1058, PR #1070) | none: a plain class, one instance for the process, built by `RepositoryProviderFactory` and given to the repositories that report into it | In memory only: the writes the backend refused after they were answered `Saved.pending`, until the user is told |
+| `Connectivity` (#992) | `AndroidConnectivity` | Android's `ConnectivityManager`, not Firebase: whether the phone is known to be offline; the same instance reaches the repositories and, through `RepositoryProvider`, the People ViewModels (#1107, PR #1205) |
 | `LocationProvider` | `FusedLocationProvider` | Device GPS (Fused Location), not Firebase |
 | `QrScanner` (#508) | `CameraQrScanner`: CameraX, with ML Kit barcode scanning (model bundled) | Device camera, not Firebase |
 | `MinuteClock` (#518), drawn as Clock | `DeviceMinuteClock`, ticks every minute | Device time, not Firebase |
@@ -759,9 +829,22 @@ goes out once back online (PRs #948, #1003, #1005). The caller treats it as done
 label what is not synced yet from `metadata.hasPendingWrites()` (`Mission.pending`, `Team.pending`,
 PR #949). A new mission or team gets its id from the form, so a retry rewrites the same document
 rather than adding a second one. A write the backend refuses on reconnection is rolled back from
-the cache and the listeners show it, without a message yet (#860). Transactions and server reads
-cannot be queued: assigning volunteers, saving a generated schedule and deleting a team say they
-need a connection instead of failing with a generic error (PR #950).
+the cache and the listeners show it. The Mission, Team, Shift and CheckIn repositories also report
+it to `RefusedWrites` (#1058, PR #1070; a manual check-in, #391, PR #1200), and
+`RefusedWritesViewModel` names it in a Snackbar at the root of the app, on whatever screen is open,
+as the refusal can come once the screen of the change is closed (PR #1126). While changes wait to
+be sent, a pill on the event tabs says so, read from Firestore's queue through `PendingWrites`
+(#1109, PR #1216). Transactions and server reads cannot be queued: saving a generated schedule and
+deleting a team say they need a connection instead of failing with a generic error (PR #950).
+Assigning volunteers from the Overview is no longer one of them: it reads the mission, from the
+cache offline, then writes the assignees and their notifications in one batch (#1077, PR #1098).
+The People actions, which stay transactions, check `Connectivity` first and say at once that they
+need a connection when the phone is known to be offline (#1107, PR #1205).
+
+Each screen that shows the essentials offline says how old they are: My Events, the Organizer and
+manager Overviews and the Planning pass each read to a `SyncTracker` (`model/sync/`), which marks
+the time in `SyncTimeRepository` on a read from the server, and on the first read from the cache
+after one, when the connection was lost (#1055, PRs #1069, #1085 and #1188).
 
 Accepting a request writes, in one transaction (#599, PR #832), the request's status, the event's
 participants and the requested team's members, so the three always agree; the security rules check
