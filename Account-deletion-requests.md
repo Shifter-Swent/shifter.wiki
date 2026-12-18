@@ -25,7 +25,7 @@ The public page promises:
    - delete the events themselves in the app;
    - or confirm in writing that the association deletes them.
 
-   In both cases, tell them first what deleting an event removes: its teams, shifts, missions, assignments, check-ins, messages, applications and reports, and that, for an event not over yet, a notice is recorded for its volunteers that the app does not show them yet (#802).
+   In both cases, tell them first what deleting an event removes: its teams, shifts, missions, assignments, check-ins, messages, applications and reports, and that, for an event not over yet, a notice is recorded for its volunteers and applicants, which My events shows as a deleted-event card until the event's end (#802).
 3. **Delete the organizer's events, if asked.** Only the events they confirmed in writing, and with the **same effects as in the app** (#800), including the deleted-event notices of its members (#802). **Never by hand in the Firebase console**: it would leave data under the event and the volunteers without a notice.
 4. **Delete the account** with the same effects as in the app (#688): deleted, removed, kept under a pseudonym, as section 10 says. This goes through the administrative script of #817.
 5. **Confirm** to the user by email that the account is deleted.
@@ -35,4 +35,4 @@ The email thread is the record of the request: keep it until the cleanup is done
 
 ## Until the tools exist
 
-Deleting an event is done (#800, #801), so step 3 can be carried out in the app, except that its members are not told yet (#802). The script of #817 is not done, so steps 4 and 6 cannot be carried out as written. Shifter is not on the Play Store yet (#777), so few requests are expected before then. If one comes, answer it and tell the team at once, so it is carried out within the 30 days.
+Deleting an event is done (#800, #801), and its members are told (#802), so step 3 can be carried out in the app. The script of #817 is not done, so steps 4 and 6 cannot be carried out as written. Shifter is not on the Play Store yet (#777), so few requests are expected before then. If one comes, answer it and tell the team at once, so it is carried out within the 30 days.
